@@ -47,8 +47,13 @@ export function getAuthToken() {
 
   const tokenDuration = getTokenDuration();
 
-  if (tokenDuration < 0) {
-    return 'EXPIRED';
+  if (tokenDuration <= 0) {
+    // Token expired: clear stale auth state so we don't keep treating it as valid
+    localStorage.removeItem('userId');
+    localStorage.removeItem('fullName');
+    localStorage.removeItem('token');
+    localStorage.removeItem('expiration');
+    return null;
   }
 
   return token;
@@ -63,6 +68,7 @@ export function checkAuthLoader() {
   const token = getAuthToken();
 
   if (!token) {
-    return redirect('/');
+    return redirect('/login');
   }
+  return null;
 }

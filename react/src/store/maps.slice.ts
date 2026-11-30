@@ -8,7 +8,7 @@ export type MapsState = {
   mapBounds:MapsBounds|undefined,
   sites:GeoSite[],
   sectors:GeoSector[],
-  siteTiles: { 
+  siteTiles: {
     [key: string]: GeoSite[],
   },
   sectorTiles: {
@@ -30,11 +30,11 @@ const mapsSlice = createSlice({
   initialState: INITIAL_STATE,
   reducers: {
     setMapBounds(state:MapsState, action:PayloadAction<MapsBounds>) {
-      state.mapBounds = action.payload; 
+      state.mapBounds = action.payload;
     },
     setSites(state:MapsState, action:PayloadAction<{bounds:MapsBounds, sites: GeoSite[]}>) {
-      // probably need to keep the bounds for this response to check if they are the current one we requested
-      if (!state.mapBounds || 
+      // keep only the results that match the current viewport
+      if (!state.mapBounds ||
           state.mapBounds.minLat === action.payload.bounds.minLat &&
           state.mapBounds.maxLat === action.payload.bounds.maxLat &&
           state.mapBounds.minLng === action.payload.bounds.minLng &&
@@ -46,10 +46,8 @@ const mapsSlice = createSlice({
     clearSites(state:MapsState) {
       state.sites = [];
     },
-    fetchSiteTile(state:MapsState, action:PayloadAction<{x:number, y:number, z:number}>) {
-      // state.load_count++;
-      // the action is used by the map.effects, maybe could delete any already existing keys and mapmarkers here
-    },
+    // action payload is consumed by maps.effects; reducer is intentionally a no-op
+    fetchSiteTile(_state:MapsState, _action:PayloadAction<{x:number, y:number, z:number}>) {},
     setSiteTile(state:MapsState, action:PayloadAction<{key:string, sites: GeoSite[]}>) {
       state.siteTiles[action.payload.key] = action.payload.sites;
     },
@@ -57,8 +55,7 @@ const mapsSlice = createSlice({
       state.siteTiles[action.payload.key].length = 0;
     },
     setSectors(state:MapsState, action:PayloadAction<{bounds:MapsBounds, sectors: GeoSector[]}>) {
-      // probably need to keep the bounds for this response to check if they have changed
-      if (!state.mapBounds || 
+      if (!state.mapBounds ||
           state.mapBounds.minLat === action.payload.bounds.minLat &&
           state.mapBounds.maxLat === action.payload.bounds.maxLat &&
           state.mapBounds.minLng === action.payload.bounds.minLng &&
@@ -68,12 +65,10 @@ const mapsSlice = createSlice({
       }
     },
     clearSectors(state:MapsState) {
-      state.sectors = []
+      state.sectors = [];
     },
-    fetchSectorTile(state:MapsState, action:PayloadAction<{x:number, y:number, z:number}>) {
-      // state.load_count++;
-      // the action is used by the map.effects, maybe could delete any already existing keys and mapmarkers here
-    },
+    // action payload is consumed by maps.effects; reducer is intentionally a no-op
+    fetchSectorTile(_state:MapsState, _action:PayloadAction<{x:number, y:number, z:number}>) {},
     setSectorTile(state:MapsState, action:PayloadAction<{key:string, sectors: GeoSite[]}>) {
       state.sectorTiles[action.payload.key] = action.payload.sectors;
     },

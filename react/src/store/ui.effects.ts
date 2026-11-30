@@ -46,7 +46,7 @@ uiStartListening({
 });
 
 uiStartListening({
-  actionCreator: uiActions.fetchL4Markets,
+  actionCreator: uiActions.fetchL5Markets,
   effect: async (_, listenerApi) => {
     let response;
     try {
@@ -95,6 +95,7 @@ uiStartListening({
     }
   },
 });
+
 uiStartListening({
   actionCreator: uiActions.fetchStructureTypes,
   effect: async (_, listenerApi) => {
@@ -111,6 +112,7 @@ uiStartListening({
     }
   },
 });
+
 uiStartListening({
   actionCreator: uiActions.fetchRepairPriorities,
   effect: async (_, listenerApi) => {
@@ -127,6 +129,7 @@ uiStartListening({
     }
   },
 });
+
 uiStartListening({
   actionCreator: uiActions.fetchTimezones,
   effect: async (_, listenerApi) => {

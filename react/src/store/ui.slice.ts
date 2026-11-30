@@ -1,14 +1,14 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import moment from "moment";
-import { GroupType, RegionGroupType, L4MarketGroupType, L5MarketGroupType, OrgClusterGroupType } from "../util/browse.model";
+import { GroupType } from "../util/browse.model";
 import { MessageType, LookupType } from "../util/ui.model";
 
 type UiState = {
   messages:MessageType[],
-  regions:RegionGroupType[],
-  l4Markets:L4MarketGroupType[],
-  l5Markets:L5MarketGroupType[],
-  orgClusters:OrgClusterGroupType[],
+  regions:GroupType[],
+  l4Markets:GroupType[],
+  l5Markets:GroupType[],
+  orgClusters:GroupType[],
   siteTypes:LookupType[],
   structureTypes:LookupType[],
   repairPriorities:LookupType[],
@@ -17,10 +17,10 @@ type UiState = {
 
 const INITIAL_STATE: UiState = {
   messages: [] as MessageType[],
-  regions: [] as RegionGroupType[],
-  l4Markets: [] as L4MarketGroupType[],
-  l5Markets: [] as L5MarketGroupType[],
-  orgClusters: [] as OrgClusterGroupType[],
+  regions: [] as GroupType[],
+  l4Markets: [] as GroupType[],
+  l5Markets: [] as GroupType[],
+  orgClusters: [] as GroupType[],
   siteTypes: [] as LookupType[],
   structureTypes: [] as LookupType[],
   repairPriorities: [] as LookupType[],
@@ -34,7 +34,7 @@ const uiSlice = createSlice({
     showMessage(state, action:PayloadAction<{type:string, message:string}>) {
       // remove any existing messages with the same text
       const newMessages = state.messages.filter(
-        (value: MessageType) => value.type !== action.payload.type && value.message !== action.payload.message 
+        (value: MessageType) => value.type !== action.payload.type && value.message !== action.payload.message
       );
 
        // add this new message to the front with a new timestamp
@@ -55,21 +55,22 @@ const uiSlice = createSlice({
       state.messages = [];
     },
     fetchRegions() {},
-    setRegions(state, action:PayloadAction<RegionGroupType[]>) {
+    setRegions(state, action:PayloadAction<GroupType[]>) {
       state.regions = action.payload;
     },
     fetchL4Markets() {},
-    setL4Markets(state, action:PayloadAction<L4MarketGroupType[]>) {
+    setL4Markets(state, action:PayloadAction<GroupType[]>) {
       state.l4Markets = action.payload;
     },
     fetchL5Markets() {},
-    setL5Markets(state, action:PayloadAction<L5MarketGroupType[]>) {
+    setL5Markets(state, action:PayloadAction<GroupType[]>) {
       state.l5Markets = action.payload;
     },
     fetchOrgClusters() {},
-    setOrgClusters(state, action:PayloadAction<OrgClusterGroupType[]>) {
+    setOrgClusters(state, action:PayloadAction<GroupType[]>) {
       state.orgClusters = action.payload;
-    },    fetchSiteTypes() {},
+    },
+    fetchSiteTypes() {},
     setSiteTypes(state, action:PayloadAction<LookupType[]>) {
       state.siteTypes = action.payload;
     },

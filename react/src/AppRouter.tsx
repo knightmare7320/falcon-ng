@@ -4,7 +4,7 @@ import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./components/layout/RootLayout.tsx";
 import ErrorPage from "./pages/ErrorPage";
 import LoginPage from "./pages/LoginPage";
-// import { checkAuthLoader } from './util/auth.service.ts';
+import { checkAuthLoader } from './util/auth.service';
 const BrowsePage = lazy(() => import('./pages/BrowsePage'));
 const MapPage = lazy(() => import('./pages/MapPage'));
 const SitePage = lazy(() => import('./pages/SitePage'));
@@ -69,12 +69,12 @@ export const AppRouter = createBrowserRouter([
       { 
         path: "settings",
         element: <SettingsPage />,
-        // loader: checkAuthLoader,
+      loader: checkAuthLoader,
       },
       { 
         path: "admin",
         element: <AdminPage />,
-        // loader: checkAuthLoader,
+      loader: checkAuthLoader,
       },
       {
         path: "login",

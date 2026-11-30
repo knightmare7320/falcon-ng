@@ -1,45 +1,81 @@
+import Express from "express";
 import pkg from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+import AuthModel from "../models/auth.ts";
+
 const { sign, verify } = pkg;
 
-export function login(req, res) {
-  const username = req.body.username;
-  const password = req.body.password;
-  
-  // TODO: lookup actual username and password from db/somewhere
-  //       and obviously having the username/pw plaintext here is really bad
-  //       but this is just sample dev stub
-  if (username === "test@test.com" && password === "demo123$") {
+const MAX_FAILED_ATTEMPTS = 10;
+
+export function login(req: Express.Request, res: Express.Response) {
+  const username: string = (req.body.username ?? "").trim().toLowerCase();
+  const password: string = req.body.password ?? "";
+
+  if (!username || !password) {
+    return res.status(400).json({ message: "Username and password are required." });
+  }
+
+  AuthModel.findByUsername(req.app.locals.db, username, async (err, row) => {
+    if (err) {
+      return res.status(500).json({ message: "Login error." });
+    }
+
+    if (!row) {
+      // Don't reveal whether the account exists
+      return res.status(401).json({ message: "Invalid login." });
+    }
+
+    if (row.failedLoginCount >= MAX_FAILED_ATTEMPTS) {
+      console.warn(`Login blocked (too many failures) - ${username}`);
+      return res.status(401).json({ message: "Account locked due to too many failed attempts." });
+    }
+
+    const passwordMatch = await bcrypt.compare(password, row.password);
+
+    if (!passwordMatch) {
+      AuthModel.recordLoginFailure(req.app.locals.db, row.userId);
+      console.log(`Invalid login - ${username}`);
+      return res.status(401).json({ message: "Invalid login." });
+    }
+
+    AuthModel.recordLoginSuccess(req.app.locals.db, row.userId);
+
+    const fullName = [row.firstName, row.lastName].filter(Boolean).join(" ");
+    const payload = { userId: row.userId, fullName };
+
     sign(
-      { user_id: 1, full_name: 'Demo User' }, process.env.JWT_SECRET, { expiresIn: '1h' }, 
-      (err, token) => {
-        if (err) {
-            console.err(`Login error - ${username}`);
-          res.status(500).json({ message: "Login error."});           
+      payload,
+      process.env.JWT_SECRET as string,
+      { expiresIn: "1h" },
+      (signErr, token) => {
+        if (signErr) {
+          console.error(`Token sign error - ${username}`, signErr);
+          return res.status(500).json({ message: "Login error." });
         }
         console.log(`Login success - ${username}`);
-        res.status(200).json({ user_id: 1, full_name: 'Demo User', expires_in: '1h', token });
+        return res.status(200).json({
+          userId:   String(row.userId),
+          fullName,
+          expiresIn: "1h",
+          token,
+        });
       }
     );
-  } else {
-    res.status(401).json({message: 'Invalid Login.'}); 
-    console.log(`Invalid login - ${username}`);
-  }
-}
-
-export function verifyToken(req, res) {
-  // don't need this right now, but keeping for when it goes back into its own container
-  const token = req.params.token;
-
-  verify(token, process.env.JWT_SECRET, function(err, decoded) {
-    if (err) {
-      res.status(401).json({ message: "Invalid token." });
-    }
-    return res.status(200).json({ message: "Success", uid: decoded.uid});
   });
 }
 
-export function logout(req, res) {
-  const username = req.body.username;
-  // TODO: record logout in db/logs, remove session info etc etc
+export function verifyToken(req: Express.Request, res: Express.Response) {
+  const token = req.params.token;
+  verify(token, process.env.JWT_SECRET as string, (err, decoded: any) => {
+    if (err) {
+      return res.status(401).json({ message: "Invalid token." });
+    }
+    return res.status(200).json({ message: "Success", userId: decoded.userId });
+  });
+}
+
+export function logout(req: Express.Request, res: Express.Response) {
+  // Session state is client-side (JWT); nothing to invalidate server-side yet.
+  // TODO: implement token blocklist if server-side revocation is needed.
   return res.status(200).send();
 }

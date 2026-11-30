@@ -1,15 +1,15 @@
-import { tableRequestType, kpiTableType, GroupType, RegionGroupType, L4MarketGroupType, L5MarketGroupType, OrgClusterGroupType } from "./browse.model";
+import { tableRequestType, kpiTableType, GroupType, RegionGroupRaw, L4MarketGroupRaw, L5MarketGroupRaw, OrgClusterGroupRaw } from "./browse.model";
 
 const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
 
-export async function fetchBrowsePerfData({ 
-  // signal, 
+export async function fetchBrowsePerfData({
+  // signal,
   id = undefined,
   type,
-  pageNumber = 1, 
-  pageSize= 10, 
-  orderBy = 'name', 
-  orderDir = 'asc', 
+  pageNumber = 1,
+  pageSize= 10,
+  orderBy = 'name',
+  orderDir = 'asc',
   filterString=''
 }: tableRequestType):Promise<kpiTableType> {
 
@@ -44,15 +44,40 @@ export async function fetchBrowsePerfData({
   return await response.json();
 }
 
-export async function fetchGroup(type:string):Promise<GroupType[]|RegionGroupType[]|L4MarketGroupType[]|L5MarketGroupType[]|OrgClusterGroupType[]> {
-  let url = API_URL + '/' + type;
-  const response = await fetch(url);
-  
+/**
+ * Fetch a hierarchy group list (regions, l4Markets, l5Markets, orgClusters)
+ * and normalize the API's domain-named keys (regionId/regionName, etc.)
+ * into the uniform { id, name, parentId } shape the UI consumes.
+ */
+export async function fetchGroup(type:string):Promise<GroupType[]> {
+  const response = await fetch(API_URL + '/' + type);
+
   if (!response.ok) {
     const info = await response.json();
     const error = new Error(info?.message || 'There has been an error.');
     throw error;
   }
 
-  return await response.json();
+  const rows = await response.json();
+
+  switch (type) {
+    case 'regions':
+      return (rows as RegionGroupRaw[]).map(
+        (r) => ({ id: r.regionId, name: r.regionName })
+      );
+    case 'l4Markets':
+      return (rows as L4MarketGroupRaw[]).map(
+        (r) => ({ id: r.l4MarketId, name: r.l4MarketName, parentId: r.regionId })
+      );
+    case 'l5Markets':
+      return (rows as L5MarketGroupRaw[]).map(
+        (r) => ({ id: r.l5MarketId, name: r.l5MarketName, parentId: r.l4MarketId })
+      );
+    case 'orgClusters':
+      return (rows as OrgClusterGroupRaw[]).map(
+        (r) => ({ id: r.orgClusterId, name: r.orgClusterName, parentId: r.l5MarketId })
+      );
+    default:
+      return rows as GroupType[];
+  }
 }

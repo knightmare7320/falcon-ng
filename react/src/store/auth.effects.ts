@@ -3,7 +3,7 @@ import type { TypedStartListening } from '@reduxjs/toolkit'
 
 import { RootState, AppDispatch } from ".";
 import { authActions } from "./auth.slice";
-import { fetchLogin } from "../util/auth.service";
+import { fetchLogin, getAuthToken } from "../util/auth.service";
 
 const authListener = createListenerMiddleware();
 
@@ -12,7 +12,6 @@ const authStartListening = authListener.startListening as typeListener;
 
 let loginTimer:ReturnType<typeof setTimeout>;
 const TIMEOUT_TIME = 60 * 60 * 1000;
-
 
 authStartListening({
   actionCreator: authActions.tryLogin,
@@ -55,30 +54,25 @@ authStartListening({
   effect: (_, listenerApi) => {
     const userId = localStorage.getItem('userId');
     const fullName = localStorage.getItem('fullName');
-    const token = localStorage.getItem('token');
+    // getAuthToken clears expired token state on its own
+    const token = getAuthToken();
 
     const storedExpirationDate = localStorage.getItem('expiration');
     const expirationDate = storedExpirationDate ? new Date(storedExpirationDate) : new Date();
     const now = new Date();
     const duration = expirationDate.getTime() - now.getTime();
-    
-    if (duration && userId && fullName && token && duration > 0) {
+
+    if (token && userId && fullName && duration > 0) {
       listenerApi.dispatch(authActions.loginSuccess({userId, fullName}));
       loginTimer = setTimeout(
         () => {
           listenerApi.dispatch(authActions.setLogout());
         }, duration
       );
-    } else {
-      localStorage.removeItem('userId');
-      localStorage.removeItem('fullName');
-      localStorage.removeItem('token');
-      localStorage.removeItem('expiration');
     }
   }
 });
 
-// TODO: on logout cancel timeout
 authStartListening({
   actionCreator: authActions.setLogout,
   effect: () => {

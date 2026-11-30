@@ -35,22 +35,9 @@ export type GroupType = {
   name: string,
   parentId?: number,
 }
-export type RegionGroupType = {
-  regionId: number,
-  regionName: string,
-}
-export type L4MarketGroupType = {
-  l4MarketId: number,
-  l4MarketName: string,
-  regionId?: number,
-}
-export type L5MarketGroupType = {
-  l5MarketId: number,
-  l5MarketName: string,
-  l4MarketId?: number,
-}
-export type OrgClusterGroupType = {
-  orgClusterId: number,
-  orgClusterName: string,
-  l5MarketId?: number,
-}
+
+// Raw shapes returned by the API (domain-named keys from stored procedures)
+export type RegionGroupRaw    = { regionId: number,    regionName: string }
+export type L4MarketGroupRaw  = { l4MarketId: number,  l4MarketName: string,  regionId?: number }
+export type L5MarketGroupRaw  = { l5MarketId: number,  l5MarketName: string,  l4MarketId?: number }
+export type OrgClusterGroupRaw = { orgClusterId: number, orgClusterName: string, l5MarketId?: number }

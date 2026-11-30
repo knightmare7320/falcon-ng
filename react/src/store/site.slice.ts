@@ -38,11 +38,6 @@ const siteSlice = createSlice({
     setCascade(state:SiteState, action:PayloadAction<string>) {
       state.status = 'init';
       state.cascade_code = action.payload;
-      // state.site = {} as Site;
-      // state.btss = [] as Bts[];
-      // state.sectors = [] as Sector[];
-      // state.carriers = [] as Carrier[];
-      // state.nearest = [] as Nearest[];
       state.pictures = [];
       state.editSiteOpenFg = false;
     },
@@ -64,7 +59,7 @@ const siteSlice = createSlice({
     },
     setCarrierData(state:SiteState, action:PayloadAction<Carrier[]>) {
       const sorted = action.payload.sort(
-        (a:Carrier, b:Carrier) => 
+        (a:Carrier, b:Carrier) =>
           a.btsId > b.btsId || a.carrierDesignationName > b.carrierDesignationName ? 1 : -1
       );
       state.carriers = sorted;
@@ -75,12 +70,10 @@ const siteSlice = createSlice({
     closeEditSite(state:SiteState) {
       state.editSiteOpenFg = false;
     },
-    saveEditSite(state:SiteState, action:PayloadAction<Site>) {
-      
-    },
-    saveEditSiteError(state:SiteState, action:PayloadAction<{message:string}>) {
-
-    },
+    // TODO: implement save — payload consumed by site.effects
+    saveEditSite(_state:SiteState, _action:PayloadAction<Site>) {},
+    // TODO: implement save error state
+    saveEditSiteError(_state:SiteState, _action:PayloadAction<{message:string}>) {},
     saveEditSiteSuccess(state:SiteState) {
       state.editSiteOpenFg = false;
     },
