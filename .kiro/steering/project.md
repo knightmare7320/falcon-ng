@@ -25,7 +25,17 @@ Docker Compose stack, all services in this repo:
   `react/src/pages`. IMPORTANT: many source files have CRLF line endings -
   use perl/sed for edits when str_replace fails to match.
 - `nginx/` - reverse proxy, only exposed port (80 -> 8000).
-- `pictures/` - static picture server.
+- `pictures/` - Express + sharp image service (package root `pictures/src/`,
+  data in `pictures/pictures/<CASCADE>/<CASCADE>.<NNN|N>.jpg|txt`, tracked in
+  git, ~8 MB, read from `PICTURES_PATH`, default `/data/pictures`). Routes:
+  `/list/:code`, `/image/:code/:selection?width&height&format&crop`,
+  `/text/:code/:selection`. Public, no auth, never receives the JWT.
+  Audited Dec 2025, see UPGRADE-LOG #7 for open defects.
+- GOTCHA: each service mounts a named volume over `/app/node_modules`, so
+  changing a package.json does NOT update a running stack until that
+  service's volume is removed (`podman volume ls`, `podman volume rm`) and
+  the image rebuilt. Verified stale for pictures (runs express 4.21.1 while
+  package.json says ^5.2.1); server is current.
 - `auth/` - REMOVED (Dec 2025). Was an orphaned CommonJS auth service;
   auth now lives in server/src.
 - `kubernetes/` - old manifests, not maintained.

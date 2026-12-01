@@ -93,6 +93,33 @@ Update after each work session.
 - AWS note: CloudFront must forward `Authorization` and not cache any
   route that gets tightened.
 
+### 7. Pictures service audit (Dec 2025) - findings only, no code changed
+Tested with a throwaway local harness (host express 4.21.1, same as the
+container) plus read-only probes of the live stack. Defects, worst first:
+- **One-request process crash, unauthenticated.** The sharp stream in
+  `/image` has no 'error' handler. `?width=100000&height=100000` ("Processed
+  image is too large") and a corrupt/unsupported .jpg both raise an uncaught
+  exception, and the client hangs. In the real service that kills node and
+  nodemon then waits for a file change, so the service stays dead until the
+  container is restarted. (Not run against the live service for this reason.)
+- **Latent startup crash on Express 5.** `app.get('*', ...)` throws "Missing
+  parameter name" on 5.2.1 (confirmed on a fresh install). It only works now
+  because the running container has a stale express 4.21.1 (see steering
+  GOTCHA). Fix this BEFORE refreshing the pictures node_modules volume.
+- `:selection` is not validated (cascade code is). Encoded `%2F` reaches the
+  filesystem but fails only because the path contains a nonexistent
+  `CASCADE.` directory; safe by accident, not by design. nginx also decodes
+  and normalizes `%2F` before it reaches the service.
+- No limits: width/height unbounded, `format` not whitelisted (sharp rejects
+  bad values, which return 204 and log a stack trace, no header injection).
+- Minor: no Cache-Control (every request re-encodes; CloudFront would fix
+  this on AWS), `list` swallows all errors as `[]`, Dockerfile uses
+  unpinned `node:bookworm` and `npm install`, caption fetch in the frontend
+  PicturesTab is still a stub.
+- Verified OK: bad width/format/crop values do not crash (caught, 204);
+  `list` and `text` routes work; data is tracked in git so fresh clones
+  have it.
+
 ## Next up
 
 Ordering rationale: the Postgres migration (7) rewrites every data access in
@@ -108,7 +135,10 @@ touched for Postgres, so 7 -> 8 in that order is natural but not required.
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
    public deployment; add `requireAuth` to any specific reads the owner
    wants restricted.
-2. [ ] Audit `pictures/` service (no package.json found, needs inspection).
+2. [ ] Fix pictures defects from Done #7, in `pictures/src/app.ts`: stream
+   error handling, width/height/format limits, validate `:selection`,
+   replace `app.get('*')` with `app.use` fallback; then refresh the
+   pictures node_modules volume so it actually runs Express 5.
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
    18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
    waiting for jest to patch upstream). API tests for server.
