@@ -1,3 +1,4 @@
+import { apiFetch } from "./api";
 import { tableRequestType, kpiTableType, GroupType, RegionGroupRaw, L4MarketGroupRaw, L5MarketGroupRaw, OrgClusterGroupRaw } from "./browse.model";
 
 const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
@@ -33,7 +34,7 @@ export async function fetchBrowsePerfData({
     filterString,
   };
 
-  const response = await fetch(url + new URLSearchParams(params));
+  const response = await apiFetch(url + new URLSearchParams(params));
 
   if (!response.ok) {
     const info = await response.json();
@@ -50,7 +51,7 @@ export async function fetchBrowsePerfData({
  * into the uniform { id, name, parentId } shape the UI consumes.
  */
 export async function fetchGroup(type:string):Promise<GroupType[]> {
-  const response = await fetch(API_URL + '/' + type);
+  const response = await apiFetch(API_URL + '/' + type);
 
   if (!response.ok) {
     const info = await response.json();

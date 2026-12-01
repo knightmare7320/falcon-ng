@@ -46,8 +46,14 @@ Docker Compose stack, all services in this repo:
   the SPA is browsable before login and loads lookup lists at startup.
   Any NEW write (POST/PUT/PATCH/DELETE) route must use `requireAuth` and
   take the acting user from `res.locals.user`, never from the request body.
-- The frontend does not send the token yet (no Authorization header on any
-  fetch); this is needed when `saveEditSite` is implemented.
+- Owner decision: reads stay anonymous-accessible; some individual reads
+  may be tightened later by adding `requireAuth` to that route only.
+- Frontend: all calls to our API go through `apiFetch` (`react/src/util/api.ts`),
+  which adds `Authorization: Bearer <token>` when a valid token exists and
+  sends nothing for anonymous users. A 401 after a token was sent fires a
+  `falcon:unauthorized` window event; `App.tsx` turns it into `setLogout`.
+  New API calls MUST use `apiFetch`, not raw `fetch`. Exceptions: login
+  (`fetchLogin`) and other services (`/pictures`), which never get the token.
 - CORS is still `*` (harmless behind nginx same-origin `/api`, tighten
   before any public deployment).
 

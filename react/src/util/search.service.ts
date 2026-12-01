@@ -1,3 +1,4 @@
+import { apiFetch } from "./api";
 import { SearchResultsType } from "./search.model";
 
 const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
@@ -16,7 +17,7 @@ export async function fetchSearchData({
     page_size: pageSize.toString(),
   };
 
-  const response = await fetch(url + new URLSearchParams(params));
+  const response = await apiFetch(url + new URLSearchParams(params));
 
   if (!response.ok) {
     const info = await response.json();

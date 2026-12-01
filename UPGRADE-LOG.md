@@ -79,6 +79,20 @@ Update after each work session.
   garbage, wrong secret, expired, alg none, HS512, bad payload, valid;
   plus missing secret). No test framework yet, so not committed.
 
+### 6. Frontend sends auth token on API calls (Dec 2025)
+- New `react/src/util/api.ts` `apiFetch`: attaches Bearer token when a
+  valid one is stored, nothing when anonymous. 16 API calls in the browse,
+  map, search and site services now use it. `fetchLogin` and the
+  `/pictures/list` call deliberately keep plain `fetch`.
+- 401 after a token was sent -> `falcon:unauthorized` event -> `App.tsx`
+  dispatches `setLogout`. 401 without a token is left to the caller.
+- Owner decision recorded: reads never get mandatory login; individual
+  reads may be tightened with `requireAuth` later (server-only change).
+- Verified: frontend builds clean; throwaway test of apiFetch, 10 cases
+  (anonymous, logged in, expired, header preservation, 401 handling).
+- AWS note: CloudFront must forward `Authorization` and not cache any
+  route that gets tightened.
+
 ## Next up
 
 Ordering rationale: the Postgres migration (7) rewrites every data access in
@@ -91,10 +105,9 @@ DB bootstrap requirement is easiest to satisfy while the DB layer is being
 touched for Postgres, so 7 -> 8 in that order is natural but not required.
 
 1. [x] JWT verification middleware (done, writes only; see Done #5).
-   Follow-ups: frontend must send the Bearer token when saveEditSite is
-   implemented; decide whether reads should require login (would need
-   token on every fetch plus 401 handling, and conflicts with anonymous
-   AWS demo browsing); tighten CORS before public deployment.
+   Frontend now sends the token (Done #6). Remaining: tighten CORS before
+   public deployment; add `requireAuth` to any specific reads the owner
+   wants restricted.
 2. [ ] Audit `pictures/` service (no package.json found, needs inspection).
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
    18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
