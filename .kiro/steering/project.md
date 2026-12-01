@@ -82,3 +82,9 @@ replaceable:
   the model layer - that reduces future migration surface.
 - The two-schema split (FalconCode/FalconData) maps to two Postgres
   schemas or just public with naming prefixes; decide at migration time.
+- If MySQL keeps causing problems before the Postgres migration happens,
+  pin `mysql:latest` to `mysql:8.0` in `mysql/Dockerfile` for a stable
+  target. MySQL 9.x (Innovation track) removed mysql_native_password
+  entirely; the current workaround is `allowPublicKeyRetrieval: true`
+  in the pool config in `server/src/app.ts` (safe on the internal
+  container network, not for internet-exposed connections).
