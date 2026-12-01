@@ -63,6 +63,22 @@ Update after each work session.
 - `npm audit fix` in react/ cleared the maplibre critical; 18 moderate
   remain, all in jest@30's glob/minimatch tree (dev-only, see item 3).
 
+### 5. MySQL 9.x auth fix + JWT middleware (Dec 2025)
+- MySQL `latest` is now 9.x (reports as 26.10); `mysql_native_password`
+  is removed entirely, so the earlier plan to switch the user plugin was
+  dropped. Fix: `allowPublicKeyRetrieval: true` + `ssl: false` in the pool
+  in `server/src/app.ts` (OK on the internal container network only).
+  Fallback if MySQL breaks again: pin `mysql:8.0` (see steering).
+- Runtime is podman, not docker (`podman compose up --build server`).
+- New `server/src/middleware/auth.ts` `requireAuth`: Bearer JWT, HS256
+  pinned, 401 on missing/invalid/expired, 500 if JWT_SECRET unset.
+  Applied to `PUT /site/:siteId` only. Reads stay public by design.
+- `updateSite` controller now takes `userId` from the verified token
+  instead of the request body.
+- Verified with a throwaway script (9 cases: no header, wrong scheme,
+  garbage, wrong secret, expired, alg none, HS512, bad payload, valid;
+  plus missing secret). No test framework yet, so not committed.
+
 ## Next up
 
 Ordering rationale: the Postgres migration (7) rewrites every data access in
@@ -74,8 +90,11 @@ no dependencies on the others and can proceed any time; its seed-on-init
 DB bootstrap requirement is easiest to satisfy while the DB layer is being
 touched for Postgres, so 7 -> 8 in that order is natural but not required.
 
-1. [ ] Add JWT verification middleware on server API routes (currently all
-   API endpoints are unauthenticated; CORS is still `*` too).
+1. [x] JWT verification middleware (done, writes only; see Done #5).
+   Follow-ups: frontend must send the Bearer token when saveEditSite is
+   implemented; decide whether reads should require login (would need
+   token on every fetch plus 401 handling, and conflicts with anonymous
+   AWS demo browsing); tighten CORS before public deployment.
 2. [ ] Audit `pictures/` service (no package.json found, needs inspection).
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
    18 moderate vulns in jest's glob/minimatch dep tree (only fix short of

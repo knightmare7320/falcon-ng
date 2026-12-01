@@ -35,7 +35,7 @@ export function updateSite(req: Express.Request, res: Express.Response, next: Ex
     repairPriorityId: req.body.repairPriorityId,
     timezoneId      : req.body.timezoneId,
     orgClusterId    : req.body.orgClusterId,
-    userId          : req.body.userId,
+    userId          : res.locals.user.userId, // from the verified token, never the request body
   };
   Site.get(
     req.app.locals.db,

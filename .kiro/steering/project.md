@@ -39,8 +39,17 @@ Docker Compose stack, all services in this repo:
   /admin); expired tokens are cleared, redirect to /login.
 - Seed login: `test@test.com` / `demo123$` (mysql/dml/24_user_login_dml.sql,
   userId 3 "Brian Knight").
-- Server does NOT yet verify JWTs on API routes (CORS `*`, no auth
-  middleware) - known gap.
+- `requireAuth` middleware (`server/src/middleware/auth.ts`) verifies
+  `Authorization: Bearer <jwt>` (HS256 pinned) and sets `res.locals.user`
+  `{ userId, fullName }`. It is applied ONLY to write routes (currently
+  `PUT /site/:siteId`). Read-only GETs are intentionally public because
+  the SPA is browsable before login and loads lookup lists at startup.
+  Any NEW write (POST/PUT/PATCH/DELETE) route must use `requireAuth` and
+  take the acting user from `res.locals.user`, never from the request body.
+- The frontend does not send the token yet (no Authorization header on any
+  fetch); this is needed when `saveEditSite` is implemented.
+- CORS is still `*` (harmless behind nginx same-origin `/api`, tighten
+  before any public deployment).
 
 ## Conventions
 - Server: callback-style models (`static get(db, params, result)`), thin
