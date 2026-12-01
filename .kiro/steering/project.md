@@ -26,8 +26,8 @@ Docker Compose stack, all services in this repo:
   use perl/sed for edits when str_replace fails to match.
 - `nginx/` - reverse proxy, only exposed port (80 -> 8000).
 - `pictures/` - static picture server.
-- `auth/` - DEAD CODE. Orphaned CommonJS auth service, not in compose,
-  superseded by server/src auth. Candidate for deletion.
+- `auth/` - REMOVED (Dec 2025). Was an orphaned CommonJS auth service;
+  auth now lives in server/src.
 - `kubernetes/` - old manifests, not maintained.
 
 ## Auth design (implemented Dec 2025)
@@ -48,3 +48,37 @@ Docker Compose stack, all services in this repo:
 - Frontend: Redux slices + listener-middleware effects handle all async;
   services in `util/*.service.ts`; CSS modules.
 - npm dependencies are pinned with caret ranges; do not use `*` versions.
+
+## Future goals (owner directive, weigh in design decisions)
+
+### AWS demo/sandbox hosting
+The owner wants the option to host this as a demo/sandbox project in AWS.
+Prefer decisions that work for that target:
+- Keep everything containerized and 12-factor (config via env vars, no
+  secrets in images, stateless app containers) so services can run on
+  ECS/Fargate, App Runner, or Lightsail with minimal rework.
+- The static SPA should stay deployable to S3 + CloudFront (the nginx proxy
+  is a local-dev convenience, not a deployment requirement).
+- Data volume should be portable: DB seed scripts must be able to
+  initialize a fresh instance (RDS or containerized), not just the local
+  docker volume.
+- Cost-conscious defaults for a personal demo (small instance classes,
+  autoscaling off or minimal, no services that charge for idle).
+
+### Migrate MySQL -> Postgres
+The owner is dissatisfied with constant MySQL changes and wants to move
+back to Postgres at some point. Treat the current MySQL layer as
+replaceable:
+- The server's SQL lives in two places: stored procedures under
+  `mysql/procedures/` (FalconCode) and inline queries in
+  `server/src/models/`. A Postgres migration must port both; the
+  procedures could be ported to PL/pgSQL functions or inlined into the
+  models (inline is preferred - fewer moving parts).
+- mysql2 pool/queries in models use callback style; pg supports a
+  promise API, so the model layer should be rewritten to async/await
+  rather than a mechanical translation.
+- When making changes to the MySQL layer from now on, avoid adding NEW
+  stored procedures if the logic could reasonably live in TypeScript in
+  the model layer - that reduces future migration surface.
+- The two-schema split (FalconCode/FalconData) maps to two Postgres
+  schemas or just public with naming prefixes; decide at migration time.

@@ -54,15 +54,41 @@ Update after each work session.
   - `PicturesTab/index.tsx`: `_` prefixed unused params, fixed malformed
     img src attribute (mismatched quote in original), added missing `key`.
 
+### 4. Merge of origin/main dependency updates (Dec 2025)
+- Merged `origin/main` (48ed9b8 "misc"): react deps (FontAwesome 7,
+  Vite 7, TS 5.9, RTK, React Query, Router bumps), pictures deps,
+  mysql Dockerfile newline fix. All accepted; frontend builds clean.
+- Conflict on `server/src/package.json` resolved by keeping our pinned
+  + audited versions (upstream still had `"*"` wildcards).
+- `npm audit fix` in react/ cleared the maplibre critical; 18 moderate
+  remain, all in jest@30's glob/minimatch tree (dev-only, see item 3).
+
 ## Next up
+
+Ordering rationale: the Postgres migration (7) rewrites every data access in
+the server, so items 1 and 3 (JWT middleware + test foundation) must land
+BEFORE it to have a safety net while the model layer is rebuilt. Postgres
+also argues for resolving the model-layer conventions (async/await, logic
+in TS instead of stored procedures) as part of that work. Item 8 (AWS) has
+no dependencies on the others and can proceed any time; its seed-on-init
+DB bootstrap requirement is easiest to satisfy while the DB layer is being
+touched for Postgres, so 7 -> 8 in that order is natural but not required.
+
 1. [ ] Add JWT verification middleware on server API routes (currently all
    API endpoints are unauthenticated; CORS is still `*` too).
 2. [ ] Audit `pictures/` service (no package.json found, needs inspection).
-3. [ ] Test foundation: React Testing Library (jest is already a dep),
-   API tests for server.
+3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
+   18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
+   waiting for jest to patch upstream). API tests for server.
 4. [ ] Remove `moment` (deprecated) in favor of `date-fns` or `dayjs`.
 5. [ ] Modernize/update remaining deps (react build deps, etc.).
 6. [ ] Revisit `kubernetes/` - delete or refresh.
+7. [ ] Plan Postgres migration (see steering: future goals). Decide
+   schema mapping, port procedures to TS model layer where sensible,
+   rewrite models as async/await.
+8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
+   Containerized services already align; needs IaC choice (CDK vs
+   Terraform), S3+CloudFront for SPA, and seed-on-init DB bootstrap.
 
 ## Known gaps / decisions pending
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
