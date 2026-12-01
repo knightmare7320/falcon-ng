@@ -35,7 +35,12 @@ const dbPool = createPool({
    idleTimeout: 60000, // idle connections timeout, in milliseconds, the default value 60000
    queueLimit: 0,
    enableKeepAlive: true,
-   keepAliveInitialDelay: 0
+   keepAliveInitialDelay: 0,
+   // MySQL 9.x removed mysql_native_password; caching_sha2_password is the
+   // only remaining plugin and requires public key retrieval on a plain TCP
+   // connection. This is safe on the internal container network.
+   allowPublicKeyRetrieval: true,
+   ssl: false,
 });
 app.locals.db = dbPool;
 
