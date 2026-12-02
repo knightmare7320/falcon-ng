@@ -87,6 +87,8 @@ CREATE TABLE `User` (
   KEY `User_modifiedById_fkey` (`modifiedById`),
   CONSTRAINT `User_modifiedById_fkey` FOREIGN KEY (`modifiedById`) REFERENCES `User` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 );
+-- Login needs only the display name columns of User.
+GRANT SELECT (`id`, `firstName`, `lastName`) ON `User` TO falcon;
 
 CREATE TABLE `UserLogin` (
   `userId`                int          NOT NULL,
@@ -100,6 +102,9 @@ CREATE TABLE `UserLogin` (
   PRIMARY KEY (`userId`),
   CONSTRAINT `UserLogin_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 );
+-- Login reads the row and updates only its attempt bookkeeping, never the password.
+GRANT SELECT ON `UserLogin` TO falcon;
+GRANT UPDATE (`lastLoginSuccess`, `lastLoginAttempt`, `failedLoginCount`) ON `UserLogin` TO falcon;
 
 CREATE TABLE `Region` (
   `id`   int          NOT NULL AUTO_INCREMENT,

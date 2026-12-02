@@ -56,10 +56,16 @@ Docker Compose stack, all services in this repo:
 - Frontend stores token in localStorage; `checkAuthLoader` in
   `react/src/util/auth.service.ts` guards routes (currently /settings and
   /admin); expired tokens are cleared, redirect to /login.
-- DB PERMISSIONS: the app user `falcon` only has EXECUTE on the FalconCode
-  procedures plus SELECT on Timezone. The auth model queries
-  `FalconData.UserLogin`/`User` directly, so it needs table grants (see
-  UPGRADE-LOG "Next up" 0); until applied, login returns "Login error."
+- DB PERMISSIONS (owner decision, Dec 2025): business logic is moving into
+  the server, so the app user `falcon` may access tables directly, not only
+  through stored procedures. Keep grants as narrow as the code needs
+  (column-level where practical) and put each GRANT right after its
+  CREATE TABLE in `mysql/ddl/10_falcon_ddl.sql`; DDL only runs on a fresh
+  volume, so apply the same GRANT to the live DB too
+  (`podman exec falcon_mysql mysql -u root -p... -e "GRANT ..."`).
+  Current table grants: SELECT Timezone; SELECT UserLogin; UPDATE
+  UserLogin(lastLoginSuccess, lastLoginAttempt, failedLoginCount);
+  SELECT User(id, firstName, lastName). `falcon` cannot change passwords.
 - Seed login: `test@test.com` / `demo123$` (mysql/dml/24_user_login_dml.sql,
   userId 3 "Brian Knight").
 - `requireAuth` middleware (`server/src/middleware/auth.ts`) verifies

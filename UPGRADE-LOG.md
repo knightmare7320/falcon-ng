@@ -152,25 +152,20 @@ container) plus read-only probes of the live stack. Defects, worst first:
   was only verified by module load and type-check, not against the real
   database. Not caused by the rebuild.
 
+### 10. Login fixed: DB grants for the app user (Dec 2025)
+- Owner approved direct table access for the app user (business logic is
+  moving into the server code, and the DB engine will change anyway).
+- Added to `mysql/ddl/10_falcon_ddl.sql` and applied live: SELECT
+  `UserLogin`; UPDATE `UserLogin`(lastLoginSuccess, lastLoginAttempt,
+  failedLoginCount); SELECT `User`(id, firstName, lastName).
+- Verified for real this time against the live stack: password-column
+  UPDATE and other User columns are denied; wrong password 401 and
+  failedLoginCount 1; unknown user 401; correct login 200 with userId 3,
+  "Brian Knight", token, and failedLoginCount reset to 0; PUT with that
+  token 200 (401 without). Lesson: verify auth against the real DB, not
+  just module load.
+
 ## Next up
-0. [ ] Grant `falcon` table access for auth (needs owner approval, it is a
-   permission change on the DB): `GRANT SELECT ON FalconData.UserLogin`,
-   `GRANT UPDATE (lastLoginSuccess, lastLoginAttempt, failedLoginCount) ON
-   FalconData.UserLogin`, `GRANT SELECT (id, firstName, lastName) ON
-   FalconData.User` to `falcon`. Add the same GRANTs to
-   `mysql/ddl/10_falcon_ddl.sql` (next to the Timezone grant) for fresh
-   volumes, apply to the live DB, then verify login and a token-bearing
-   PUT end to end.
-
-Ordering rationale: the Postgres migration (7) rewrites every data access in
-the server, so items 1 and 3 (JWT middleware + test foundation) must land
-BEFORE it to have a safety net while the model layer is rebuilt. Postgres
-also argues for resolving the model-layer conventions (async/await, logic
-in TS instead of stored procedures) as part of that work. Item 8 (AWS) has
-no dependencies on the others and can proceed any time; its seed-on-init
-DB bootstrap requirement is easiest to satisfy while the DB layer is being
-touched for Postgres, so 7 -> 8 in that order is natural but not required.
-
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
    public deployment; add `requireAuth` to any specific reads the owner
