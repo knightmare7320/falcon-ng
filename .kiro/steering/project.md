@@ -41,8 +41,8 @@ Docker Compose stack, all services in this repo:
   Second cause, fixed for pictures only: a service without a
   `.dockerignore` has its HOST `src/node_modules` (macOS binaries, old
   versions) copied over the image's fresh Linux install by `COPY src .`.
-  `pictures/.dockerignore` fixes it; `server/` still lacks one (its image
-  holds both darwin and linux esbuild; works only because versions match).
+  `pictures/.dockerignore` and `server/.dockerignore` fix it (react already
+  had one). Any new service needs one too.
   Also: `package-lock.json` is gitignored and not copied into images, so
   installs float within the package.json ranges.
 - `auth/` - REMOVED (Dec 2025). Was an orphaned CommonJS auth service;
@@ -56,6 +56,10 @@ Docker Compose stack, all services in this repo:
 - Frontend stores token in localStorage; `checkAuthLoader` in
   `react/src/util/auth.service.ts` guards routes (currently /settings and
   /admin); expired tokens are cleared, redirect to /login.
+- DB PERMISSIONS: the app user `falcon` only has EXECUTE on the FalconCode
+  procedures plus SELECT on Timezone. The auth model queries
+  `FalconData.UserLogin`/`User` directly, so it needs table grants (see
+  UPGRADE-LOG "Next up" 0); until applied, login returns "Login error."
 - Seed login: `test@test.com` / `demo123$` (mysql/dml/24_user_login_dml.sql,
   userId 3 "Brian Knight").
 - `requireAuth` middleware (`server/src/middleware/auth.ts`) verifies

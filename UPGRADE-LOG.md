@@ -141,7 +141,26 @@ container) plus read-only probes of the live stack. Defects, worst first:
   the corrupt-file case (covered by the harness).
 - Same flaw remains in `server/` (no .dockerignore), see Next up.
 
+### 9. Server .dockerignore (Dec 2025)
+- Added `server/.dockerignore` (same flaw as pictures). Server image now
+  has linux-arm64 esbuild only. Server volume recreated (nginx and react
+  depend on server, so all three were recreated). Public reads, search,
+  geo, and the PUT 401 checks (no token, garbage token) verified live.
+- FOUND: DB-backed login has never worked on the live stack. The `falcon`
+  DB user cannot SELECT `FalconData.UserLogin` (ER_TABLEACCESS_DENIED), so
+  /auth/login returns 500 "Login error." My earlier auth work (Done #2)
+  was only verified by module load and type-check, not against the real
+  database. Not caused by the rebuild.
+
 ## Next up
+0. [ ] Grant `falcon` table access for auth (needs owner approval, it is a
+   permission change on the DB): `GRANT SELECT ON FalconData.UserLogin`,
+   `GRANT UPDATE (lastLoginSuccess, lastLoginAttempt, failedLoginCount) ON
+   FalconData.UserLogin`, `GRANT SELECT (id, firstName, lastName) ON
+   FalconData.User` to `falcon`. Add the same GRANTs to
+   `mysql/ddl/10_falcon_ddl.sql` (next to the Timezone grant) for fresh
+   volumes, apply to the live DB, then verify login and a token-bearing
+   PUT end to end.
 
 Ordering rationale: the Postgres migration (7) rewrites every data access in
 the server, so items 1 and 3 (JWT middleware + test foundation) must land
@@ -160,8 +179,7 @@ touched for Postgres, so 7 -> 8 in that order is natural but not required.
    Cache-Control (or rely on CloudFront), pin the Dockerfile base image
    and use `npm ci` once lockfiles are committed, caption fetch stub in
    the frontend.
-2b. [ ] Add `server/.dockerignore` (same host-node_modules flaw as
-   pictures), then recreate the server volume. Decide whether to commit
+2b. [ ] (.dockerignore part done, see Done #9.) Decide whether to commit
    `package-lock.json` files (currently gitignored) so builds are
    reproducible; needed before AWS.
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
