@@ -31,11 +31,20 @@ Docker Compose stack, all services in this repo:
   `/list/:code`, `/image/:code/:selection?width&height&format&crop`,
   `/text/:code/:selection`. Public, no auth, never receives the JWT.
   Audited Dec 2025, see UPGRADE-LOG #7 for open defects.
-- GOTCHA: each service mounts a named volume over `/app/node_modules`, so
-  changing a package.json does NOT update a running stack until that
-  service's volume is removed (`podman volume ls`, `podman volume rm`) and
-  the image rebuilt. Verified stale for pictures (runs express 4.21.1 while
-  package.json says ^5.2.1); server is current.
+- GOTCHA (dependencies in containers): each service mounts a named volume
+  over `/app/node_modules`, and the volume is filled from the image only
+  when first created. Changing a package.json therefore does NOT update a
+  running stack until that service's volume is removed
+  (`podman volume ls`; stop+rm the service container and anything that
+  depends on it, e.g. nginx; `podman volume rm`; then
+  `podman-compose up -d --build <services>`).
+  Second cause, fixed for pictures only: a service without a
+  `.dockerignore` has its HOST `src/node_modules` (macOS binaries, old
+  versions) copied over the image's fresh Linux install by `COPY src .`.
+  `pictures/.dockerignore` fixes it; `server/` still lacks one (its image
+  holds both darwin and linux esbuild; works only because versions match).
+  Also: `package-lock.json` is gitignored and not copied into images, so
+  installs float within the package.json ranges.
 - `auth/` - REMOVED (Dec 2025). Was an orphaned CommonJS auth service;
   auth now lives in server/src.
 - `kubernetes/` - old manifests, not maintained.

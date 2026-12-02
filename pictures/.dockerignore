@@ -1,0 +1,4 @@
+# Never copy host (macOS) dependencies into the image: they overwrite the
+# Linux ones that `npm install` just installed, and pin old versions.
+**/node_modules
+.DS_Store

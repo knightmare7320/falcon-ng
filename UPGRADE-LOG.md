@@ -120,6 +120,27 @@ container) plus read-only probes of the live stack. Defects, worst first:
   `list` and `text` routes work; data is tracked in git so fresh clones
   have it.
 
+### 8. Pictures service fixes (Dec 2025)
+- `pictures/src/app.ts`: image is processed into a buffer instead of piped
+  (corrupt file -> 500, no crash or hang); width/height must be whole
+  numbers 1-4000; format limited to webp/jpeg/png and crop to sharp's fit
+  values (else 400); `:selection` validated like the cascade code (400);
+  text route uses readFile instead of a stream; the 404 fallback is now
+  `app.use` so it works on Express 5.
+- New `pictures/.dockerignore` (excludes node_modules, .DS_Store). Root
+  cause of the stale versions: without it `COPY src .` overwrote the
+  image's Linux install with the host's macOS node_modules. The pictures
+  volume was also recreated (nginx had to be stopped and recreated too,
+  because it depends on pictures).
+- Pictures container now runs express 5.3.0, sharp 0.34.5, nodemon 3.1.14,
+  Linux binaries only.
+- Verified: 28-case harness on Express 4.21.1 and 5.2.1 (0 failed, 0
+  uncaught exceptions), then live through nginx (list, image at the
+  frontend's 800x800, png, text, bad width/format 400, traversal, missing
+  site, 404, service alive after the old crash request). Not run live:
+  the corrupt-file case (covered by the harness).
+- Same flaw remains in `server/` (no .dockerignore), see Next up.
+
 ## Next up
 
 Ordering rationale: the Postgres migration (7) rewrites every data access in
@@ -135,10 +156,14 @@ touched for Postgres, so 7 -> 8 in that order is natural but not required.
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
    public deployment; add `requireAuth` to any specific reads the owner
    wants restricted.
-2. [ ] Fix pictures defects from Done #7, in `pictures/src/app.ts`: stream
-   error handling, width/height/format limits, validate `:selection`,
-   replace `app.get('*')` with `app.use` fallback; then refresh the
-   pictures node_modules volume so it actually runs Express 5.
+2. [x] Pictures defects fixed (Done #8). Remaining pictures items: add
+   Cache-Control (or rely on CloudFront), pin the Dockerfile base image
+   and use `npm ci` once lockfiles are committed, caption fetch stub in
+   the frontend.
+2b. [ ] Add `server/.dockerignore` (same host-node_modules flaw as
+   pictures), then recreate the server volume. Decide whether to commit
+   `package-lock.json` files (currently gitignored) so builds are
+   reproducible; needed before AWS.
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
    18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
    waiting for jest to patch upstream). API tests for server.
