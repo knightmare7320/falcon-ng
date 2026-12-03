@@ -1,7 +1,7 @@
 secrets
 node_modules
 .angular
-package-lock.json
+/package-lock.json
 *.env*
 hapi/prisma/migrations
 dist/

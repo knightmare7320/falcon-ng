@@ -43,8 +43,16 @@ Docker Compose stack, all services in this repo:
   versions) copied over the image's fresh Linux install by `COPY src .`.
   `pictures/.dockerignore` and `server/.dockerignore` fix it (react already
   had one). Any new service needs one too.
-  Also: `package-lock.json` is gitignored and not copied into images, so
-  installs float within the package.json ranges.
+  Lockfiles: `package-lock.json` is committed for `server/src`,
+  `pictures/src` and `react` (only the root one is ignored), and the
+  Dockerfiles run `npm ci`, so images match the lockfile exactly. To change
+  a dependency: `npm install <pkg>` in that project dir, commit both
+  package.json and the lockfile, then recreate the volume as above.
+- GOTCHA (podman VM): the VM has 2 GiB RAM and MySQL uses ~740 MB of it.
+  Building several images in parallel exhausted it and hung the VM (needed
+  `podman machine stop/start`; MySQL recovered cleanly). Build one image at
+  a time (`podman-compose build <svc>`), or raise it with
+  `podman machine stop; podman machine set --memory 4096; podman machine start`.
 - `auth/` - REMOVED (Dec 2025). Was an orphaned CommonJS auth service;
   auth now lives in server/src.
 - `kubernetes/` - old manifests, not maintained.

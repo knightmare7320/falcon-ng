@@ -5,9 +5,9 @@ RUN apt-get update && apt-get upgrade -y
 RUN mkdir /app && chown node:node /app
 USER node
 WORKDIR /app
-COPY --chown=node:node src/package.json .
-# RUN npm install ci --only=production
-RUN npm install
+# Install exactly what package-lock.json says (fails if it disagrees with package.json)
+COPY --chown=node:node src/package.json src/package-lock.json ./
+RUN npm ci
 COPY --chown=node:node src .
 # COPY --chown=node:node pictures /data/pictures
 EXPOSE 8000

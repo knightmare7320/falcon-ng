@@ -165,6 +165,29 @@ container) plus read-only probes of the live stack. Defects, worst first:
   token 200 (401 without). Lesson: verify auth against the real DB, not
   just module load.
 
+### 11. Lockfiles committed, Dockerfiles use npm ci (Dec 2025)
+- Removed the blanket `package-lock.json` ignore (now `/package-lock.json`,
+  root only: that lock is empty and belongs to the stray ncu helper).
+- Committed lockfiles for server/src, pictures/src, react. Regenerated the
+  pictures one (it pinned express 4.21.1 against a ^5.2.1 range); it
+  records all sharp platform binaries so a Mac-made lock works in Linux.
+- server, pictures and react Dockerfiles now `COPY package.json
+  package-lock.json` and `RUN npm ci`.
+- Verified after recreating all volumes: every installed package in the
+  three containers matches its lockfile (server 139, pictures 116, react
+  410 packages checked, 0 mismatches), Linux-only native binaries, and the
+  full stack passes end to end (public reads, pictures incl. 400 on bad
+  width, 401s, login, PUT with token 200, no errors in logs).
+- Incident: building three images in parallel hung the 2 GiB podman VM;
+  recovered with `podman machine stop/start` (hard stop, MySQL crash
+  recovery clean, 56,439 sites / 1,340 users intact). A macOS update
+  reboot then interrupted the final verification; resumed, nothing lost.
+- OPEN: `npm audit` on pictures reports high-severity `sharp` issues
+  (libvips/libheif/librsvg CVEs) whose only fix is `--force` to a
+  pre-release. Exposure is low: the service only decodes the repo's own
+  .jpg files, never uploads. Revisit when a stable sharp release fixes it.
+  Also react has 18 moderate dev-only audit findings (jest, see item 3).
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -174,9 +197,6 @@ container) plus read-only probes of the live stack. Defects, worst first:
    Cache-Control (or rely on CloudFront), pin the Dockerfile base image
    and use `npm ci` once lockfiles are committed, caption fetch stub in
    the frontend.
-2b. [ ] (.dockerignore part done, see Done #9.) Decide whether to commit
-   `package-lock.json` files (currently gitignored) so builds are
-   reproducible; needed before AWS.
 3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
    18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
    waiting for jest to patch upstream). API tests for server.
