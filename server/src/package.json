@@ -2,7 +2,8 @@
   "name": "falcon-server",
   "version": "1.0.0",
   "scripts": {
-    "start": "nodemon server.ts"
+    "start": "nodemon server.ts",
+    "test": "node --import tsx --test \"test/**/*.spec.ts\""
   },
   "type": "module",
   "private": true,

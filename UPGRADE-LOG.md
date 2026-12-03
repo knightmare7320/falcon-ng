@@ -188,6 +188,28 @@ container) plus read-only probes of the live stack. Defects, worst first:
   .jpg files, never uploads. Revisit when a stable sharp release fixes it.
   Also react has 18 moderate dev-only audit findings (jest, see item 3).
 
+### 12. Test foundation (Dec 2025)
+- react: removed unused jest, added Vitest + Testing Library + jsdom
+  (`vite.config.ts` test block, `src/test/setup.ts`). 31 tests: apiFetch,
+  auth.service, fetchGroup normalization, Breadcrumbs parent chain. This
+  also cleared all 18 dev-only audit findings (they came from jest's tree).
+- server: node:test + tsx, 57 tests: requireAuth (every rejection path and
+  the HS256 pin), login controller against a fake DB (lockout, failure and
+  success recording, response shape, no hash leak, DB error hides
+  internals), public-read list, PUT protection, and a router scan that
+  fails if any new write route lacks requireAuth.
+- pictures: node:test + tsx, 28 tests against Express 5.3.0 and real
+  sample images (resize dimensions, formats, corrupt file, limits,
+  traversal, 404). Host node_modules refreshed with `npm ci`.
+- Every suite was mutation-checked: 16 deliberate breakages (token not
+  sent, lockout removed, algorithm pin removed, auth dropped from PUT,
+  dimension cap removed, old `*` route restored, etc.) each failed the
+  expected tests, then the code was restored.
+- nodemon.json ignores `test/**`; `.dockerignore` (server, pictures)
+  excludes `src/test`.
+- Found while testing (NOT fixed, see Known gaps): three paging/sorting
+  parameter mismatches between frontend, controllers and models.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -197,13 +219,16 @@ container) plus read-only probes of the live stack. Defects, worst first:
    Cache-Control (or rely on CloudFront), pin the Dockerfile base image
    and use `npm ci` once lockfiles are committed, caption fetch stub in
    the frontend.
-3. [ ] Test foundation: React Testing Library; downgrade jest 30->29 to clear
-   18 moderate vulns in jest's glob/minimatch dep tree (only fix short of
-   waiting for jest to patch upstream). API tests for server.
+3. [x] Test foundation done (Done #12). Still missing: SQL-level tests
+   (see Known gaps / item 7 below).
 4. [ ] Remove `moment` (deprecated) in favor of `date-fns` or `dayjs`.
 5. [ ] Modernize/update remaining deps (react build deps, etc.).
 6. [ ] Revisit `kubernetes/` - delete or refresh.
-7. [ ] Plan Postgres migration (see steering: future goals). Decide
+7. [ ] Plan Postgres migration (see steering: future goals). FIRST add API
+   contract/snapshot tests that run against the live stack (current
+   responses of every GET endpoint), so the SQL rewrite can be diffed.
+   Fix the parameter bugs below before snapshotting, or the snapshots
+   will bake them in. Decide
    schema mapping, port procedures to TS model layer where sensible,
    rewrite models as async/await.
 8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
@@ -218,3 +243,17 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
 - `saveEditSite` in site.effects.ts is a stub (no actual API call yet).
+- PARAM MISMATCHES (found Dec 2025, verified on the live API):
+  - `GET /search`: the frontend sends `page_number`/`page_size`, the
+    controller reads `pageNumber`/`pageSize`, so the page size and page
+    number are ignored (`page_size=3` returns 10 rows; `pageSize=3`
+    returns 3). Search paging in the UI is broken.
+  - `GET /regions/perf`: `models/regions.ts` reads snake_case params
+    (`filter_string`, `order_by`, ...) that the controller never sets, so
+    sort, filter and paging are ignored (asc and desc return the same
+    order).
+  - `GET /sites/perf`: the controller never passes `filterString` or
+    `orderBy` although the model reads them.
+  l4Markets, l5Markets, orgClusters, mscs and bscs match.
+- `server/src/app.ts` uses `app.get('*')` for its 404, which throws on
+  Express 5 (same bug fixed in pictures). Fix when upgrading Express.

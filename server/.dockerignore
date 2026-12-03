@@ -2,3 +2,5 @@
 # Linux ones that `npm install` just installed, and pin old versions.
 **/node_modules
 .DS_Store
+# Tests run on the host (npm test), never inside the image.
+src/test

@@ -101,6 +101,27 @@ Docker Compose stack, all services in this repo:
   services in `util/*.service.ts`; CSS modules.
 - npm dependencies are pinned with caret ranges; do not use `*` versions.
 
+## Testing (added Dec 2025)
+Run on the host, one project at a time (not inside the containers):
+- `cd react && npm test` - Vitest + Testing Library (jsdom). Tests sit next
+  to the code as `*.test.ts(x)`; shared setup in `react/src/test/setup.ts`.
+  Type-checked by `npm run build`. jest was removed (it could not read
+  `import.meta.env`).
+- `cd server/src && npm test` and `cd pictures/src && npm test` - Node's
+  built-in runner (`node --import tsx --test`), no extra dependencies.
+  Specs are `src/test/*.spec.ts` (nodemon ignores them; `.dockerignore`
+  keeps them out of images). Pictures tests need `npm ci` on the host first.
+- Server tests use a fake DB (`server/src/test/helpers.ts` `makeFakeDb`), so
+  they cover controllers, middleware and routing, NOT the SQL. The SQL and
+  stored procedures are only exercised by hand against the live stack, so a
+  Postgres migration needs API contract/snapshot tests first.
+- `routes.spec.ts` enforces two rules: every public read is listed in
+  `PUBLIC_READS` (tighten a read = remove it there in the same commit), and
+  every POST/PUT/PATCH/DELETE route must use `requireAuth` (except
+  login/logout). It inspects Express 4 router internals.
+- After changing code, also verify against the real DB/stack: a past login
+  bug passed type-checks and module-load checks but never worked live.
+
 ## Future goals (owner directive, weigh in design decisions)
 
 ### AWS demo/sandbox hosting

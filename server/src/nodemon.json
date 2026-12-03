@@ -1,6 +1,6 @@
 {
   "watch": ["*"],
   "ext": "ts,json",
-  "ignore": ["**/*.spec.ts"],
+  "ignore": ["**/*.spec.ts", "test/**"],
   "exec": "tsx" 
 }
