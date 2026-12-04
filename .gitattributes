@@ -1,0 +1,13 @@
+# Line endings: store LF in the repository AND check out LF on every OS.
+# This overrides each machine's own core.autocrlf, so Mac, Windows and WSL
+# behave the same. (CRLF breaks shell scripts and env files inside Linux
+# containers, and makes diffs noisy when an editor flips a file's endings.)
+* text=auto eol=lf
+
+# Never convert binary files.
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ico  binary
