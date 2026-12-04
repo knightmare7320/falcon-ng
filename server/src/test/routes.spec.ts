@@ -4,26 +4,10 @@ import jwt from "jsonwebtoken";
 import app from "../app.ts";
 import { requireAuth } from "../middleware/auth.ts";
 import { listen, makeFakeDb } from "./helpers.ts";
+import { PUBLIC_READS } from "./paths.ts";
 
 const SECRET = "test-secret";
 
-// Owner decision (see steering): reads stay anonymous-accessible. If a read is
-// ever deliberately tightened, move it out of this list in the same commit.
-const PUBLIC_READS = [
-  "/regions", "/regions/perf",
-  "/l4Markets", "/l4Markets/perf/1",
-  "/l5Markets", "/l5Markets/perf/1",
-  "/orgClusters", "/orgClusters/perf/1",
-  "/mscs", "/mscs/perf",
-  "/bscs", "/bscs/perf",
-  "/sites/perf",
-  "/search?q=CH03",
-  "/geo/bounds/sites?minLat=1&maxLat=2&minLng=1&maxLng=2",
-  "/geo/tile/sites/1/1/1",
-  "/site/siteTypes", "/site/repairPriorities", "/site/structureTypes", "/site/timezones",
-  "/site/CH03XC254", "/site/CH03XC254/bts", "/site/CH03XC254/sectors",
-  "/site/CH03XC254/carriers", "/site/CH03XC254/nearest",
-];
 
 describe("route access rules", () => {
   let server: Awaited<ReturnType<typeof listen>>;

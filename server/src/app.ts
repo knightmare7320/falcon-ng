@@ -1,4 +1,5 @@
 import { join } from "path";
+import type { NextFunction, Request, Response } from "express";
 import express, { json, urlencoded } from "express";
 const app = express();
 import morgan from "morgan";
@@ -16,6 +17,7 @@ import mscsRoutes from "./routes/mscs.ts";
 import bscsRoutes from "./routes/bscs.ts";
 import geoRoutes from "./routes/geo.ts";
 import searchRoutes from "./routes/search.ts";
+import { sendError } from "./errors.ts";
 
 
 import path from 'path';
@@ -74,6 +76,13 @@ app.use("/search", searchRoutes);
 // });
 app.get('*', function(req, res){
   res.status(404).json({message: 'Server Error - 404'});
+});
+
+// Last resort for anything thrown or passed to next(err), such as malformed JSON
+// bodies: always answer with JSON, never Express's HTML page with a stack trace.
+app.use(function(err: unknown, req: Request, res: Response, next: NextFunction) {
+  if (res.headersSent) return next(err);
+  sendError(res, err);
 });
 
 export default app;

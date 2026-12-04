@@ -11,7 +11,6 @@ export default class Search {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }

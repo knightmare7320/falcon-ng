@@ -6,6 +6,17 @@ view/edit site equipment (BTS, sectors, carriers), performance data, and
 site pictures. Built for personal/portfolio use; originally authored ~2023-2024,
 being revived and modernized starting Dec 2025.
 
+## Working preferences (owner)
+- Prefer the correct approach over matching an existing project convention
+  when the two differ (for example: return a 404 for an unknown id, even
+  though the project's usual pattern is a blanket 500). Do not copy a bad
+  pattern just to stay consistent; fix small things properly, in the files
+  being touched anyway.
+- If the correct approach needs significant work (a sweep across many
+  files, a migration, a redesign), do the smallest safe thing now and add
+  the full change to `UPGRADE-LOG.md` ("Next up" or "Known gaps") with
+  enough detail to pick it up later.
+
 ## Architecture
 Docker Compose stack, all services in this repo:
 - `mysql/` - MySQL 8. Two schemas: `FalconCode` (stored procedures, lookup
@@ -109,6 +120,15 @@ Docker Compose stack, all services in this repo:
   controllers mapping req -> params -> model -> res.
 - Frontend: Redux slices + listener-middleware effects handle all async;
   services in `util/*.service.ts`; CSS modules.
+- Server errors (Dec 2025): handlers call `sendError(res, err)` from
+  `server/src/errors.ts`; models pass errors to the callback and do NOT log
+  them (sendError logs once). An unknown id is `new NotFoundError(...)`
+  (404). Bad input is a 400 before the database: `router.param(name,
+  integerParam)` from `middleware/params.ts` for path ids. Never send a
+  driver error to a client (it carries the SQL and DB user). `app.ts` ends
+  with a last-resort JSON error handler (no HTML/stack traces).
+  `test/errors.spec.ts` enforces this for every endpoint in
+  `test/paths.ts` (`PUBLIC_READS`): add each new GET endpoint to that list.
 - npm dependencies are pinned with caret ranges; do not use `*` versions.
 
 ## Testing (added Dec 2025)

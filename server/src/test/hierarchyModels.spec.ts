@@ -4,6 +4,7 @@ import L4Markets from "../models/l4Markets.ts";
 import L5Markets from "../models/l5Markets.ts";
 import OrgClusters from "../models/orgClusters.ts";
 import Sites from "../models/sites.ts";
+import { NotFoundError } from "../errors.ts";
 import { makeFakeDb } from "./helpers.ts";
 
 // The browse tables: each stored procedure returns a header row (the group being
@@ -85,10 +86,10 @@ for (const level of LEVELS) {
       assert.ok("setupAttempts" in res.rows[0], "other columns are kept");
     });
 
-    it("reports an unknown id as an error instead of throwing (no header row)", () => {
+    it("reports an unknown id as a NotFoundError instead of throwing (no header row)", () => {
       const db = makeFakeDb(() => ({ rows: [[], []] }));
       const { err, res } = collect(level.run, db);
-      assert.ok(err, "expected an error for an id that does not exist");
+      assert.ok(err instanceof NotFoundError, "expected a NotFoundError for an id that does not exist");
       assert.equal(res, null);
     });
 

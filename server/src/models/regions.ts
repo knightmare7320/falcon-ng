@@ -5,7 +5,6 @@ export default class Regions {
       sqlStr,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -29,7 +28,6 @@ export default class Regions {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }

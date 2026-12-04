@@ -1,5 +1,6 @@
 import Express from "express"
 import Geo from "../models/geo.ts"
+import { sendError } from "../errors.ts";
 /*
 Pseudocode - Tile numbers to lon./lat.
 This returns the NW-corner of the square. Use the function with xtile+1 and/or ytile+1 to get the other corners
@@ -35,7 +36,7 @@ export function getSiteBounds(req: Express.Request, res: Express.Response) {
   };
 
   if (isNaN(params.minLatitude) || isNaN(params.maxLatitude) || isNaN(params.minLongitude) || isNaN(params.maxLongitude)) {
-    res.status(500).json({message: 'Invalid geo bounds.'});
+    res.status(400).json({message: 'Invalid geo bounds.'});
     return;
   }
 
@@ -44,7 +45,7 @@ export function getSiteBounds(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -60,7 +61,7 @@ export function getSectorBounds(req: Express.Request, res: Express.Response) {
   };
 
   if (isNaN(params.minLatitude) || isNaN(params.maxLatitude) || isNaN(params.minLongitude) || isNaN(params.maxLongitude)) {
-    res.status(500).json({message: 'Invalid geo bounds.'});
+    res.status(400).json({message: 'Invalid geo bounds.'});
     return;
   }
 
@@ -69,7 +70,7 @@ export function getSectorBounds(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -84,7 +85,7 @@ export function getSiteTiles(req: Express.Request, res: Express.Response) {
   const zoom = +req.params.Z;
 
   if (isNaN(xTile) || isNaN(yTile) || isNaN(zoom)) {
-    res.status(500).json({message: 'Invalid tile selection.'});
+    res.status(400).json({message: 'Invalid tile selection.'});
     return;
   }
 
@@ -99,7 +100,7 @@ export function getSiteTiles(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -112,7 +113,7 @@ export function getSectorTiles(req: Express.Request, res: Express.Response) {
   const zoom = +req.params.Z;
 
   if (isNaN(xTile) || isNaN(yTile) || isNaN(zoom)) {
-    res.status(500).json({message: 'Invalid tile selection.'});
+    res.status(400).json({message: 'Invalid tile selection.'});
     return;
   }
 
@@ -127,7 +128,7 @@ export function getSectorTiles(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else {
         // TODO: improve/optimize this mess
         let out_array = [];
@@ -182,7 +183,7 @@ export function getSiteJson(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(formatSiteJson(result));
     }

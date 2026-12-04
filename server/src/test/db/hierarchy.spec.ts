@@ -6,6 +6,7 @@ import L4Markets from "../../models/l4Markets.ts";
 import L5Markets from "../../models/l5Markets.ts";
 import OrgClusters from "../../models/orgClusters.ts";
 import Sites from "../../models/sites.ts";
+import { NotFoundError } from "../../errors.ts";
 
 // Runs the real models against the real stored procedures in the running
 // MySQL container. Skipped unless FALCON_DB_TEST is set; use `npm run test:db`
@@ -117,11 +118,11 @@ describe("browse tables against the real database", { skip: !ENABLED && "set FAL
       });
 
       if (level.name !== "regions") {
-        it("an id that does not exist returns an error, not a crash", async () => {
+        it("an id that does not exist is a NotFoundError, not a crash", async () => {
           const key = Object.keys(level.base)[0];
           const { err } = await call(level, { [key]: 999999 });
-          assert.ok(err, "expected an error");
-          assert.ok(!/no callback/.test(String(err.message)), "request hung");
+          assert.ok(!/no callback/.test(String(err?.message)), "request hung");
+          assert.ok(err instanceof NotFoundError, `expected NotFoundError, got ${err}`);
         });
       }
     });

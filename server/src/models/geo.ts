@@ -12,7 +12,6 @@ export default class Geo {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -33,7 +32,6 @@ export default class Geo {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }

@@ -10,7 +10,6 @@ export default class Mscs {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -37,7 +36,6 @@ export default class Mscs {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }

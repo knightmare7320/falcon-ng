@@ -5,7 +5,6 @@ export default class Site {
       [params.cascadeCode],
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -40,7 +39,6 @@ export default class Site {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -55,7 +53,6 @@ export default class Site {
       [params.cascadeCode],
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -70,7 +67,6 @@ export default class Site {
       [params.cascadeCode],
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -85,7 +81,6 @@ export default class Site {
       [params.cascadeCode],
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -100,7 +95,6 @@ export default class Site {
       [params.cascadeCode],
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -114,7 +108,6 @@ export default class Site {
       'call FalconCode.getSiteTypes()',
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -127,7 +120,6 @@ export default class Site {
       'call FalconCode.getStructureTypes()',
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -140,7 +132,6 @@ export default class Site {
       'call FalconCode.getRepairPriorities()',
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -153,7 +144,6 @@ export default class Site {
       'call FalconCode.getTimezones()',
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }

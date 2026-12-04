@@ -1,3 +1,4 @@
+import { NotFoundError } from "../errors.ts";
 export default class l5Markets {
   static get(db, params, result) {
     const sqlStr = 'CALL FalconCode.getL5Markets(?)';
@@ -9,7 +10,6 @@ export default class l5Markets {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -33,7 +33,6 @@ export default class l5Markets {
       sqlParams,
       function(err, results) {
         if (err) {
-          console.error(err);
           result(err, null);
           return;
         }
@@ -41,7 +40,7 @@ export default class l5Markets {
         // throwing inside this driver callback would crash the whole server.
         const header = results[0] && results[0][0];
         if (!header) {
-          result(new Error("Not found"), null);
+          result(new NotFoundError("L4 market not found."), null);
           return;
         }
         let payload;

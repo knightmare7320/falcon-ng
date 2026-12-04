@@ -1,5 +1,6 @@
 import Express from "express"
 import Mscs from "../models/mscs.ts"
+import { sendError } from "../errors.ts";
 
 export function get(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
@@ -10,7 +11,7 @@ export function get(req: Express.Request, res: Express.Response, next: Express.N
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json({ ...result });
     }
@@ -31,7 +32,7 @@ export function getPerf(req: Express.Request, res: Express.Response, next: Expre
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json({ ...result });
     }

@@ -262,6 +262,42 @@ container) plus read-only probes of the live stack. Defects, worst first:
   with the header, sites `bi99` total 1, unknown ids return 500 with no
   crash and zero crash lines in the log.
 
+### 15. Error handling cleanup (Dec 2025)
+- New `server/src/errors.ts`: `NotFoundError` and `sendError(res, err)`.
+  NotFoundError -> 404 with its message; client errors raised by Express
+  (malformed JSON, oversized body) -> their 4xx; everything else is logged
+  once and answered with a generic `500 {"message":"Internal server
+  error."}`. Driver errors, with their SQL text and DB user name, no longer
+  reach clients (they did, e.g. on `/l4Markets/perf/abc`).
+- All 29 `res.status(500).json({ message: err })` handlers across 10
+  controllers now use `sendError`. The login controller keeps its own
+  generic "Login error." 500s.
+- `app.ts` ends with a last-resort JSON error handler (NODE_ENV is not
+  production, so Express would otherwise return an HTML page with a stack
+  trace for a malformed JSON body or an exception inside a handler).
+- Unknown ids on the four browse-table endpoints are now 404
+  ("Region not found." etc.), via NotFoundError from the models.
+- Bad input is now a 400, not a 500 or a database error: path ids via
+  `router.param(..., integerParam)` (new `middleware/params.ts`; l4/l5/
+  orgClusters/bscs/site routes), the `id` query of `/sites/perf`, and the
+  four geo "Invalid ..." cases that returned 500.
+- 25 duplicate `console.error(err)` lines removed from the models so each
+  failure is logged exactly once (in `sendError`). Debug prints removed
+  from `models/sites.ts`.
+- Tests: new `test/errors.spec.ts` (61 cases: every GET endpoint with a
+  database failure gives a generic 500 that leaks nothing and logs once;
+  thrown exceptions; 404s; 400s that never reach the DB; malformed and
+  oversized bodies; `sendError` itself) and `test/paths.ts` (the shared
+  endpoint list). Totals: server 146 (171 with `npm run test:db`).
+- Mutation-checked: 9 deliberate breakages (leaking the raw error,
+  removing the last-resort handler, geo back to 500, no 404 mapping, a
+  duplicate log, missing param check, missing sites id check, trusting any
+  4xx, plain Error instead of NotFoundError) each failed the right tests.
+- Verified live: unknown id 404, `abc` id 400, geo and malformed JSON 400,
+  a genuine DB error (`/regions/perf?pageNumber=abc`) gives the generic 500
+  with the detail only in the server log; all endpoints, login and the
+  token-bearing PUT still work; no crash lines.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -287,6 +323,8 @@ container) plus read-only probes of the live stack. Defects, worst first:
 8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
    Containerized services already align; needs IaC choice (CDK vs
    Terraform), S3+CloudFront for SPA, and seed-on-init DB bootstrap.
+9. [ ] Validate numeric query parameters (see Known gaps): needs a small
+   shared helper and a pass over about 8 controllers.
 
 ## Known gaps / decisions pending
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
@@ -296,12 +334,15 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
 - `saveEditSite` in site.effects.ts is a stub (no actual API call yet).
-- Unknown parent ids (e.g. `/l4Markets/perf/999999`) now return 500 with
-  `{"message":{}}`; should be a 404 with a message. Controllers all do
-  `res.status(500).json({ message: err })`, which serializes an Error as
-  `{}` and, for database errors, returns the raw driver object including
-  the SQL text and DB user (seen on `/mscs/perf` before its fix). Replace
-  with a generic message and log the detail server-side.
+- Numeric query parameters are not validated: `+req.query.pageNumber`,
+  `pageSize`, `equipmentVendorId` and similar become `NaN` for input like
+  `?pageNumber=abc`, reach MySQL, and fail there. The client now gets a
+  generic 500 (it used to get the SQL); the correct answer is a 400. Add a
+  shared `parseIntParam`/schema helper and apply it in the controllers that
+  read `req.query` (regions, l4Markets, l5Markets, orgClusters, sites,
+  mscs, bscs, search, geo). Also decide limits (pageSize max).
+- Leftover debug `console.log(sqlStr, sqlParams)` in `models/bscs.ts` and
+  `models/mscs.ts` (it prints every query with its parameters).
 - KPI column names: six perf procs (`getBscsPerf`, `getL4MarketsPerf`,
   `getL5MarketsPerf`, `getMscsPerf`, `getOrgClustersPerf`,
   `getRegionsPerf`) return `successulCalls` (typo) and some use

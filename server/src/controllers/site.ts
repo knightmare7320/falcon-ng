@@ -1,5 +1,6 @@
 import Express from "express"
 import Site from "../models/site.ts"
+import { sendError } from "../errors.ts";
 
 export function get(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
@@ -10,7 +11,7 @@ export function get(req: Express.Request, res: Express.Response, next: Express.N
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json({ ...result });
     }
@@ -42,7 +43,7 @@ export function updateSite(req: Express.Request, res: Express.Response, next: Ex
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json({ ...result });
     }
@@ -58,7 +59,7 @@ export function getBts(req: Express.Request, res: Express.Response, next: Expres
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -74,7 +75,7 @@ export function getSectors(req: Express.Request, res: Express.Response, next: Ex
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -90,7 +91,7 @@ export function getCarriers(req: Express.Request, res: Express.Response, next: E
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json(result);
     }
@@ -106,7 +107,7 @@ export function getNearest(req: Express.Request, res: Express.Response) {
     params,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json( result );
     }
@@ -118,7 +119,7 @@ export function getSiteTypes(req: Express.Request, res: Express.Response) {
     req.app.locals.db,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json( result );
     }
@@ -129,7 +130,7 @@ export function getRepairPriorities(req: Express.Request, res: Express.Response)
     req.app.locals.db,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json( result );
     }
@@ -140,7 +141,7 @@ export function getStructureTypes(req: Express.Request, res: Express.Response) {
     req.app.locals.db,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json( result );
     }
@@ -151,7 +152,7 @@ export function getTimezones(req: Express.Request, res: Express.Response) {
     req.app.locals.db,
     (err, result) => {
       if (err)
-        res.status(500).json({ message: err });
+        sendError(res, err);
       else
         res.status(200).json( result );
     }
