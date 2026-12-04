@@ -1,0 +1,5 @@
+# Commits that only reformat files. GitHub uses this file automatically.
+# Locally, once per clone:  git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Normalize line endings to LF (CRLF -> LF in 103 files)
+09d93239e4e024712b0a8953962a9cd6376c3e6b

@@ -33,8 +33,7 @@ Docker Compose stack, all services in this repo:
 - `react/` - SPA, React 19, Vite 6, TypeScript, Redux Toolkit (slices +
   createListenerMiddleware "effects" files), React Router v7 (browser
   router), React Query, Leaflet/react-leaflet for maps. Pages under
-  `react/src/pages`. IMPORTANT: many source files have CRLF line endings -
-  use perl/sed for edits when str_replace fails to match.
+  `react/src/pages`.
 - `nginx/` - reverse proxy, only exposed port (80 -> 8000).
 - `pictures/` - Express + sharp image service (package root `pictures/src/`,
   data in `pictures/pictures/<CASCADE>/<CASCADE>.<NNN|N>.jpg|txt`, tracked in
@@ -129,6 +128,12 @@ Docker Compose stack, all services in this repo:
   with a last-resort JSON error handler (no HTML/stack traces).
   `test/errors.spec.ts` enforces this for every endpoint in
   `test/paths.ts` (`PUBLIC_READS`): add each new GET endpoint to that list.
+- Line endings (Dec 2025): LF everywhere, UTF-8. Enforced by `.gitattributes`
+  (`* text=auto eol=lf`, which overrides any machine's `core.autocrlf`),
+  `.editorconfig` and `files.eol` in `.vscode/settings.json`. Before this,
+  103 files were committed as CRLF; they were converted in one commit
+  (`09d9323`, listed in `.git-blame-ignore-revs`). Do not write CRLF.
+  New files created on Windows/WSL are fine: git converts them to LF.
 - npm dependencies are pinned with caret ranges; do not use `*` versions.
 
 ## Testing (added Dec 2025)

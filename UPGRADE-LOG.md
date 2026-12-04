@@ -298,6 +298,28 @@ container) plus read-only probes of the live stack. Defects, worst first:
   with the detail only in the server log; all endpoints, login and the
   token-bearing PUT still work; no crash lines.
 
+### 16. Line endings normalized to LF (Dec 2025)
+- Cause: no `.gitattributes`, no `.editorconfig`, no `core.autocrlf`; files
+  committed from Windows stayed CRLF while Mac/WSL files were LF. 103 of
+  229 tracked text files were CRLF (84 of them in react/, plus
+  `docker-compose.yaml`, `kubernetes/*.yaml`, three Dockerfiles, 7 SQL
+  procedures). No file mixed both, all were valid UTF-8, no BOMs.
+- Added `.gitattributes` (`* text=auto eol=lf`, images marked binary),
+  a minimal `.editorconfig` (utf-8, lf) and `"files.eol": "\n"` in
+  `.vscode/settings.json`.
+- Converted the 103 files in one commit (`09d9323`). Proof it was
+  whitespace-only: a content hash of every text file (with CRLF folded to
+  LF) matched before and after, except the intended `.vscode/settings.json`
+  edit. Afterwards the index holds 229 LF files and 0 CRLF.
+- `.git-blame-ignore-revs` lists that commit (GitHub honors it; locally run
+  `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone).
+- Re-ran everything: server 146 (171 with test:db), pictures 28, react 36,
+  react build, compose file parses, lockfiles consistent, live stack OK.
+- OTHER MACHINES (Windows, WSL), once after pulling: commit or stash local
+  work first, then `git pull` and `git rm --cached -r . && git reset --hard`
+  to re-check-out every file as LF (this discards uncommitted changes).
+  `core.autocrlf` no longer matters there, `.gitattributes` decides.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
