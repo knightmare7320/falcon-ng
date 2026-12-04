@@ -37,14 +37,29 @@ export default class l5Markets {
           result(err, null);
           return;
         }
-        result(null, {
-          "parentId": results[0][0].parentId,
-          "parentName": results[0][0].parentName,
-          "id": results[0][0].groupId,
-          "name": results[0][0].groupName,
-          "totalRowCount": results[0][0].totalRowCount,
-          "rows": results[1].map(({l5MarketId, l5MarketName, ...row}) => {return {id: l5MarketId, name: l5MarketName, ...row}})
-        });
+        // An unknown id returns no header row. Report that as an error response;
+        // throwing inside this driver callback would crash the whole server.
+        const header = results[0] && results[0][0];
+        if (!header) {
+          result(new Error("Not found"), null);
+          return;
+        }
+        let payload;
+        try {
+          payload = {
+            "parentId": header.parentId,
+            "parentName": header.parentName,
+            "id": header.groupId,
+            "name": header.groupName,
+            "totalRowCount": header.totalRowCount,
+            "rows": results[1].map(({l5MarketId, l5MarketName, ...row}) => {return {id: l5MarketId, name: l5MarketName, ...row}})
+          };
+        } catch (error) {
+          console.error(error);
+          result(error, null);
+          return;
+        }
+        result(null, payload);
       }
     );   
   }

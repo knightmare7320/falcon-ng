@@ -21,21 +21,20 @@ BEGIN
 
    SET in_FILTER_STR = lower(coalesce(trim(in_FILTER_STR), ''));
 
-
-   SELECT   r.id         regionId
-          , r.name       regionName
-          , l4.id        l4MarketId
-          , l4.name      l4MarketName
-          , count(l5.id) totalRowCount
-   FROM     FalconData.Region r 
-            join      FalconData.L4Market l4 ON l4.regionId   = r.id
-            LEFT JOIN FalconData.L5Market l5 ON l5.l4MarketId = l4.id
-   WHERE    l4.id = in_L4_MARKET_ID
-   AND      lower(l5.name) like CONCAT('%', in_FILTER_STR, '%')
-   GROUP BY r.id
-          , r.name
-          , l4.id
-          , l4.name;
+   -- Header row: the L4 market being browsed (with its region as parent) and how
+   -- many L5 markets match the filter. Always returns exactly one row.
+   SELECT   r.id    parentId
+          , r.name  parentName
+          , l4.id   groupId
+          , l4.name groupName
+          , (  SELECT count(*)
+               FROM   FalconData.L5Market l5
+               WHERE  l5.l4MarketId = l4.id
+               AND    lower(l5.name) like CONCAT('%', in_FILTER_STR, '%')
+            )       totalRowCount
+   FROM     FalconData.L4Market l4
+            JOIN FalconData.Region r ON r.id = l4.regionId
+   WHERE    l4.id = in_L4_MARKET_ID;
      
    SELECT   id   l5MarketId
           , name l5MarketName

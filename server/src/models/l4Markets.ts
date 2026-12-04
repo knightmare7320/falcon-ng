@@ -37,12 +37,27 @@ export default class l4Markets {
           result(err, null);
           return;
         }
-        result(null, {
-          "id": results[0][0].groupId ,
-          "name": results[0][0].groupName,
-          "totalRowCount": results[0][0].totalRowCount,
-          "rows": results[1].map(({l4MarketId, l4MarketName, ...row}) => {return {id: l4MarketId, name: l4MarketName, ...row}})
-        });
+        // An unknown id returns no header row. Report that as an error response;
+        // throwing inside this driver callback would crash the whole server.
+        const header = results[0] && results[0][0];
+        if (!header) {
+          result(new Error("Not found"), null);
+          return;
+        }
+        let payload;
+        try {
+          payload = {
+            "id": header.groupId ,
+            "name": header.groupName,
+            "totalRowCount": header.totalRowCount,
+            "rows": results[1].map(({l4MarketId, l4MarketName, ...row}) => {return {id: l4MarketId, name: l4MarketName, ...row}})
+          };
+        } catch (error) {
+          console.error(error);
+          result(error, null);
+          return;
+        }
+        result(null, payload);
       }
     );      
   }

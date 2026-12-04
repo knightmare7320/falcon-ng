@@ -48,6 +48,10 @@ Docker Compose stack, all services in this repo:
   Dockerfiles run `npm ci`, so images match the lockfile exactly. To change
   a dependency: `npm install <pkg>` in that project dir, commit both
   package.json and the lockfile, then recreate the volume as above.
+- GOTCHA (stored procedures): `mysql/procedures/*.sql` only run on a fresh
+  volume. After editing one, apply it to the live DB:
+  `podman exec -i falcon_mysql mysql -u root -p<pw> < mysql/procedures/FalconCode.<name>.sql`
+  (each file drops, recreates and re-grants EXECUTE to falcon).
 - GOTCHA (dev loop): nodemon in the server container does NOT see edits
   made on the host (bind-mount events do not arrive), so after changing
   server code run `podman restart falcon_server`, and then
@@ -125,6 +129,10 @@ Run on the host, one project at a time (not inside the containers):
   `PUBLIC_READS` (tighten a read = remove it there in the same commit), and
   every POST/PUT/PATCH/DELETE route must use `requireAuth` (except
   login/logout). It inspects Express 4 router internals.
+- `cd server/src && npm run test:db` runs everything PLUS `test/db/*.spec.ts`,
+  which exercise the real models against the real stored procedures in the
+  running MySQL container (needs the stack up; reads `secrets/mysql.env`).
+  Plain `npm test` skips them. Run it after any SQL/procedure change.
 - After changing code, also verify against the real DB/stack: a past login
   bug passed type-checks and module-load checks but never worked live.
 

@@ -26,21 +26,20 @@ BEGIN
       )
    );
 
-
-   SELECT   l4.id        l4MarketId
-          , l4.name      l4MarketName
-          , l5.id        l5MarketId
-          , l5.name      l5MarketName
-          , count(l5.id) totalRowCount
-   FROM     FalconData.L4Market l4
-            JOIN      FalconData.L5Market   l5 ON l5.l4MarketId   = l4.id
-            left join FalconData.OrgCluster oc ON oc.l5MarketId = l5.id
-   WHERE    l5.id = in_L5_MARKET_ID
-   AND      lower(oc.name) like CONCAT('%', in_FILTER_STR, '%')
-   GROUP BY l4.id
-          , l4.name
-          , l5.id
-          , l5.name;               
+   -- Header row: the L5 market being browsed (with its L4 market as parent) and how
+   -- many clusters match the filter. Always returns exactly one row.
+   SELECT   l4.id   parentId
+          , l4.name parentName
+          , l5.id   groupId
+          , l5.name groupName
+          , (  SELECT count(*)
+               FROM   FalconData.OrgCluster oc
+               WHERE  oc.l5MarketId = l5.id
+               AND    lower(oc.name) like CONCAT('%', in_FILTER_STR, '%')
+            )       totalRowCount
+   FROM     FalconData.L5Market l5
+            JOIN FalconData.L4Market l4 ON l4.id = l5.l4MarketId
+   WHERE    l5.id = in_L5_MARKET_ID;               
    
    SELECT   id   orgClusterId
           , name orgClusterName 

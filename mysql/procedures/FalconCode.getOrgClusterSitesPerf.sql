@@ -27,18 +27,26 @@ BEGIN
       )
    );
 
-   -- Get the total number of records
-   select   l5.id       l5MarketId
-          , l5.name     l5MarketName
-          , oc.name     orgClusterName
-          , count(s.id) totalRowCount
-   from     FalconData.Site       s
-   join     FalconData.OrgCluster oc on oc.id = s.orgClusterId
-   join     FalconData.L5Market   l5 on l5.id = oc.l5MarketId
-   where    oc.id = in_ORG_CLUSTER_ID
-   group by l5.id
-          , l5.name
-          , oc.name;
+   -- Header row: the cluster being browsed (with its L5 market as parent) and how
+   -- many sites match the filter, using the same filter as the rows query below.
+   -- Always returns exactly one row.
+   SELECT   l5.id   parentId
+          , l5.name parentName
+          , oc.id   groupId
+          , oc.name groupName
+          , (  SELECT count(*)
+               FROM   FalconData.Site s
+               WHERE  s.orgClusterId = oc.id
+               AND    (   lower(s.name)        like CONCAT('%', in_FILTER_STR, '%')
+                       OR lower(s.cascadeCode) like CONCAT('%', in_FILTER_STR, '%')
+                       OR lower(s.address)     like CONCAT('%', in_FILTER_STR, '%')
+                       OR lower(s.city)        like CONCAT('%', in_FILTER_STR, '%')
+                       OR lower(s.zipCode)     like CONCAT('%', in_FILTER_STR, '%')
+                      )
+            )       totalRowCount
+   FROM     FalconData.OrgCluster oc
+            JOIN FalconData.L5Market l5 ON l5.id = oc.l5MarketId
+   WHERE    oc.id = in_ORG_CLUSTER_ID;
   
    select   id          siteId
           , cascadeCode

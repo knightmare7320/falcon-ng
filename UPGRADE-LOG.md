@@ -233,6 +233,35 @@ container) plus read-only probes of the live stack. Defects, worst first:
   returns 1 row; sites/perf desc returns `BI99XT003` first; mscs/perf 200
   with 171 rows; search pageSize=3 returns 3 rows and a different page 2.
 
+### 14. Browse-table headers, filters and a crash fixed (Dec 2025)
+- Found with the real models against the real DB: for l4Markets,
+  l5Markets and orgClusters a filter matching nothing (or an unknown id)
+  threw inside the mysql2 callback, which would crash the whole server
+  (no nodemon restart). Every level also returned no `name`/`id`/parent
+  (procs returned `regionName`, `l4MarketName`... while the models read
+  `groupName`, `parentName`...), so page titles were blank (" Region
+  Performance"). The sites proc's `totalRowCount` ignored the filter.
+- Fixed in the four stored procedures (`getL4MarketsPerf`,
+  `getL5MarketsPerf`, `getOrgClustersPerf`, `getOrgClusterSitesPerf`):
+  the header statement now returns `groupId`, `groupName` (and
+  `parentId`, `parentName` where there is a parent), always exactly one
+  row, with a filtered count subquery. Applied to the live DB (live
+  definitions were backed up first to /tmp/proc-backup, now lost on
+  reboot; git history has the old SQL) and grants re-checked.
+- The l4/l5/orgClusters models no longer throw on a missing header row;
+  they report an error to the caller (sites already did).
+- Tests: `hierarchyModels.spec.ts` (20 unit cases, models called directly
+  with a fake DB) and `test/db/hierarchy.spec.ts` (25 cases against the
+  real procedures: names and parents, empty and matching filters, count
+  consistency, asc/desc, paging without overlap, unknown ids, no uncaught
+  exceptions) run with `npm run test:db`. Mutation check: with the old
+  procedures put back, 8 db tests fail (all four levels); with the fixed
+  ones all 110 pass.
+- Verified live through nginx after `podman restart falcon_server` and
+  `falcon_nginx`: names and parents present, empty filters return total 0
+  with the header, sites `bi99` total 1, unknown ids return 500 with no
+  crash and zero crash lines in the log.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -250,9 +279,9 @@ container) plus read-only probes of the live stack. Defects, worst first:
 7. [ ] Plan Postgres migration (see steering: future goals). FIRST add API
    contract/snapshot tests that run against the live stack (current
    responses of every GET endpoint), so the SQL rewrite can be diffed.
-   The parameter bugs are fixed (Done #13); settle the two procedure
-   issues in Known gaps before snapshotting, or the snapshots will bake
-   them in. Decide
+   The parameter bugs are fixed (Done #13); the browse-table header/filter
+   issues are fixed (Done #14), so snapshots will not bake them in; see
+   Known gaps for the remaining response-shape issues. Decide
    schema mapping, port procedures to TS model layer where sensible,
    rewrite models as async/await.
 8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
@@ -267,17 +296,17 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
 - `saveEditSite` in site.effects.ts is a stub (no actual API call yet).
-- `getOrgClusterSitesPerf` (sites table): `totalRowCount` ignores the
-  filter, so with a filter the rows shrink but the total stays (e.g.
-  filter `bi99` returns 1 row with total 187), and the pager will show
-  empty pages. Regions and l4 procs count correctly. Fix = add the same
-  filter predicate to its count query (stored procedure change, needs the
-  live DB updated too). Became visible once the filter value started
-  reaching it.
-- Result-column mismatch: the perf models read `groupId`/`groupName`/
-  `parentId`, but at least the sites proc returns `l5MarketId`,
-  `l5MarketName`, `orgClusterName`; the l4Markets, l5Markets and
-  orgClusters perf responses also come back with no `name`/`id` (seen on
-  the live API). Not checked whether the UI relies on them.
+- Unknown parent ids (e.g. `/l4Markets/perf/999999`) now return 500 with
+  `{"message":{}}`; should be a 404 with a message. Controllers all do
+  `res.status(500).json({ message: err })`, which serializes an Error as
+  `{}` and, for database errors, returns the raw driver object including
+  the SQL text and DB user (seen on `/mscs/perf` before its fix). Replace
+  with a generic message and log the detail server-side.
+- KPI column names: six perf procs (`getBscsPerf`, `getL4MarketsPerf`,
+  `getL5MarketsPerf`, `getMscsPerf`, `getOrgClustersPerf`,
+  `getRegionsPerf`) return `successulCalls` (typo) and some use
+  `primaryBlocks`; the UI reads `successfulCalls` and `equipmentBlocks`
+  (the sites proc has them right). All values are NULL today so nothing
+  visibly breaks; it will when real KPI data is loaded.
 - `server/src/app.ts` uses `app.get('*')` for its 404, which throws on
   Express 5 (same bug fixed in pictures). Fix when upgrading Express.
