@@ -1,21 +1,14 @@
 import Express from "express"
 import Sites from "../models/sites.ts"
 import { sendError } from "../errors.ts";
+import { parseListQuery, intQuery } from "../validate.ts";
 
 export function getPerf(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
     groupType  : req.query.type,
-    groupId    : req.query.id         ? +req.query.id          : null,
-    filterString: req.query.filterString,
-    orderBy    : req.query.orderBy    ? req.query.orderBy    : null,
-    orderDir   : req.query.orderDir   ? req.query.orderDir    : null,
-    pageNumber : req.query.pageNumber ? +req.query.pageNumber : null,
-    pageSize   : req.query.pageSize   ? +req.query.pageSize   : null,
+    groupId    : intQuery(req.query, "id"),
+    ...parseListQuery(req.query),
   };
-  if (req.query.id !== undefined && !/^\d{1,9}$/.test(String(req.query.id))) {
-    res.status(400).json({ message: "Invalid id." });
-    return;
-  }
   Sites.getPerf(
     req.app.locals.db,
     params,

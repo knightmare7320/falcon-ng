@@ -20,7 +20,7 @@ BEGIN
    WHERE    b.equipmentVendorId = v.id
    AND      (in_MSC_ID              = -1 OR b.mscId              = in_MSC_ID)
    AND      (in_EQUIPMENT_VENDOR_ID = -1 OR b.equipmentVendorId  = in_EQUIPMENT_VENDOR_ID)
-   order by name;
+   order by b.name;
 END
 $$
 DELIMITER ;

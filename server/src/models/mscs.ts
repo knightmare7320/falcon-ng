@@ -4,7 +4,6 @@ export default class Mscs {
     const sqlParams = [
       params.equipmentVendorId
     ]
-    console.log(sqlStr, sqlParams);
     db.query(
       sqlStr,
       sqlParams,
@@ -30,7 +29,6 @@ export default class Mscs {
       params.pageNumber,
       params.pageSize,
     ];
-    console.log(sqlStr, sqlParams);
     db.query(
       sqlStr,
       sqlParams,

@@ -19,9 +19,16 @@ const CASES: { path: string; proc: string; params: unknown[] }[] = [
   { path: `/mscs/perf?${QUERY}`,                         proc: "getMscsPerf",            params: [null, ...PAGING] },
   { path: `/bscs/perf/9?${QUERY}`,                       proc: "getBscsPerf",            params: [9, null, ...PAGING] },
   { path: `/search?q=CH03&pageNumber=2&pageSize=3`,      proc: "getQuickSearch",         params: ["CH03", 2, 3] },
+  // the plain (non-perf) lookups: ids and the vendor filter must reach the procedure
+  { path: `/regions`,                                    proc: "getRegions",             params: [] },
+  { path: `/l4Markets/7`,                                proc: "getL4Markets",           params: [7] },
+  { path: `/l5Markets/7`,                                proc: "getL5Markets",           params: [7] },
+  { path: `/orgClusters/7`,                              proc: "getOrgClusters",         params: [7] },
+  { path: `/mscs?equipmentVendorId=5`,                   proc: "getMscs",                params: [5] },
+  { path: `/bscs/9?equipmentVendorId=5`,                 proc: "getBscs",                params: [9, 5] },
 ];
 
-describe("list endpoints pass sort, filter and paging to the database", () => {
+describe("endpoints pass their parameters to the database", () => {
   let server: Awaited<ReturnType<typeof listen>>;
   let db: ReturnType<typeof makeFakeDb>;
 

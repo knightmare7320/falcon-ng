@@ -126,6 +126,15 @@ Docker Compose stack, all services in this repo:
   integerParam)` from `middleware/params.ts` for path ids. Never send a
   driver error to a client (it carries the SQL and DB user). `app.ts` ends
   with a last-resort JSON error handler (no HTML/stack traces).
+  Query and path parameters are validated with the helpers in
+  `server/src/validate.ts` (`parseListQuery`, `parsePaging`, `intQuery`,
+  `textQuery`, `requiredNumber`, `wholeNumber`), which throw
+  `BadRequestError` (400); a handler just calls them, Express turns the
+  throw into the response. Never read `req.query`/`req.params` with a bare
+  `+value` or pass them to the database unchecked. Limits: page size 1-100,
+  page number up to 1,000,000, ids up to 9 digits, text up to 50 chars (the
+  procedures take VARCHAR(50)). Map bounds are only required to be finite
+  (the map wraps past +/-180) and tile x/y may be negative.
   `test/errors.spec.ts` enforces this for every endpoint in
   `test/paths.ts` (`PUBLIC_READS`): add each new GET endpoint to that list.
 - Line endings (Dec 2025): LF everywhere, UTF-8. Enforced by `.gitattributes`

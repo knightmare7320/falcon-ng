@@ -1,6 +1,7 @@
 import Express from "express"
 import Geo from "../models/geo.ts"
 import { sendError } from "../errors.ts";
+import { requiredNumber, wholeNumber } from "../validate.ts";
 /*
 Pseudocode - Tile numbers to lon./lat.
 This returns the NW-corner of the square. Use the function with xtile+1 and/or ytile+1 to get the other corners
@@ -27,18 +28,17 @@ const yToLatitude = (zoom, yTile) => {
   return latitudeDegrees;
 }
 
+const BOUNDS_ERROR = "Invalid geo bounds.";
+const TILE_ERROR = "Invalid tile selection.";
+const MAX_ZOOM = 30;
+
 export function getSiteBounds(req: Express.Request, res: Express.Response) {
   const params = {
-    minLatitude: +req.query.minLat,
-    maxLatitude: +req.query.maxLat,
-    minLongitude: +req.query.minLng,
-    maxLongitude: +req.query.maxLng,
+    minLatitude: requiredNumber(req.query, "minLat", BOUNDS_ERROR),
+    maxLatitude: requiredNumber(req.query, "maxLat", BOUNDS_ERROR),
+    minLongitude: requiredNumber(req.query, "minLng", BOUNDS_ERROR),
+    maxLongitude: requiredNumber(req.query, "maxLng", BOUNDS_ERROR),
   };
-
-  if (isNaN(params.minLatitude) || isNaN(params.maxLatitude) || isNaN(params.minLongitude) || isNaN(params.maxLongitude)) {
-    res.status(400).json({message: 'Invalid geo bounds.'});
-    return;
-  }
 
   Geo.getSites(
     req.app.locals.db,
@@ -54,16 +54,11 @@ export function getSiteBounds(req: Express.Request, res: Express.Response) {
 
 export function getSectorBounds(req: Express.Request, res: Express.Response) {
   const params = {
-    minLatitude: +req.query.minLat,
-    maxLatitude: +req.query.maxLat,
-    minLongitude: +req.query.minLng,
-    maxLongitude: +req.query.maxLng,
+    minLatitude: requiredNumber(req.query, "minLat", BOUNDS_ERROR),
+    maxLatitude: requiredNumber(req.query, "maxLat", BOUNDS_ERROR),
+    minLongitude: requiredNumber(req.query, "minLng", BOUNDS_ERROR),
+    maxLongitude: requiredNumber(req.query, "maxLng", BOUNDS_ERROR),
   };
-
-  if (isNaN(params.minLatitude) || isNaN(params.maxLatitude) || isNaN(params.minLongitude) || isNaN(params.maxLongitude)) {
-    res.status(400).json({message: 'Invalid geo bounds.'});
-    return;
-  }
 
   Geo.getSectors(
     req.app.locals.db,
@@ -80,14 +75,9 @@ export function getSectorBounds(req: Express.Request, res: Express.Response) {
 
 
 export function getSiteTiles(req: Express.Request, res: Express.Response) {
-  const xTile = +req.params.X;
-  const yTile = +req.params.Y;
-  const zoom = +req.params.Z;
-
-  if (isNaN(xTile) || isNaN(yTile) || isNaN(zoom)) {
-    res.status(400).json({message: 'Invalid tile selection.'});
-    return;
-  }
+  const xTile = wholeNumber(req.params.X, TILE_ERROR);
+  const yTile = wholeNumber(req.params.Y, TILE_ERROR);
+  const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
     min_latitude: yToLatitude(zoom, yTile+1),
@@ -108,14 +98,9 @@ export function getSiteTiles(req: Express.Request, res: Express.Response) {
 }
 
 export function getSectorTiles(req: Express.Request, res: Express.Response) {
-  const xTile = +req.params.X;
-  const yTile = +req.params.Y;
-  const zoom = +req.params.Z;
-
-  if (isNaN(xTile) || isNaN(yTile) || isNaN(zoom)) {
-    res.status(400).json({message: 'Invalid tile selection.'});
-    return;
-  }
+  const xTile = wholeNumber(req.params.X, TILE_ERROR);
+  const yTile = wholeNumber(req.params.Y, TILE_ERROR);
+  const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
     min_latitude: yToLatitude(zoom, yTile+1),
@@ -163,14 +148,9 @@ export function getSectorTiles(req: Express.Request, res: Express.Response) {
 
 
 export function getSiteJson(req: Express.Request, res: Express.Response) {
-  const xTile = +req.params.X;
-  const yTile = +req.params.Y;
-  const zoom = +req.params.Z;
-
-  if (isNaN(xTile) || isNaN(yTile) || isNaN(zoom)) {
-    res.status(400).json({message: 'Invalid tile selection.'});
-    return;
-  }
+  const xTile = wholeNumber(req.params.X, TILE_ERROR);
+  const yTile = wholeNumber(req.params.Y, TILE_ERROR);
+  const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
     min_latitude: yToLatitude(zoom, yTile+1),

@@ -1,18 +1,17 @@
 import { before, after, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createPool, type Pool } from "mysql2";
+import type { Pool } from "mysql2";
 import Regions from "../../models/regions.ts";
 import L4Markets from "../../models/l4Markets.ts";
 import L5Markets from "../../models/l5Markets.ts";
 import OrgClusters from "../../models/orgClusters.ts";
 import Sites from "../../models/sites.ts";
 import { NotFoundError } from "../../errors.ts";
+import { SKIP, connect } from "./helpers.ts";
 
 // Runs the real models against the real stored procedures in the running
-// MySQL container. Skipped unless FALCON_DB_TEST is set; use `npm run test:db`
-// (needs the stack up, MySQL published on 127.0.0.1:3306, secrets/mysql.env).
-// This is the safety net for changing the SQL, for example the Postgres move.
-const ENABLED = !!process.env.FALCON_DB_TEST;
+// MySQL container (see helpers.ts; run with `npm run test:db`). This is the
+// safety net for changing the SQL, for example the Postgres move.
 
 type Level = {
   name: string;
@@ -30,7 +29,7 @@ const LEVELS: Level[] = [
   { name: "sites",       run: (d, p, cb) => Sites.getPerf(d, p, cb),       base: { groupId: 1 },    orderBy: "cascadeCode", parent: true },
 ];
 
-describe("browse tables against the real database", { skip: !ENABLED && "set FALCON_DB_TEST=1 (npm run test:db)" }, () => {
+describe("browse tables against the real database", { skip: SKIP }, () => {
   let db: Pool;
   const uncaught: string[] = [];
   const onUncaught = (e: Error) => { uncaught.push(e.message); };
@@ -41,15 +40,7 @@ describe("browse tables against the real database", { skip: !ENABLED && "set FAL
     process.on("uncaughtException", onUncaught);
     console.log = () => {}; // the sites model logs every query
     console.error = () => {};
-    db = createPool({
-      host: process.env.FALCON_DB_HOST || "127.0.0.1",
-      port: Number(process.env.FALCON_DB_PORT || 3306),
-      user: process.env.MYSQL_USER,
-      password: process.env.MYSQL_PASSWORD,
-      database: "FalconCode",
-      allowPublicKeyRetrieval: true,
-      ssl: undefined,
-    });
+    db = connect();
   });
   after(() => {
     process.off("uncaughtException", onUncaught);

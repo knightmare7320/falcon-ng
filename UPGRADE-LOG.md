@@ -320,6 +320,43 @@ container) plus read-only probes of the live stack. Defects, worst first:
   to re-check-out every file as LF (this discards uncommitted changes).
   `core.autocrlf` no longer matters there, `.gitattributes` decides.
 
+### 17. Request parameter validation (Dec 2025)
+- New `server/src/validate.ts` and `BadRequestError` (400) in `errors.ts`.
+  Every list endpoint now takes its filter, sort and paging through one
+  `parseListQuery`: pageNumber 1-1,000,000, pageSize 1-100 (the UI offers 7,
+  15, 30), filterString/orderBy/q at most 50 characters, orderDir `asc` or
+  `desc` (any case), digits-only ids. Repeated parameters (`?a=1&a=2`) and
+  `a[b]=1` objects are rejected. Geo bounds must be finite numbers
+  (scientific notation allowed; no +/-180 limit because the map wraps) and
+  tile x/y/zoom whole numbers (x/y may be negative, zoom 0-30).
+- Used by regions, l4/l5/orgClusters, sites, mscs, bscs, search and geo
+  controllers; all hand-written `+req.query.x` coercions are gone. Before,
+  `?pageNumber=abc` or a repeated parameter failed inside MySQL (generic
+  500), a 100000-row page size was accepted, `orderDir=sideways` was
+  silently ignored, tile `0x10` and `1.5` and empty bounds were accepted.
+- Found and fixed on the way: `GET /bscs/:mscId?equipmentVendorId=` set
+  `switch_id`/`equipment_vendor_id`, names its model never read, so both
+  filters were dropped; the mscs perf endpoint passed the vendor id as a
+  raw string; the `getMscs` and `getBscs` stored procedures failed outright
+  (`Column 'name' in order clause is ambiguous`), so `/mscs` and `/bscs`
+  returned 500 (qualified `sw.name` / `b.name`, applied to the live DB,
+  old definitions backed up to /tmp/proc-backup). Neither endpoint is used
+  by the UI. Debug `console.log` lines removed from the mscs and bscs
+  models.
+- Tests: `validation.spec.ts` (every list endpoint against 20 bad inputs,
+  vendor ids, search, sites id, geo bounds and tiles, plus the limits and
+  the map-style values that must still work), the plain getters added to
+  `perfParams.spec.ts`, and `test/db/lookups.spec.ts` (mscs/bscs against
+  the real procedures) with a shared `test/db/helpers.ts`. Totals: server
+  458 (488 with `npm run test:db`).
+- Mutation-checked: 10 breakages (no digit check, page cap raised, orderDir
+  unchecked, arrays accepted, no length limit, loose number check, zoom
+  limit removed, bscs snake_case names back, mscs raw string back, the old
+  procedures put back) each failed the right tests.
+- Verified live after restarting server and nginx: all bad inputs are 400
+  with a message, `/mscs` and `/bscs` return data and their filters work,
+  and what the UI and map really send still works.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -345,8 +382,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
 8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
    Containerized services already align; needs IaC choice (CDK vs
    Terraform), S3+CloudFront for SPA, and seed-on-init DB bootstrap.
-9. [ ] Validate numeric query parameters (see Known gaps): needs a small
-   shared helper and a pass over about 8 controllers.
+9. [x] Numeric query parameter validation done (Done #17).
 
 ## Known gaps / decisions pending
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
@@ -355,16 +391,9 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - Login form placeholders still show demo creds (`test@test.com` / `demo123$`).
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
-- `saveEditSite` in site.effects.ts is a stub (no actual API call yet).
-- Numeric query parameters are not validated: `+req.query.pageNumber`,
-  `pageSize`, `equipmentVendorId` and similar become `NaN` for input like
-  `?pageNumber=abc`, reach MySQL, and fail there. The client now gets a
-  generic 500 (it used to get the SQL); the correct answer is a 400. Add a
-  shared `parseIntParam`/schema helper and apply it in the controllers that
-  read `req.query` (regions, l4Markets, l5Markets, orgClusters, sites,
-  mscs, bscs, search, geo). Also decide limits (pageSize max).
-- Leftover debug `console.log(sqlStr, sqlParams)` in `models/bscs.ts` and
-  `models/mscs.ts` (it prints every query with its parameters).
+- `saveEditSite` in site.effects.ts is a stub (no actual API call yet). When
+  `PUT /site/:siteId` is implemented, validate its request body too (name,
+  coordinates, ids): nothing validates the body today.
 - KPI column names: six perf procs (`getBscsPerf`, `getL4MarketsPerf`,
   `getL5MarketsPerf`, `getMscsPerf`, `getOrgClustersPerf`,
   `getRegionsPerf`) return `successulCalls` (typo) and some use

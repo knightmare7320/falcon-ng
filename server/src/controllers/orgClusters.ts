@@ -1,6 +1,7 @@
 import Express from "express"
 import OrgClusters from "../models/orgClusters.ts"
 import { sendError } from "../errors.ts";
+import { parseListQuery } from "../validate.ts";
 
 export function get(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
@@ -21,11 +22,7 @@ export function get(req: Express.Request, res: Express.Response, next: Express.N
 export function getPerf(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
     l5MarketId  : req.params.l5MarketId  ? +req.params.l5MarketId: null,
-    filterString: req.query.filterString,
-    orderBy     : req.query.orderBy      ? req.query.orderBy     : null,
-    orderDir    : req.query.orderDir     ? req.query.orderDir    : null,
-    pageNumber  : req.query.pageNumber   ? +req.query.pageNumber : null,
-    pageSize    : req.query.pageSize     ? +req.query.pageSize   : null,   
+    ...parseListQuery(req.query),
   };
   OrgClusters.getPerf(
     req.app.locals.db,

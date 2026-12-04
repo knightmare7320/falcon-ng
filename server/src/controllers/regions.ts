@@ -1,6 +1,7 @@
 import Express from "express"
 import Regions from "../models/regions.js"
 import { sendError } from "../errors.ts";
+import { parseListQuery } from "../validate.ts";
 
 export function get(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   Regions.get(
@@ -16,11 +17,7 @@ export function get(req: Express.Request, res: Express.Response, next: Express.N
 
 export function getPerf(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
   const params = {
-    filterString: req.query.filterString,
-    orderBy     : req.query.orderBy      ? req.query.orderBy     : null,
-    orderDir    : req.query.orderDir     ? req.query.orderDir    : null,
-    pageNumber  : req.query.pageNumber   ? +req.query.pageNumber : null,
-    pageSize    : req.query.pageSize     ? +req.query.pageSize   : null,
+    ...parseListQuery(req.query),
   };
   Regions.getPerf(
     req.app.locals.db,

@@ -9,19 +9,32 @@ export class NotFoundError extends Error {
   }
 }
 
+/** The request itself is invalid: a bad parameter, for example (maps to HTTP 400). */
+export class BadRequestError extends Error {
+  readonly status = 400;
+  constructor(message = "Bad request.") {
+    super(message);
+    this.name = "BadRequestError";
+  }
+}
+
 /**
  * The one place that turns an error into an HTTP response.
  *
- * - NotFoundError                  -> 404 with its message
- * - client errors from Express     -> their 4xx status and message (for example
- *   middleware, such as malformed JSON    body-parser: malformed JSON, payload too large)
- * - anything else (database errors, bugs) -> logged here, and a generic 500.
+ * - NotFoundError    -> 404 with its message
+ * - BadRequestError  -> 400 with its message
+ * - client errors raised by Express middleware (body-parser: malformed JSON,
+ *   payload too large) -> their own 4xx status and message
+ * - anything else (database errors, bugs) -> logged here, then a generic 500.
  *   The driver error is never sent to the client: it carries the SQL text and
  *   the database user name.
  */
 export function sendError(res: Response, err: unknown) {
   if (err instanceof NotFoundError) {
     return res.status(404).json({ message: err.message });
+  }
+  if (err instanceof BadRequestError) {
+    return res.status(400).json({ message: err.message });
   }
   const e = err as { status?: unknown; expose?: unknown; message?: unknown } | null;
   if (typeof e?.status === "number" && e.status >= 400 && e.status < 500 && e.expose === true) {

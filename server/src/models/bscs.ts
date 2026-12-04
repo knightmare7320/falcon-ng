@@ -5,7 +5,6 @@ export default class Bscs {
       params.mscId,
       params.equipmentVendorId,
     ]
-    console.log(sqlStr, sqlParams);
     db.query(
       sqlStr,
       sqlParams,
@@ -32,7 +31,6 @@ export default class Bscs {
       params.pageNumber,
       params.pageSize,
     ];
-    console.log(sqlStr, sqlParams);
     db.query(
       sqlStr,
       sqlParams,

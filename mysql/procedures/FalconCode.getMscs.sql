@@ -16,7 +16,7 @@ BEGIN
           , FalconData.EquipmentVendor v
    WHERE    sw.equipmentVendorId = v.id
    AND      (in_EQUIPMENT_VENDOR_ID = -1 OR v.id  = in_EQUIPMENT_VENDOR_ID)
-   order by name;
+   order by sw.name;
 END
 $$
 DELIMITER ;
