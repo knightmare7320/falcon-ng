@@ -17,11 +17,11 @@ export default class Regions {
   static getPerf(db, params, result) {
     const sqlStr = 'CALL FalconCode.getRegionsPerf(?, ?, ?, ?, ?)';
     const sqlParams = [
-      params.filter_string,
-      params.order_by,
-      params.order_dir,
-      params.page_number,
-      params.page_size,
+      params.filterString,
+      params.orderBy,
+      params.orderDir,
+      params.pageNumber,
+      params.pageSize,
     ];
     // console.log(sqlStr, sqlParams);
     db.query(

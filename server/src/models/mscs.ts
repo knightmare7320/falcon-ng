@@ -22,7 +22,7 @@ export default class Mscs {
   }
 
   static getPerf(db, params, result) {
-    const sqlStr = 'CALL FalconCode.getMscsPperf(?, ?, ?, ?, ?, ?)';
+    const sqlStr = 'CALL FalconCode.getMscsPerf(?, ?, ?, ?, ?, ?)';
     const sqlParams = [
       params.equipmentVendorId,
       params.filterString,

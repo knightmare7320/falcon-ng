@@ -48,6 +48,12 @@ Docker Compose stack, all services in this repo:
   Dockerfiles run `npm ci`, so images match the lockfile exactly. To change
   a dependency: `npm install <pkg>` in that project dir, commit both
   package.json and the lockfile, then recreate the volume as above.
+- GOTCHA (dev loop): nodemon in the server container does NOT see edits
+  made on the host (bind-mount events do not arrive), so after changing
+  server code run `podman restart falcon_server`, and then
+  `podman restart falcon_nginx` (nginx caches container addresses and
+  returns 502 / "No route to host" after server, pictures or react are
+  recreated or restarted). The vite dev server uses polling and does reload.
 - GOTCHA (podman VM): the VM has 2 GiB RAM and MySQL uses ~740 MB of it.
   Building several images in parallel exhausted it and hung the VM (needed
   `podman machine stop/start`; MySQL recovered cleanly). Build one image at

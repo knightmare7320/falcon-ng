@@ -210,6 +210,29 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - Found while testing (NOT fixed, see Known gaps): three paging/sorting
   parameter mismatches between frontend, controllers and models.
 
+### 13. Sort/filter/paging parameter bugs fixed (Dec 2025)
+- `GET /search`: the frontend now sends `pageNumber`/`pageSize` (it sent
+  snake_case, which the API ignored), so the search page size and paging
+  work. `react/src/util/search.service.ts`.
+- `GET /regions/perf`: `models/regions.ts` now reads the camelCase params
+  the controller sets (it read snake_case names that were never set).
+- `GET /sites/perf`: the controller now passes `filterString` and
+  `orderBy` (it dropped them).
+- `GET /mscs/perf`: fixed a typo, `getMscsPperf` -> `getMscsPerf`. The
+  endpoint returned 500 before; the frontend does not call it. (Earlier I
+  wrongly suspected a missing grant: grant lines list procedure names in
+  lower case, `falcon` can execute it.)
+- Safe to wire up: the procedures use sort/filter only in a CASE and a
+  bound LIKE, never dynamic SQL.
+- Tests written first and seen failing on the old code: server
+  `perfParams.spec.ts` (8 cases: every perf endpoint passes each param in
+  the right position, 3 failed before) and react `search.service.test.ts`
+  (5 cases, 3 failed before). Totals now: server 65, react 36, pictures 28.
+- Verified live after restarting server and nginx: regions asc/desc now
+  differ, pageSize=2 returns 2 rows with page 2 different, filter "north"
+  returns 1 row; sites/perf desc returns `BI99XT003` first; mscs/perf 200
+  with 171 rows; search pageSize=3 returns 3 rows and a different page 2.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -227,8 +250,9 @@ container) plus read-only probes of the live stack. Defects, worst first:
 7. [ ] Plan Postgres migration (see steering: future goals). FIRST add API
    contract/snapshot tests that run against the live stack (current
    responses of every GET endpoint), so the SQL rewrite can be diffed.
-   Fix the parameter bugs below before snapshotting, or the snapshots
-   will bake them in. Decide
+   The parameter bugs are fixed (Done #13); settle the two procedure
+   issues in Known gaps before snapshotting, or the snapshots will bake
+   them in. Decide
    schema mapping, port procedures to TS model layer where sensible,
    rewrite models as async/await.
 8. [ ] AWS demo/sandbox hosting plan (see steering: future goals).
@@ -243,17 +267,17 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
 - `saveEditSite` in site.effects.ts is a stub (no actual API call yet).
-- PARAM MISMATCHES (found Dec 2025, verified on the live API):
-  - `GET /search`: the frontend sends `page_number`/`page_size`, the
-    controller reads `pageNumber`/`pageSize`, so the page size and page
-    number are ignored (`page_size=3` returns 10 rows; `pageSize=3`
-    returns 3). Search paging in the UI is broken.
-  - `GET /regions/perf`: `models/regions.ts` reads snake_case params
-    (`filter_string`, `order_by`, ...) that the controller never sets, so
-    sort, filter and paging are ignored (asc and desc return the same
-    order).
-  - `GET /sites/perf`: the controller never passes `filterString` or
-    `orderBy` although the model reads them.
-  l4Markets, l5Markets, orgClusters, mscs and bscs match.
+- `getOrgClusterSitesPerf` (sites table): `totalRowCount` ignores the
+  filter, so with a filter the rows shrink but the total stays (e.g.
+  filter `bi99` returns 1 row with total 187), and the pager will show
+  empty pages. Regions and l4 procs count correctly. Fix = add the same
+  filter predicate to its count query (stored procedure change, needs the
+  live DB updated too). Became visible once the filter value started
+  reaching it.
+- Result-column mismatch: the perf models read `groupId`/`groupName`/
+  `parentId`, but at least the sites proc returns `l5MarketId`,
+  `l5MarketName`, `orgClusterName`; the l4Markets, l5Markets and
+  orgClusters perf responses also come back with no `name`/`id` (seen on
+  the live API). Not checked whether the UI relies on them.
 - `server/src/app.ts` uses `app.get('*')` for its 404, which throws on
   Express 5 (same bug fixed in pictures). Fix when upgrading Express.

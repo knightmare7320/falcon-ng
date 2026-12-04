@@ -5,6 +5,8 @@ export function getPerf(req: Express.Request, res: Express.Response, next: Expre
   const params = {
     groupType  : req.query.type,
     groupId    : req.query.id         ? +req.query.id          : null,
+    filterString: req.query.filterString,
+    orderBy    : req.query.orderBy    ? req.query.orderBy    : null,
     orderDir   : req.query.orderDir   ? req.query.orderDir    : null,
     pageNumber : req.query.pageNumber ? +req.query.pageNumber : null,
     pageSize   : req.query.pageSize   ? +req.query.pageSize   : null,

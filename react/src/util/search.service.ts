@@ -13,8 +13,8 @@ export async function fetchSearchData({
 
   let params = {
     q: searchString,
-    page_number: pageNumber.toString(),
-    page_size: pageSize.toString(),
+    pageNumber: pageNumber.toString(),
+    pageSize: pageSize.toString(),
   };
 
   const response = await apiFetch(url + new URLSearchParams(params));
