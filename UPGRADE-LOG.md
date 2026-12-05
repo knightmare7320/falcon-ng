@@ -404,6 +404,22 @@ container) plus read-only probes of the live stack. Defects, worst first:
   fails with `$[0].regionName: expected "Affiliate", got "West"`), and the
   SiteDetails field names and null guards.
 
+### 19. moment replaced by dayjs (Dec 2025)
+- `moment` (deprecated) removed from `react/`, `dayjs` ^1.11.23 added
+  (package.json and lockfile). Four files used it, all with plain
+  `format()` calls whose tokens (`M/D/YYYY h:mm:ss a`) mean the same in
+  dayjs, so no plugins are needed: `BtsRows.tsx`, `CarrierRows.tsx`,
+  `SiteDetails.tsx`, `ui.slice.ts`. Output checked to match.
+- One difference: an unparseable date prints `Invalid Date` (moment:
+  `Invalid date`). `SiteDetails.test.tsx` now checks case-insensitively.
+- Verified: `npm run build` (tsc + vite) and `npm test` (41) pass. React
+  node_modules volume recreated; the live stack serves the app and dayjs
+  (moment absent from the container) after restarting nginx.
+- Windows host gotcha: run vitest from a path with an upper-case drive
+  letter (`C:\...`). Started from `c:\...` every suite fails with
+  "Vitest failed to find the current suite" (probably two copies of vitest
+  loading under differently cased paths; not investigated further).
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -415,7 +431,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
    the frontend.
 3. [x] Test foundation done (Done #12). Still missing: SQL-level tests
    (see Known gaps / item 7 below).
-4. [ ] Remove `moment` (deprecated) in favor of `date-fns` or `dayjs`.
+4. [x] Remove `moment` (deprecated): replaced by `dayjs` (Done #19).
 5. [ ] Modernize/update remaining deps (react build deps, etc.).
 6. [ ] Revisit `kubernetes/` - delete or refresh.
 7. [ ] Plan Postgres migration (see steering: future goals). The snapshot

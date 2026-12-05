@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import moment from 'moment';
+import dayjs from 'dayjs';
 
 import { Site } from '../../../util/site.model';
 import { useDispatch } from 'react-redux';
@@ -112,13 +112,13 @@ export default function SiteDetails({site, authState}:SiteDetailsProps) {
         {(site.createDate || site.createdBy) &&
           <tr className="edits">
             <th>Created by:</th>
-            <td>{ site.createdBy } on { moment(site.createDate).format('M/D/YYYY h:mm:ss a')}</td>
+            <td>{ site.createdBy } on { dayjs(site.createDate).format('M/D/YYYY h:mm:ss a')}</td>
           </tr>
         }
         {(site.modifiedDate || site.modifiedBy) &&
           <tr className="edits">
             <th>Modified by:</th>
-            <td>{ site.modifiedBy } on { site.modifiedDate ? moment(site.modifiedDate).format('M/D/YYYY h:mm:ss a') : '' }</td>
+            <td>{ site.modifiedBy } on { site.modifiedDate ? dayjs(site.modifiedDate).format('M/D/YYYY h:mm:ss a') : '' }</td>
           </tr>
         }
       </tbody>

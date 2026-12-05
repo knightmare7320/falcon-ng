@@ -1,5 +1,5 @@
 import { EquipmentTabProps } from ".";
-import moment from 'moment';
+import dayjs from 'dayjs';
 
 export default function BtsRows({btss, sectors, carriers}:EquipmentTabProps) {
   const sectorCount = sectors.length;
@@ -57,7 +57,7 @@ export default function BtsRows({btss, sectors, carriers}:EquipmentTabProps) {
     <tr>
       <th>On-Air Date</th>
       { btss.map(bts => 
-        <td key={bts.btsId} colSpan={sectorCount * (carrierCounts.get(bts.btsId) || 1)}>{moment(bts.onAirDate).format('M/D/YYYY')}</td>
+        <td key={bts.btsId} colSpan={sectorCount * (carrierCounts.get(bts.btsId) || 1)}>{dayjs(bts.onAirDate).format('M/D/YYYY')}</td>
       )}
     </tr>
   </>;

@@ -1,5 +1,5 @@
 import { EquipmentTabProps } from ".";
-import moment from 'moment';
+import dayjs from 'dayjs';
 
 export default function CarrierRows({btss, sectors, carriers}:EquipmentTabProps) {
   if (!carriers) return <></>;
@@ -64,7 +64,7 @@ export default function CarrierRows({btss, sectors, carriers}:EquipmentTabProps)
           (_) => carriers.filter(carrier => carrier.btsId === bts.btsId).map(
             carrier =>           
               <td key={carrier.carrierId}>
-                {moment(carrier.onAirDate).format('M/D/YYYY')}
+                {dayjs(carrier.onAirDate).format('M/D/YYYY')}
               </td>
           )
         )

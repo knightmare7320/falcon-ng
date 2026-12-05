@@ -50,7 +50,7 @@ describe('SiteDetails', () => {
       const { container } = renderDetails(never);
       expect(screen.queryByText('Modified by:')).toBeNull();
       expect(screen.queryByText(/Time ?zone/i)).toBeNull();
-      expect(container.textContent).not.toMatch(/null|undefined|Invalid date/);
+      expect(container.textContent).not.toMatch(/null|undefined|Invalid date/i);
     });
 
     it('still shows everything else, including who created it', () => {

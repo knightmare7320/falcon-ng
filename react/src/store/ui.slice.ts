@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import moment from "moment";
+import dayjs from "dayjs";
 import { GroupType } from "../util/browse.model";
 import { MessageType, LookupType } from "../util/ui.model";
 
@@ -41,7 +41,7 @@ const uiSlice = createSlice({
        const newMessage: MessageType = {
           type: action.payload.type,
           message: action.payload.message,
-          timestamp: moment().format('M/D/YYYY h:mm:ssa'),
+          timestamp: dayjs().format('M/D/YYYY h:mm:ssa'),
        };
        newMessages.unshift(newMessage);
 
