@@ -420,6 +420,37 @@ container) plus read-only probes of the live stack. Defects, worst first:
   "Vitest failed to find the current suite" (probably two copies of vitest
   loading under differently cased paths; not investigated further).
 
+### 20. Dependency refresh, part 1: in-range updates and unused packages (Dec 2025)
+- In-range updates (`npm update --save`, which also raises the caret
+  floors in package.json to the locked versions): react
+  `@tanstack/react-query` 5.108.5; server `cors` 2.8.6, `jsonwebtoken`
+  9.0.3, `mysql2` 3.26.1, `nodemon` 3.1.14, `@types/compression`,
+  `@types/express`, `@types/morgan`.
+- Removed, nothing used them: react `node-check-updates` (stray),
+  `@types/react-router-dom` (v5 typings; React Router 7 ships its own),
+  `@types/loadable__component`; server `@types/bcryptjs` (bcryptjs 3
+  ships its own types).
+- Verified: react build + 41 tests; server 491 unit tests and 657 with
+  the real-DB suite (snapshots unchanged). Server node_modules volume
+  recreated; live checks: pages, API, unknown site 404, pictures, login
+  (401 wrong password, 200 right).
+- Left as is: `npm audit` reports 2 moderate issues in `minimatch` under
+  `nodemon` (dev tool, local file globs only); the offered fix downgrades
+  nodemon. Revisit when nodemon releases a fix.
+- Found: `npm run lint` is probably broken already. ESLint 9 ignores
+  `.eslintrc.cjs` unless it is migrated to `eslint.config.js`. Fix with
+  the react toolchain update (part 3).
+- Windows host gotchas found on the way:
+  * `podman-compose` is not on the Windows PATH; `podman compose` works
+    (it runs `docker-compose.exe` as the provider).
+  * `secrets/auth.env` must contain `JWT_SECRET`; an empty one starts the
+    server fine but every correct login is a 500 ("secretOrPrivateKey
+    must have a value").
+  * `npm run test:db` and `snapshots:update` set env vars with Unix
+    syntax (`FALCON_DB_TEST=1 node ...`) and fail in cmd. Run them from
+    WSL/Git Bash, or `set FALCON_DB_TEST=1` first (and clear it after:
+    plain `npm test` then runs the DB suite without credentials and fails).
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -432,7 +463,16 @@ container) plus read-only probes of the live stack. Defects, worst first:
 3. [x] Test foundation done (Done #12). Still missing: SQL-level tests
    (see Known gaps / item 7 below).
 4. [x] Remove `moment` (deprecated): replaced by `dayjs` (Done #19).
-5. [ ] Modernize/update remaining deps (react build deps, etc.).
+5. [ ] Modernize/update remaining deps. Part 1 done (Done #20). Plan,
+   one commit each with a rebuild and live check:
+   - Part 2: server Express 4 -> 5 (body-parser 2 or `express.json()`;
+     fix `app.get('*')`; update `routes.spec.ts`, which reads Express 4
+     router internals).
+   - Part 3: react toolchain: vite 8, jsdom 31, eslint 10 (+ migrate to
+     flat config), eslint-plugin-react-refresh 0.5.
+   - Part 4: pictures sharp 0.35 (check images by hand) and pin base
+     images (server is on EOL `node:23`; others unpinned; mysql:latest).
+   - Pending decision: TypeScript 7 (native compiler), not scheduled.
 6. [ ] Revisit `kubernetes/` - delete or refresh.
 7. [ ] Plan Postgres migration (see steering: future goals). The snapshot
    safety net for GET endpoints is DONE (Done #18); still to add before
@@ -449,8 +489,8 @@ container) plus read-only probes of the live stack. Defects, worst first:
 
 ## Known gaps / decisions pending
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
-- `node-check-updates` and `npm-check-updates` stray deps in package.jsons.
-- Root `package.json` is just a helper for ncu - consider removing.
+- Root `package.json` is just a helper for ncu (`npm-check-updates`) -
+  consider removing. (The stray `node-check-updates` in react is gone.)
 - Login form placeholders still show demo creds (`test@test.com` / `demo123$`).
 - `server/src/controllers/site.ts` `updateSite` calls `Site.get` instead of
   `Site.update` — looks like a copy-paste bug, not yet fixed.
