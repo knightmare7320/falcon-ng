@@ -48,6 +48,11 @@ Docker Compose stack, all services in this repo:
   (`podman volume ls`; stop+rm the service container and anything that
   depends on it, e.g. nginx; `podman volume rm`; then
   `podman-compose up -d --build <services>`).
+  On a Windows host `podman-compose` is not on the PATH; use
+  `podman compose build <svc>` then `podman compose up -d <services>`
+  (same compose file, run through docker-compose.exe). Every service needs
+  its `secrets/*.env` filled in; an empty `auth.env` makes every correct
+  login a 500.
   Second cause, fixed for pictures only: a service without a
   `.dockerignore` has its HOST `src/node_modules` (macOS binaries, old
   versions) copied over the image's fresh Linux install by `COPY src .`.
@@ -168,7 +173,9 @@ Run on the host, one project at a time (not inside the containers):
 - `routes.spec.ts` enforces two rules: every public read is listed in
   `PUBLIC_READS` (tighten a read = remove it there in the same commit), and
   every POST/PUT/PATCH/DELETE route must use `requireAuth` (except
-  login/logout). It inspects Express 4 router internals.
+  login/logout). It inspects Express 5 router internals (`app.router`)
+  and fails if it cannot find `PUT /site/:siteId`, so a change in those
+  internals shows up as a failure, not a silent pass.
 - `cd server/src && npm run test:db` runs everything PLUS `test/db/*.spec.ts`,
   which exercise the real models against the real stored procedures in the
   running MySQL container (needs the stack up; reads `secrets/mysql.env`).
