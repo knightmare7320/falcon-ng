@@ -16,8 +16,8 @@ export type Site = {
   structureTypeName: string,
   repairPriorityId: number,
   repairPriorityName: string,
-  timezoneId: number,
-  timezoneName: string,
+  timezoneId: number | null,
+  timezoneName: string | null,
   regionId?: number,
   regionName?: string,
   l4MarketId?: number,
@@ -26,10 +26,10 @@ export type Site = {
   l5MarketName?: string,
   orgClusterId?: number,
   orgClusterName?: string,
-  createdByName: string,
+  createdBy: string,
   createDate: string,
-  modifiedByName: string,
-  modifiedDate: string,
+  modifiedBy: string | null,
+  modifiedDate: string | null,
 };
 
 export type Bts = {
@@ -47,10 +47,10 @@ export type Bts = {
   equipmentModelId: number,
   equipmentModelName: string, 
   onAirDate: string,
-  createdByName: string,
+  createdBy: string,
   createDate: string,
-  modifiedByName: string,
-  modifiedDate: string,
+  modifiedBy: string | null,
+  modifiedDate: string | null,
 };
 
 export type Sector = {
@@ -71,10 +71,10 @@ export type Sector = {
   sectorCoverageTypeId: number, 
   sectorCoverageTypeName: string,  
   radiusMeters: number, 
-  createdByName: string,  
+  createdBy: string,  
   createDate: string,  
-  modifiedByName: string,  
-  modifiedDate: string,  
+  modifiedBy: string | null,  
+  modifiedDate: string | null,  
 };
 
 export type Carrier = {   
@@ -91,10 +91,10 @@ export type Carrier = {
   equipmentStatusId: number, 
   equipmentStatusName: string, 
   onAirDate: string,  
-  createdByName: string,  
+  createdBy: string,  
   createDate: string,  
   modifieByName: string,  
-  modifiedDate: string,  
+  modifiedDate: string | null,  
 };
 
 export type Nearest = {

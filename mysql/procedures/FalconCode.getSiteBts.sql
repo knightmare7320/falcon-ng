@@ -32,7 +32,7 @@ BEGIN
           join FalconData.EquipmentVendor ev on ev.id = em.equipmentVendorId 
           join FalconData.Site s             on s.id  = b.siteId 
           join FalconData.User uc            on uc.id = b.createdById 
-          join FalconData.User uu            on uu.id = b.modifiedById 
+          left join FalconData.User uu            on uu.id = b.modifiedById 
    where   s.cascadeCode         = upper(trim(in_CASCADE_CODE));
 END
 $$

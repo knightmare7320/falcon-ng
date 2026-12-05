@@ -80,10 +80,10 @@ export function getSiteTiles(req: Express.Request, res: Express.Response) {
   const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
-    min_latitude: yToLatitude(zoom, yTile+1),
-    max_latitude: yToLatitude(zoom, yTile),
-    min_longitude: xToLongitude(zoom, xTile),
-    max_longitude: xToLongitude(zoom, xTile+1)
+    minLatitude: yToLatitude(zoom, yTile+1),
+    maxLatitude: yToLatitude(zoom, yTile),
+    minLongitude: xToLongitude(zoom, xTile),
+    maxLongitude: xToLongitude(zoom, xTile+1)
   };
   Geo.getSites(
     req.app.locals.db,
@@ -103,10 +103,10 @@ export function getSectorTiles(req: Express.Request, res: Express.Response) {
   const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
-    min_latitude: yToLatitude(zoom, yTile+1),
-    max_latitude: yToLatitude(zoom, yTile),
-    min_longitude: xToLongitude(zoom, xTile),
-    max_longitude: xToLongitude(zoom, xTile+1)
+    minLatitude: yToLatitude(zoom, yTile+1),
+    maxLatitude: yToLatitude(zoom, yTile),
+    minLongitude: xToLongitude(zoom, xTile),
+    maxLongitude: xToLongitude(zoom, xTile+1)
   };
   Geo.getSectors(
     req.app.locals.db,
@@ -115,31 +115,22 @@ export function getSectorTiles(req: Express.Request, res: Express.Response) {
       if (err)
         sendError(res, err);
       else {
-        // TODO: improve/optimize this mess
-        let out_array = [];
-        result.map(element => {
-          siteIdx = out_array.findIndex(out_element => element.cascade_code === out_element.cascade_code);
-          if (siteIdx >= 0) {
-            out_array[siteIdx].sectors.push({
-              sector_number: +element.sector_number,
-              azimuth: +element.azimuth,
-              horizontal_bw: + element.horizontal_bw,
-            })
-          } else {
-            out_array.push({
-              cascade_code: element.cascade_code,
-              latitude: +element.latitude,
-              longitude: +element.longitude,
-              sectors: [{
-                sector_number: +element.sector_number,
-                azimuth: +element.azimuth,
-                horizontal_bw: + element.horizontal_bw,
-              }]
-            })
+        // One entry per site, each with its sectors: the GeoSite / GeoSector shape
+        // the frontend declares (react/src/util/map.model.ts).
+        const sites = new Map<string, { cascadeCode: string; latitude: number; longitude: number; sectors: object[] }>();
+        for (const row of result) {
+          let site = sites.get(row.cascadeCode);
+          if (!site) {
+            site = { cascadeCode: row.cascadeCode, latitude: +row.latitude, longitude: +row.longitude, sectors: [] };
+            sites.set(row.cascadeCode, site);
           }
-        });
-
-        res.status(200).json(out_array);
+          site.sectors.push({
+            sectorNumber: +row.number,
+            azimuth: +row.azimuth,
+            horizontalBw: +row.horizontalBw,
+          });
+        }
+        res.status(200).json([...sites.values()]);
       }
     }
   );
@@ -153,10 +144,10 @@ export function getSiteJson(req: Express.Request, res: Express.Response) {
   const zoom = wholeNumber(req.params.Z, TILE_ERROR, { min: 0, max: MAX_ZOOM });
 
   const params = {
-    min_latitude: yToLatitude(zoom, yTile+1),
-    max_latitude: yToLatitude(zoom, yTile),
-    min_longitude: xToLongitude(zoom, xTile),
-    max_longitude: xToLongitude(zoom, xTile+1)
+    minLatitude: yToLatitude(zoom, yTile+1),
+    maxLatitude: yToLatitude(zoom, yTile),
+    minLongitude: xToLongitude(zoom, xTile),
+    maxLongitude: xToLongitude(zoom, xTile+1)
   };
   Geo.getSites(
     req.app.locals.db,
@@ -184,7 +175,7 @@ function formatSiteJson(sites) {
         "coordinates": [+site.longitude, +site.latitude],
       },
       "properties": {
-        "cascade_code": site.cascade_code,
+        "cascadeCode": site.cascadeCode,
       },
     })
   });

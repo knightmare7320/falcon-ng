@@ -25,15 +25,18 @@ BEGIN
    SET in_FILTER_STR = lower(coalesce(trim(in_FILTER_STR), ''));  
 
 
-   SELECT   a.id        mscId
-          , a.name      mscName
-          , count(b.id) totalRowCount
-   FROM     FalconData.Msc a 
-            LEFT JOIN FalconData.Bsc b ON a.id = b.mscId
-   WHERE    (in_MSC_ID = -1 OR a.id = in_MSC_ID)
-   AND      lower(b.name) like CONCAT('%', in_FILTER_STR, '%')
-   AND      (in_EQUIPMENT_VENDOR_ID = -1 OR b.equipmentVendorId  = in_EQUIPMENT_VENDOR_ID)
-   GROUP BY a.name;  
+   -- Header row: the MSC being browsed (empty when none was asked for) and how many
+   -- BSCs match the filters. Always returns exactly one row, even when nothing matches.
+   SELECT   (  SELECT a.name
+               FROM   FalconData.Msc a
+               WHERE  a.id = in_MSC_ID
+            )            mscName
+          , (  SELECT count(*)
+               FROM   FalconData.Bsc b
+               WHERE  (in_MSC_ID = -1              OR b.mscId             = in_MSC_ID)
+               AND    (in_EQUIPMENT_VENDOR_ID = -1 OR b.equipmentVendorId = in_EQUIPMENT_VENDOR_ID)
+               AND    lower(b.name) like CONCAT('%', in_FILTER_STR, '%')
+            )            totalRowCount;
    
    SELECT   b.id   bscId
           , b.name bscName

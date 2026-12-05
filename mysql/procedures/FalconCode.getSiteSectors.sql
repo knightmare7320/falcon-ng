@@ -32,7 +32,7 @@ BEGIN
           join FalconData.SectorCoverageType sct on sct.id = se.sectorCoverageTypeId 
           join FalconData.Site s                 on s.id   = se.siteId 
           join FalconData.User uc                on uc.id  = se.createdById 
-          join FalconData.User uu                on uu.id  = se.modifiedById 
+          left join FalconData.User uu                on uu.id  = se.modifiedById 
    where  s.cascadeCode = upper(trim(in_CASCADE_CODE))
    order by se.number;
 END

@@ -30,7 +30,7 @@ BEGIN
           join FalconData.Channel            ch on ch.id = c.channelId
           join FalconData.Site               s  on s.id  = b.siteId 
           join FalconData.User               uc on uc.id = c.createdById 
-          join FalconData.User               uu on uu.id = c.modifiedById 
+          left join FalconData.User               uu on uu.id = c.modifiedById 
    where  s.cascadeCode            = trim(upper(in_CASCADE_CODE))
    order by c.btsId, cd.sortKey;
 END

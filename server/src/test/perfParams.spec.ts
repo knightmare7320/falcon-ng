@@ -38,7 +38,7 @@ describe("endpoints pass their parameters to the database", () => {
   });
   after(() => server.close());
   beforeEach(() => {
-    db = makeFakeDb(() => ({ rows: [[{ totalRowCount: 0 }], []] }));
+    db = makeFakeDb(() => ({ rows: [[{ totalRowCount: 0, mscName: "an MSC" }], []] }));
     app.locals.db = db;
   });
 

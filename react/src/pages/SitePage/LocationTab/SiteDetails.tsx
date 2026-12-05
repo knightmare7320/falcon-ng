@@ -109,16 +109,16 @@ export default function SiteDetails({site, authState}:SiteDetailsProps) {
             <td><Link to={`/browse/orgCluster/${site.orgClusterId}`} >{ site.orgClusterName }</Link></td>
           </tr>
         }
-        {(site.createDate || site.createdByName) &&
+        {(site.createDate || site.createdBy) &&
           <tr className="edits">
             <th>Created by:</th>
-            <td>{ site.createdByName } on { moment(site.createDate).format('M/D/YYYY h:mm:ss a')}</td>
+            <td>{ site.createdBy } on { moment(site.createDate).format('M/D/YYYY h:mm:ss a')}</td>
           </tr>
         }
-        {(site.modifiedDate || site.modifiedByName) &&
+        {(site.modifiedDate || site.modifiedBy) &&
           <tr className="edits">
             <th>Modified by:</th>
-            <td>{ site.modifiedByName } on { moment(site.modifiedDate).format('M/D/YYYY h:mm:ss a') }</td>
+            <td>{ site.modifiedBy } on { site.modifiedDate ? moment(site.modifiedDate).format('M/D/YYYY h:mm:ss a') : '' }</td>
           </tr>
         }
       </tbody>

@@ -4,6 +4,7 @@ import L4Markets from "../models/l4Markets.ts";
 import L5Markets from "../models/l5Markets.ts";
 import OrgClusters from "../models/orgClusters.ts";
 import Sites from "../models/sites.ts";
+import Bscs from "../models/bscs.ts";
 import { NotFoundError } from "../errors.ts";
 import { makeFakeDb } from "./helpers.ts";
 
@@ -100,3 +101,42 @@ for (const level of LEVELS) {
     });
   });
 }
+
+// /bscs/perf: the header row has the MSC name (only when an MSC was asked for) and the
+// filtered count. It used to crash the server when a filter matched nothing.
+describe("bscs getPerf", () => {
+  const run = (db: unknown, mscId: number | null, cb: any) =>
+    Bscs.getPerf(db, { mscId, equipmentVendorId: null, filterString: "", orderBy: "name", orderDir: "asc", pageNumber: 1, pageSize: 10 }, cb);
+  const rows = [{ bscId: 1, bscName: "B1", setupAttempts: null }];
+
+  it("returns the count and rows, with no MSC name when no MSC was asked for", () => {
+    const db = makeFakeDb(() => ({ rows: [[{ mscName: null, totalRowCount: 328 }], rows] }));
+    const { err, res } = collect((d, cb) => run(d, null, cb), db);
+    assert.equal(err, null);
+    assert.deepEqual(res, { mscName: null, totalRowCount: 328, rows });
+  });
+
+  it("returns the MSC's name when one was asked for", () => {
+    const db = makeFakeDb(() => ({ rows: [[{ mscName: "MSC 70", totalRowCount: 1 }], rows] }));
+    const { res } = collect((d, cb) => run(d, 70, cb), db);
+    assert.equal(res.mscName, "MSC 70");
+  });
+
+  it("an MSC that does not exist is a NotFoundError", () => {
+    const db = makeFakeDb(() => ({ rows: [[{ mscName: null, totalRowCount: 0 }], []] }));
+    const { err, res } = collect((d, cb) => run(d, 999999, cb), db);
+    assert.ok(err instanceof NotFoundError);
+    assert.equal(res, null);
+  });
+
+  it("does not throw when there is no header row at all", () => {
+    const db = makeFakeDb(() => ({ rows: [[], []] }));
+    const { err } = collect((d, cb) => run(d, null, cb), db);
+    assert.ok(err instanceof NotFoundError);
+  });
+
+  it("passes a database error through", () => {
+    const db = makeFakeDb(() => ({ err: new Error("db down") }));
+    assert.match(String((collect((d, cb) => run(d, null, cb), db).err as Error).message), /db down/);
+  });
+});

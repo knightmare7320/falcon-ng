@@ -123,7 +123,7 @@ export default function EditSiteDialog({openFg}: {openFg:boolean}) {
         <Select
           label="Timezone"
           id="timezoneId"
-          value={formValues.timezoneId}
+          value={formValues.timezoneId ?? undefined} // a site can have no timezone
           items={uiState.timezones}
           onChange={(event: React.ChangeEvent<HTMLSelectElement>)=>setFormValues({...formValues, timezoneId: +event.target.value})}
         />

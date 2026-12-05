@@ -1,3 +1,5 @@
+import { NotFoundError } from "../errors.ts";
+
 export default class Site {
   static get(db, params, result) {
     db.query(
@@ -8,7 +10,13 @@ export default class Site {
           result(err, null);
           return;
         }
-        result(null, results[0][0]);
+        // An unknown cascade code returns no row: that is a 404, not an empty site.
+        const site = results[0] && results[0][0];
+        if (!site) {
+          result(new NotFoundError("Site not found."), null);
+          return;
+        }
+        result(null, site);
       }
     );
   }

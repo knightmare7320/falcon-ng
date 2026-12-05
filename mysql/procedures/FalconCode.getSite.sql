@@ -38,27 +38,17 @@ BEGIN
         , TRIM(CONCAT(coalesce(uu.firstName,''), ' ', uu.lastName)) modifiedBy
         , s.modifiedDate
    from   FalconData.Site s
-        , FalconData.SiteType st 
-        , FalconData.StructureType str
-        , FalconData.RepairPriority rp 
-        , FalconData.Timezone t 
-        , FalconData.Region r  
-        , FalconData.L4Market l4 
-        , FalconData.L5Market l5
-        , FalconData.OrgCluster oc 
-        , FalconData.User uc
-        , FalconData.User uu
-   where  st.id         = s.siteTypeId 
-   and    str.id        = s.structureTypeId 
-   and    rp.id         = s.repairPriorityId 
-   and    t.id          = s.timezoneId 
-   and    r.id          = l4.regionId  
-   and    l4.id         = l5.l4MarketId 
-   and    l5.id         = oc.l5MarketId 
-   and    oc.id         = s.orgClusterId
-   and    uc.id         = s.createdById
-   and    uu.id         = s.modifiedById
-   and    s.cascadeCode = upper(trim(in_CASCADE_CODE));
+          join      FalconData.SiteType       st  on st.id  = s.siteTypeId
+          join      FalconData.StructureType  str on str.id = s.structureTypeId
+          join      FalconData.RepairPriority rp  on rp.id  = s.repairPriorityId
+          left join FalconData.Timezone       t   on t.id   = s.timezoneId      -- optional
+          join      FalconData.OrgCluster     oc  on oc.id  = s.orgClusterId
+          join      FalconData.L5Market       l5  on l5.id  = oc.l5MarketId
+          join      FalconData.L4Market       l4  on l4.id  = l5.l4MarketId
+          join      FalconData.Region         r   on r.id   = l4.regionId
+          join      FalconData.User           uc  on uc.id  = s.createdById
+          left join FalconData.User           uu  on uu.id  = s.modifiedById    -- optional: never-modified sites
+   where  s.cascadeCode = upper(trim(in_CASCADE_CODE));
 END
 $$
 DELIMITER ;

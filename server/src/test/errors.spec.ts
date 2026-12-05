@@ -65,6 +65,7 @@ describe("error responses", () => {
       ["/l5Markets/perf/7", /l4 market/i],
       ["/orgClusters/perf/7", /l5 market/i],
       ["/sites/perf?type=orgClusterId&id=7", /cluster/i],
+      ["/site/NOSUCHSITE", /site/i],
     ] as [string, RegExp][]) {
       it(`GET ${path.split("?")[0]} returns 404 with a message, and is not logged as an error`, async () => {
         app.locals.db = makeFakeDb(() => ({ rows: [[], []] }));

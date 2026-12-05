@@ -1,3 +1,5 @@
+import { NotFoundError } from "../errors.ts";
+
 export default class Bscs {
   static get(db, params, result) {
     const sqlStr = 'CALL FalconCode.getBscs(?, ?)';
@@ -39,11 +41,24 @@ export default class Bscs {
           result(err, null);
           return;
         }
-        result(null, {
-          "mscName": results[0][0].mscName,
-          "totalRowCount": results[0][0].totalRowCount,
-          "rows": results[1]
-        });
+        // The header row always exists. An MSC that was asked for but is unknown has no name.
+        const header = results[0] && results[0][0];
+        if (!header || (params.mscId != null && header.mscName == null)) {
+          result(new NotFoundError("MSC not found."), null);
+          return;
+        }
+        let payload;
+        try {
+          payload = {
+            "mscName": header.mscName,
+            "totalRowCount": header.totalRowCount,
+            "rows": results[1]
+          };
+        } catch (error) {
+          result(error, null);
+          return;
+        }
+        result(null, payload);
       }
     );      
   }

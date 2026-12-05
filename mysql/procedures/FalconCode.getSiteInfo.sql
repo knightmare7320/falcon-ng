@@ -87,7 +87,7 @@ BEGIN
           join FalconData.EquipmentVendor ev on ev.id = em.equipmentVendorId 
           join FalconData.Site s             on s.id  = b.siteId 
           join FalconData.User uc            on uc.id = b.createdById 
-          join FalconData.User uu            on uu.id = b.modifiedById 
+          left join FalconData.User uu            on uu.id = b.modifiedById 
    where   s.cascadeCode         = upper(trim(in_CASCADE_CODE));
    
    select se.id
@@ -116,7 +116,7 @@ BEGIN
           join FalconData.SectorCoverageType sct on sct.id = se.sectorCoverageTypeId 
           join FalconData.Site s                 on s.id   = se.siteId 
           join FalconData.User uc                on uc.id  = se.createdById 
-          join FalconData.User uu                on uu.id  = se.modifiedById 
+          left join FalconData.User uu                on uu.id  = se.modifiedById 
    where  s.cascadeCode = upper(trim(in_CASCADE_CODE))
    order by se.number;
 
@@ -144,7 +144,7 @@ BEGIN
           join FalconData.Channel            ch on ch.id = c.channelId
           join FalconData.Site               s  on s.id  = b.siteId 
           join FalconData.User               uc on uc.id = c.createdById 
-          join FalconData.User               uu on uu.id = c.modifiedById 
+          left join FalconData.User               uu on uu.id = c.modifiedById 
    where  s.cascadeCode            = trim(upper(in_CASCADE_CODE))
    order by c.btsId, cd.sortKey;
 
