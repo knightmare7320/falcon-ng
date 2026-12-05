@@ -484,6 +484,31 @@ container) plus read-only probes of the live stack. Defects, worst first:
   POST), pictures, login (400 no body, 401 wrong, 200 right), PUT without
   a token 401.
 
+### 22. Dependency refresh, part 3: react toolchain (Dec 2025, IN PROGRESS)
+- `vite` ^8.4.1 (was 7.3), `jsdom` ^31.0.1, `eslint` ^10.16.0,
+  `eslint-plugin-react-refresh` ^0.5.8. `@typescript-eslint/eslint-plugin`
+  and `@typescript-eslint/parser` replaced by the unified
+  `typescript-eslint` ^8.74.0; added `@eslint/js` and `globals` (needed by
+  the flat config). Peer ranges checked first: vitest 5 and
+  plugin-react-swc 4 accept vite 8; react-hooks 7 accepts eslint 10.
+- ESLint config migrated: `.eslintrc.cjs` deleted, `eslint.config.js`
+  (flat config) with the same rule sets (eslint recommended,
+  typescript-eslint recommended, react-hooks recommended, react-refresh
+  `vite` preset). One addition: names starting with `_` are allowed to be
+  unused, matching what tsc's noUnusedLocals/noUnusedParameters accept.
+  `npm run lint` lost `--ext ts,tsx` (removed in flat config).
+- Lint had been broken since ESLint 9 (it ignored `.eslintrc.cjs`), so it
+  now reports findings that were already in the code: 27 errors and 9
+  warnings in 20 files (see Known gaps, "Lint findings"). Committed with
+  lint failing, by owner decision; fix in a separate commit.
+- Verified on the Windows host: `npm run build` (vite 8 build ~0.3 s, was
+  ~4 s) and `npm test` (41) pass. NOT yet verified live: the react image
+  was rebuilt and started on Windows, but the shell hung before the check.
+- Note for TypeScript 7: `typescript-eslint` 8.74 requires TypeScript
+  `<6.1.0`, so TS 7 also waits on typescript-eslint support.
+- Note: vitest 5 and jsdom 31 need Node >= 22.12 / 22.22; the react image
+  uses unpinned `node:bookworm` (currently newer). Pin it in part 4.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -499,8 +524,29 @@ container) plus read-only probes of the live stack. Defects, worst first:
 5. [ ] Modernize/update remaining deps. Part 1 done (Done #20). Plan,
    one commit each with a rebuild and live check:
    - Part 2 done (Done #21): server on Express 5.
-   - Part 3: react toolchain: vite 8, jsdom 31, eslint 10 (+ migrate to
-     flat config), eslint-plugin-react-refresh 0.5.
+   - Part 3 IN PROGRESS (Done #22): toolchain installed and committed,
+     build + tests pass on the host. RESUME HERE (owner approved both):
+     0. FIRST, on a machine whose stack predates Done #20-#22 (the Mac):
+        the server and react node_modules volumes are stale. The server
+        code now uses Express 5 route syntax (`{/:id}`), which Express 4
+        does not match, so the app looks broken until the volume is
+        recreated. Recreate both (steering, "dependencies in
+        containers"), and run `npm ci` in `server/src` and `react` on the
+        host before running tests there. Check `secrets/auth.env` has
+        `JWT_SECRET`.
+     a. Swap `@vitejs/plugin-react-swc` for `@vitejs/plugin-react`
+        (Vite 8 recommends it; no SWC plugins are used). In `react/`:
+        `npm uninstall @vitejs/plugin-react-swc && npm install -D
+        @vitejs/plugin-react`, change the import in `vite.config.ts`
+        (`import react from '@vitejs/plugin-react'`), commit package.json
+        + lockfile. This also drops `@swc/core`, whose postinstall the
+        container's npm 11 skipped ("not yet covered by allowScripts").
+     b. Live check (never done for part 3): recreate the react
+        node_modules volume (see steering), open the site, browse, a site
+        page, the map; confirm the vite dev server starts in the
+        container.
+     c. Fix the lint findings in a separate commit (list in Known gaps,
+        "Lint findings"), then `npm run lint` must pass.
    - Part 4: pictures sharp 0.35 (check images by hand) and pin base
      images (server is on EOL `node:23`; others unpinned; mysql:latest).
    - Pending decision: TypeScript 7 (native compiler), not scheduled.
@@ -519,6 +565,25 @@ container) plus read-only probes of the live stack. Defects, worst first:
 9. [x] Numeric query parameter validation done (Done #17).
 
 ## Known gaps / decisions pending
+- Lint findings (from Done #22; `cd react && npx eslint .`), fix in one
+  commit and keep `npm run lint` green afterwards:
+  * Mechanical: 9 `prefer-const` (`npx eslint . --fix` handles them);
+    3 `Function` prop types in `PageNumber.tsx`, `PageSize.tsx`, `Tab.tsx`
+    (type them, e.g. `(page: number) => void`); `auth.slice.ts:27`
+    `@ts-ignore` plus unused `action`.
+  * Behavior (test by hand after): `PageNumber.tsx` defines its button
+    components inside render (`react-hooks/static-components`, 5), so
+    React remounts them every render; move them out or render as
+    elements. `Breadcrumbs.tsx` reassigns its props (`immutability`, 3);
+    use local variables. `SearchPage/index.tsx:24` and
+    `SitePage/EditSite.tsx:29` call setState synchronously in an effect
+    (`set-state-in-effect`). `AppRouter.tsx` declares the lazy pages in
+    the router file (`only-export-components`, 3); move them to their own
+    module or accept the rule for that file.
+  * 9 `exhaustive-deps` warnings (App, BrowsePage, MapPage x2, SearchPage
+    x2, EditSite, InsetMap, SitePage). Adding `dispatch` is safe; the
+    others (state fields, `map`, `navigate`) change when effects re-run,
+    so review each.
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
 - Root `package.json` is just a helper for ncu (`npm-check-updates`) -
   consider removing. (The stray `node-check-updates` in react is gone.)
