@@ -1,0 +1,129 @@
+{
+  "/search?q=CH03&pageNumber=1&pageSize=5": {
+    "request": "/search?q=CH03&pageNumber=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 922,
+      "rows": [
+        {"cascadeCode":"CH03HO000","name":"Fort Wayne Primary","address":"5312 W WASHINGTON CENTER RD","city":"WASHINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO001","name":"Fire Department","address":"311 MURRAY ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO002","name":"Maaco","address":"144 CHAMBEAU RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO003","name":"Import Omnipoint (Hayes)","address":"1821 N COLISEUM BLVD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO004","name":"P and S","address":"2826 E PONTIAC ST","city":"FORT WAYNE","state":"IN"}
+      ]
+    }
+  },
+  "/search?q=CH03&pageNumber=2&pageSize=5": {
+    "request": "/search?q=CH03&pageNumber=2&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 922,
+      "rows": [
+        {"cascadeCode":"CH03HO005","name":"Excavation","address":"5000 S HANNA ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO006","name":"Zumbrun","address":"3109 EDWARDS ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO007","name":"Plaza","address":"2622 W STATE BLVD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO008","name":"Stacy","address":"1605 E COOK RD","city":"WASHINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO009","name":"Georgetown (Little League)","address":"6420 TRIER RD","city":"FORT WAYNE","state":"IN"}
+      ]
+    }
+  },
+  "/search?q=CH03&pageNumber=1&pageSize=30": {
+    "request": "/search?q=CH03&pageNumber=1&pageSize=30",
+    "status": 200,
+    "body": {
+      "totalRowCount": 922,
+      "rows": [
+        {"cascadeCode":"CH03HO000","name":"Fort Wayne Primary","address":"5312 W WASHINGTON CENTER RD","city":"WASHINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO001","name":"Fire Department","address":"311 MURRAY ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO002","name":"Maaco","address":"144 CHAMBEAU RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO003","name":"Import Omnipoint (Hayes)","address":"1821 N COLISEUM BLVD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO004","name":"P and S","address":"2826 E PONTIAC ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO005","name":"Excavation","address":"5000 S HANNA ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO006","name":"Zumbrun","address":"3109 EDWARDS ST","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO007","name":"Plaza","address":"2622 W STATE BLVD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO008","name":"Stacy","address":"1605 E COOK RD","city":"WASHINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO009","name":"Georgetown (Little League)","address":"6420 TRIER RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO010","name":"Hartzell Utility","address":"6619 HARTZELL RD","city":"NEW HAVEN","state":"IN"},
+        {"cascadeCode":"CH03HO011","name":"Ranch Relocation","address":"4304 E TILLMAN RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO012","name":"14-69 Tower (Crown Castle)","address":"902 SUMPTER DR","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO013","name":"Ernest Road Property","address":"9936 ERNST RD","city":"ROANOKE","state":"IN"},
+        {"cascadeCode":"CH03HO014","name":"Tech","address":"2732 COMMERCIAL RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO015","name":"U S Highway 27 (Centennial Tower)","address":"12211 USHWY 27 S","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO016","name":"Zanesville","address":"5320 N CORD 600 E","city":"ROANOKE","state":"IN"},
+        {"cascadeCode":"CH03HO017","name":"Black Belt","address":"3348 STELLHORN RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO018","name":"Parker Road","address":"7616 ST JOE RD","city":"FORT WAYNE","state":"IN"},
+        {"cascadeCode":"CH03HO019","name":"Scheiber","address":"4296 N RANGELINE RD","city":"HUNTINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO020","name":"County Road 1236 (Unisite)","address":"1236 S 300 E","city":"MARKLE","state":"IN"},
+        {"cascadeCode":"CH03HO021","name":"Walter (Unisite)","address":"11190 S 300 W","city":"JEFFERSON TOWNSHIP","state":"IN"},
+        {"cascadeCode":"CH03HO022","name":"Pond","address":"7525 E 400 N","city":"LANCASTER TOWNSHIP (WELLS","state":"IN"},
+        {"cascadeCode":"CH03HO023","name":"Emenhiser Road II","address":"12805 ADAIR RD","city":"HOAGLAND","state":"IN"},
+        {"cascadeCode":"CH03HO024","name":"Yoder Train Tracks","address":"4308 S COUNTY LINE RD","city":"YODER","state":"IN"},
+        {"cascadeCode":"CH03HO025","name":"Jim Price Property","address":"3883 N USHWY 33","city":"WASHINGTON","state":"IN"},
+        {"cascadeCode":"CH03HO027","name":"Highway 14 Tower","address":"11911 LINCOLN HWY E","city":"NEW HAVEN","state":"IN"},
+        {"cascadeCode":"CH03HO028","name":"Highway 101","address":"7803 STHWY 101","city":"JACKSON","state":"IN"},
+        {"cascadeCode":"CH03HO029","name":"Doty Road Orchard","address":"12711 DOTY RD","city":"NEW HAVEN","state":"IN"},
+        {"cascadeCode":"CH03HO030","name":"US 24 Field","address":"8211 COLE RD","city":"WOODBURN","state":"IN"}
+      ]
+    }
+  },
+  "/search?q=Fort&pageSize=5": {
+    "request": "/search?q=Fort&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 655,
+      "rows": [
+        {"cascadeCode":"AB76XC092","name":"Fort Hunter Wt","address":"3517 CARMEN RD","city":"GUILDERLAND","state":"NY"},
+        {"cascadeCode":"AL43XC734","name":"S. Elmira","address":"2821 COMFORT HILL RD","city":"ASHLAND","state":"NY"},
+        {"cascadeCode":"AL43XC742","name":"Fort Ann","address":"91 CLAY HILL RD","city":"FORT ANN","state":"NY"},
+        {"cascadeCode":"AL43XC743","name":"Niccholson Rd","address":"193 GOODMAN RD","city":"FORT ANN","state":"NY"},
+        {"cascadeCode":"AL43XC795","name":"Ilion","address":"4245 STHWY 5","city":"FRANKFORT","state":"NY"}
+      ]
+    }
+  },
+  "/search?q=zzzznomatch": {
+    "request": "/search?q=zzzznomatch",
+    "status": 200,
+    "body": {
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/search?q=": {
+    "request": "/search?q=",
+    "status": 200,
+    "body": {
+      "totalRowCount": 56439,
+      "rows": [
+        {"cascadeCode":"111111111","name":"Dpsg","address":"2TH STREET","city":"LOS","state":"CA"},
+        {"cascadeCode":"3","name":"Dpsg","address":"2TH STREET","city":"LOS","state":"CA"},
+        {"cascadeCode":"305","name":"LDS Headquarters BTS","address":"125 N. STATE STREET","city":"SALT LAKE CITY","state":"UT"},
+        {"cascadeCode":"4","name":"WARING","address":"3635 HARRIS ROAD","city":"WAYCROSS","state":"GA"},
+        {"cascadeCode":"5","name":"UNION PLANTERS - MOB 10","address":"851 SOUTH BELTLINE HWY","city":"MOBILE","state":"AL"},
+        {"cascadeCode":"6","name":"VSU","address":"1500 N. PATTERSON ST. BLDG: PLANT S NONE","city":"VSU","state":"GA"},
+        {"cascadeCode":"8","name":"COWPEN - MOB 62","address":"27472 WILCOX RD NONE","city":"ROBERTSDALE","state":"AL"},
+        {"cascadeCode":"AA99ZZ997","name":"test","address":"TEST","city":"TEST","state":"MN"},
+        {"cascadeCode":"AA99ZZ999","name":"test","address":"11 MAIN ST","city":"ROSEVILLE","state":"MN"},
+        {"cascadeCode":"AB25XC088","name":"Bellevue Hospital","address":"2210 TROY SCHENECTADY RD","city":"NISKAYUNA","state":"NY"}
+      ]
+    }
+  },
+  "/search": {
+    "request": "/search",
+    "status": 200,
+    "body": {
+      "totalRowCount": 56439,
+      "rows": [
+        {"cascadeCode":"111111111","name":"Dpsg","address":"2TH STREET","city":"LOS","state":"CA"},
+        {"cascadeCode":"3","name":"Dpsg","address":"2TH STREET","city":"LOS","state":"CA"},
+        {"cascadeCode":"305","name":"LDS Headquarters BTS","address":"125 N. STATE STREET","city":"SALT LAKE CITY","state":"UT"},
+        {"cascadeCode":"4","name":"WARING","address":"3635 HARRIS ROAD","city":"WAYCROSS","state":"GA"},
+        {"cascadeCode":"5","name":"UNION PLANTERS - MOB 10","address":"851 SOUTH BELTLINE HWY","city":"MOBILE","state":"AL"},
+        {"cascadeCode":"6","name":"VSU","address":"1500 N. PATTERSON ST. BLDG: PLANT S NONE","city":"VSU","state":"GA"},
+        {"cascadeCode":"8","name":"COWPEN - MOB 62","address":"27472 WILCOX RD NONE","city":"ROBERTSDALE","state":"AL"},
+        {"cascadeCode":"AA99ZZ997","name":"test","address":"TEST","city":"TEST","state":"MN"},
+        {"cascadeCode":"AA99ZZ999","name":"test","address":"11 MAIN ST","city":"ROSEVILLE","state":"MN"},
+        {"cascadeCode":"AB25XC088","name":"Bellevue Hospital","address":"2210 TROY SCHENECTADY RD","city":"NISKAYUNA","state":"NY"}
+      ]
+    }
+  }
+}

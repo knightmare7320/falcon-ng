@@ -1,0 +1,508 @@
+{
+  "/regions/perf": {
+    "request": "/regions/perf",
+    "status": 200,
+    "body": {
+      "totalRowCount": 5,
+      "rows": [
+        {"id":4,"name":"Affiliate","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":5,"name":"IPCS","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":3,"name":"Northeast","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"South","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":2,"name":"West","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/regions/perf?orderBy=name&orderDir=desc&pageNumber=1&pageSize=2": {
+    "request": "/regions/perf?orderBy=name&orderDir=desc&pageNumber=1&pageSize=2",
+    "status": 200,
+    "body": {
+      "totalRowCount": 5,
+      "rows": [
+        {"id":2,"name":"West","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"South","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/regions/perf?orderBy=name&orderDir=asc&pageNumber=2&pageSize=2": {
+    "request": "/regions/perf?orderBy=name&orderDir=asc&pageNumber=2&pageSize=2",
+    "status": 200,
+    "body": {
+      "totalRowCount": 5,
+      "rows": [
+        {"id":3,"name":"Northeast","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"South","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/regions/perf?filterString=north&orderBy=name&orderDir=asc": {
+    "request": "/regions/perf?filterString=north&orderBy=name&orderDir=asc",
+    "status": 200,
+    "body": {
+      "totalRowCount": 1,
+      "rows": [
+        {"id":3,"name":"Northeast","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/regions/perf?filterString=zzzznomatch": {
+    "request": "/regions/perf?filterString=zzzznomatch",
+    "status": 200,
+    "body": {
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/l4Markets/perf/1": {
+    "request": "/l4Markets/perf/1",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "South",
+      "totalRowCount": 6,
+      "rows": [
+        {"id":6,"name":"Carolinas","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":11,"name":"Florida","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":10,"name":"Midsouth","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":5,"name":"Plains","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"Southeast","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":4,"name":"Texas","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l4Markets/perf/3?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3": {
+    "request": "/l4Markets/perf/3?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3",
+    "status": 200,
+    "body": {
+      "id": 3,
+      "name": "Northeast",
+      "totalRowCount": 6,
+      "rows": [
+        {"id":17,"name":"WILL","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":12,"name":"PA_SNJ_DE","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":7,"name":"OH-IN-MI","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l4Markets/perf/3?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3": {
+    "request": "/l4Markets/perf/3?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3",
+    "status": 200,
+    "body": {
+      "id": 3,
+      "name": "Northeast",
+      "totalRowCount": 6,
+      "rows": [
+        {"id":7,"name":"OH-IN-MI","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":12,"name":"PA_SNJ_DE","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":17,"name":"WILL","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l4Markets/perf/3?filterString=a&orderBy=name&orderDir=asc": {
+    "request": "/l4Markets/perf/3?filterString=a&orderBy=name&orderDir=asc",
+    "status": 200,
+    "body": {
+      "id": 3,
+      "name": "Northeast",
+      "totalRowCount": 3,
+      "rows": [
+        {"id":8,"name":"BAWA","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9,"name":"New England - Upstate NY","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":12,"name":"PA_SNJ_DE","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l4Markets/perf/3?filterString=zzzznomatch": {
+    "request": "/l4Markets/perf/3?filterString=zzzznomatch",
+    "status": 200,
+    "body": {
+      "id": 3,
+      "name": "Northeast",
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/l5Markets/perf/17": {
+    "request": "/l5Markets/perf/17",
+    "status": 200,
+    "body": {
+      "parentId": 3,
+      "parentName": "Northeast",
+      "id": 17,
+      "name": "WILL",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":36,"name":"Chicago Core","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":35,"name":"Illinois North","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":37,"name":"Illinois South","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":38,"name":"MI-IL-WI","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":66,"name":"Milwaukee","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l5Markets/perf/1?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3": {
+    "request": "/l5Markets/perf/1?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "South",
+      "id": 1,
+      "name": "Southeast",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":12,"name":"Jacksonville","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":50,"name":"Gulf Coast/The Panhandle","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"Georgia/Atlanta-Athens","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l5Markets/perf/1?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3": {
+    "request": "/l5Markets/perf/1?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "South",
+      "id": 1,
+      "name": "Southeast",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":50,"name":"Gulf Coast/The Panhandle","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":12,"name":"Jacksonville","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l5Markets/perf/1?filterString=a&orderBy=name&orderDir=asc": {
+    "request": "/l5Markets/perf/1?filterString=a&orderBy=name&orderDir=asc",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "South",
+      "id": 1,
+      "name": "Southeast",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":2,"name":"Alabama","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9,"name":"Atlanta","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"Georgia/Atlanta-Athens","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":50,"name":"Gulf Coast/The Panhandle","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":12,"name":"Jacksonville","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/l5Markets/perf/1?filterString=zzzznomatch": {
+    "request": "/l5Markets/perf/1?filterString=zzzznomatch",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "South",
+      "id": 1,
+      "name": "Southeast",
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/orgClusters/perf/35": {
+    "request": "/orgClusters/perf/35",
+    "status": 200,
+    "body": {
+      "parentId": 17,
+      "parentName": "WILL",
+      "id": 35,
+      "name": "Illinois North",
+      "totalRowCount": 14,
+      "rows": [
+        {"id":168,"name":"Arlington Heights","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":167,"name":"Barrington","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":194,"name":"Dekalb","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":190,"name":"Far West","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":166,"name":"Gurnee","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":193,"name":"Marengo","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":185,"name":"McHenry","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":170,"name":"Northshore","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":177,"name":"Northside","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":169,"name":"O'Hare","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/orgClusters/perf/1?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3": {
+    "request": "/orgClusters/perf/1?orderBy=name&orderDir=desc&pageNumber=1&pageSize=3",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Southeast",
+      "id": 1,
+      "name": "Georgia/Atlanta-Athens",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":11,"name":"Norcross","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":33,"name":"Macon","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":1,"name":"Enterprise","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/orgClusters/perf/1?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3": {
+    "request": "/orgClusters/perf/1?orderBy=name&orderDir=asc&pageNumber=2&pageSize=3",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Southeast",
+      "id": 1,
+      "name": "Georgia/Atlanta-Athens",
+      "totalRowCount": 5,
+      "rows": [
+        {"id":33,"name":"Macon","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":11,"name":"Norcross","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/orgClusters/perf/1?filterString=a&orderBy=name&orderDir=asc": {
+    "request": "/orgClusters/perf/1?filterString=a&orderBy=name&orderDir=asc",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Southeast",
+      "id": 1,
+      "name": "Georgia/Atlanta-Athens",
+      "totalRowCount": 1,
+      "rows": [
+        {"id":33,"name":"Macon","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/orgClusters/perf/1?filterString=zzzznomatch": {
+    "request": "/orgClusters/perf/1?filterString=zzzznomatch",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Southeast",
+      "id": 1,
+      "name": "Georgia/Atlanta-Athens",
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1": {
+    "request": "/sites/perf?type=orgClusterId&id=1",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 187,
+      "rows": [
+        {"id":43570,"name":"5","description":"UNION PLANTERS - MOB 10","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":48201,"name":"6","description":"VSU","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":43571,"name":"8","description":"COWPEN - MOB 62","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51213,"name":"AB74XC066","description":"RHINEBECK COW","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":31060,"name":"AL33XC340","description":"Valatie","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":30784,"name":"AL43XC696","description":"Angel Acres","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":4110,"name":"AL72XC100","description":"Ma0518","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":4112,"name":"AL72XC102","description":"MA1268","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51280,"name":"AL72XC133","description":"Hamptonburgh","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51281,"name":"AL72XC134","description":"WARWICK","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=asc&pageNumber=1&pageSize=5": {
+    "request": "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=asc&pageNumber=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 187,
+      "rows": [
+        {"id":43570,"name":"5","description":"UNION PLANTERS - MOB 10","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":48201,"name":"6","description":"VSU","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":43571,"name":"8","description":"COWPEN - MOB 62","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51213,"name":"AB74XC066","description":"RHINEBECK COW","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":31060,"name":"AL33XC340","description":"Valatie","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=desc&pageNumber=1&pageSize=5": {
+    "request": "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=desc&pageNumber=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 187,
+      "rows": [
+        {"id":569,"name":"BI99XT003","description":"Bama Jam Cow","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":556,"name":"BI98XR226","description":"ABC Supply","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":496,"name":"BI98XF001","description":"Enterprise City Schools","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":480,"name":"BI81XC020","description":"Enterprise Al215p","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":432,"name":"BI72XC613","description":"OAK GROVE","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=asc&pageNumber=2&pageSize=5": {
+    "request": "/sites/perf?type=orgClusterId&id=1&orderBy=cascadeCode&orderDir=asc&pageNumber=2&pageSize=5",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 187,
+      "rows": [
+        {"id":30784,"name":"AL43XC696","description":"Angel Acres","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":4110,"name":"AL72XC100","description":"Ma0518","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":4112,"name":"AL72XC102","description":"MA1268","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51280,"name":"AL72XC133","description":"Hamptonburgh","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":51281,"name":"AL72XC134","description":"WARWICK","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1&filterString=bi99&orderBy=cascadeCode&orderDir=asc": {
+    "request": "/sites/perf?type=orgClusterId&id=1&filterString=bi99&orderBy=cascadeCode&orderDir=asc",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 1,
+      "rows": [
+        {"id":569,"name":"BI99XT003","description":"Bama Jam Cow","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=1&filterString=zzzznomatch": {
+    "request": "/sites/perf?type=orgClusterId&id=1&filterString=zzzznomatch",
+    "status": 200,
+    "body": {
+      "parentId": 1,
+      "parentName": "Georgia/Atlanta-Athens",
+      "id": 1,
+      "name": "Enterprise",
+      "totalRowCount": 0,
+      "rows": []
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=177&pageNumber=1&pageSize=30": {
+    "request": "/sites/perf?type=orgClusterId&id=177&pageNumber=1&pageSize=30",
+    "status": 200,
+    "body": {
+      "parentId": 35,
+      "parentName": "Illinois North",
+      "id": 177,
+      "name": "Northside",
+      "totalRowCount": 25,
+      "rows": [
+        {"id":8092,"name":"CH01XC140","description":"Townhouse Interiors","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8093,"name":"CH01XC141","description":"Cha / Apex","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8141,"name":"CH01XC194","description":"Merrimac Sq","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8162,"name":"CH01XC280","description":"Marketing Arm","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8167,"name":"CH01XC285","description":"Rj Flood & Sons","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8175,"name":"CH01XC297","description":"Artesian Condos","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8355,"name":"CH03XC229","description":"Performance Auto Repair","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8356,"name":"CH03XC231","description":"Edens East","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8357,"name":"CH03XC232","description":"VFW","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8358,"name":"CH03XC233","description":"Ridgewood Hs","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8375,"name":"CH03XC254","description":"Unknown","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8389,"name":"CH03XC271","description":"Norridge Water Treatment","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8408,"name":"CH03XC291","description":"Reebie Storage","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8409,"name":"CH03XC293","description":"Unknown","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8466,"name":"CH03XC400","description":"Holy Cross High School","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8764,"name":"CH13XC014","description":"Park Ridge Park District","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8766,"name":"CH13XC016","description":"Prus Realty","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8771,"name":"CH13XC021","description":"Diversey Medical","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8915,"name":"CH43XC901","description":"Community Counseling Ctr","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":8917,"name":"CH43XC914","description":"Weiss Medical Center","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9185,"name":"CH73XC095","description":"Synergy Il3185 Elmwood Park","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9426,"name":"CH98XF138","description":"Marriott Springhill EMBIL02390","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9488,"name":"CH98XR242","description":"Sprint-Nextel Store HIP","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9736,"name":"CH98XR866","description":"INTIL00204 Sprint PCS LLC","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"id":9763,"name":"CH98XR922","description":"MSM Connect","setupAttempts":null,"equipmentBlocks":null,"accessFailures":null,"successfulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/mscs/perf?orderBy=name&orderDir=asc&pageNumber=1&pageSize=5": {
+    "request": "/mscs/perf?orderBy=name&orderDir=asc&pageNumber=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 171,
+      "rows": [
+        {"mscId":70,"mscName":"A2-BRK-BROOKINGS-MSC_1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":30,"mscName":"A2-EDN-EDINBURG-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":44,"mscName":"A7-CHA-CHARLESTON-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":41,"mscName":"A7-WAY-WAYNESBORO-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":50,"mscName":"AKRNOHIJ-MSCE-1","equipmentVendorId":10,"equipmentVendorName":"Samsung","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/mscs/perf?equipmentVendorId=1&pageSize=5": {
+    "request": "/mscs/perf?equipmentVendorId=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 65,
+      "rows": [
+        {"mscId":70,"mscName":"A2-BRK-BROOKINGS-MSC_1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":9,"mscName":"ATL-NORCROSS-MSC_1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":10,"mscName":"ATL-ROSWELL-MSC_1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":8,"mscName":"ATL-ROSWELL-MSC_2","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":1,"mscName":"ATLNGAUS-MSCE-1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/mscs/perf?filterString=a&pageSize=5": {
+    "request": "/mscs/perf?filterString=a&pageSize=5",
+    "status": 200,
+    "body": {
+      "totalRowCount": 111,
+      "rows": [
+        {"mscId":70,"mscName":"A2-BRK-BROOKINGS-MSC_1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":30,"mscName":"A2-EDN-EDINBURG-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":44,"mscName":"A7-CHA-CHARLESTON-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":41,"mscName":"A7-WAY-WAYNESBORO-MSC_1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"mscId":50,"mscName":"AKRNOHIJ-MSCE-1","equipmentVendorId":10,"equipmentVendorName":"Samsung","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/bscs/perf?pageSize=5": {
+    "request": "/bscs/perf?pageSize=5",
+    "status": 200,
+    "body": {
+      "mscName": null,
+      "totalRowCount": 328,
+      "rows": [
+        {"bscId":108,"bscName":"A2-BRK-BROOKINGS-BSC_1.1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":46,"bscName":"A2-EDN-EDINBURG-BSC_1.1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":101,"bscName":"A7-SRA-ALLTEL-FAR-BSC_1.1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":206,"bscName":"ALB-ALBANY-BSC_2.1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":48,"bscName":"ALBYNYKJ-IBSC-1","equipmentVendorId":13,"equipmentVendorName":"Lucent","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/bscs/perf/70": {
+    "request": "/bscs/perf/70",
+    "status": 200,
+    "body": {
+      "mscName": "A2-BRK-BROOKINGS-MSC_1",
+      "totalRowCount": 1,
+      "rows": [
+        {"bscId":108,"bscName":"A2-BRK-BROOKINGS-BSC_1.1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  },
+  "/bscs/perf?equipmentVendorId=1&pageSize=5": {
+    "request": "/bscs/perf?equipmentVendorId=1&pageSize=5",
+    "status": 200,
+    "body": {
+      "mscName": null,
+      "totalRowCount": 142,
+      "rows": [
+        {"bscId":108,"bscName":"A2-BRK-BROOKINGS-BSC_1.1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":17,"bscName":"ATL-NORCROSS-BSC_1.2","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":18,"bscName":"ATL-ROSWELL-BSC_1.1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":19,"bscName":"ATL-ROSWELL-BSC_1.2","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null},
+        {"bscId":16,"bscName":"ATL-ROSWELL-BSC_2.1","equipmentVendorId":1,"equipmentVendorName":"Nortel","setupAttempts":null,"primaryBlocks":null,"accessFailures":null,"successulCalls":null,"primaryDrops":null,"primaryErlangs":null}
+      ]
+    }
+  }
+}

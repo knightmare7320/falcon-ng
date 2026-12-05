@@ -357,6 +357,53 @@ container) plus read-only probes of the live stack. Defects, worst first:
   with a message, `/mscs` and `/bscs` return data and their filters work,
   and what the UI and map really send still works.
 
+### 18. API snapshot tests, and the bugs reviewing them exposed (Dec 2025)
+- New snapshot suite (see steering "Testing"): 121 requests recorded in
+  `server/src/test/snapshots/` (6 files, 304 KB), `npm run test:db` compares,
+  `npm run snapshots:update` re-records. Unit-tested comparison
+  (`snapshotDiff.spec.ts`, 16 cases): exact on types, order and error text,
+  1e-9 relative tolerance on floats. Recording fetches each request twice and
+  refuses a non-repeatable answer. Passes under TZ=UTC, Los_Angeles and Tokyo.
+- Reading the first recording turned up real bugs, all fixed first so the
+  baseline is correct, not just current:
+  * `getSite` required a timezone and a modifier (comma joins), so 3,733
+    never-modified and 3,009 timezone-less sites returned nothing: the site
+    page was blank for them. Now LEFT JOINs. (`/site/AL98XF001`)
+  * `getSiteBts`, `getSiteSectors`, `getSiteCarriers` (and unused
+    `getSiteInfo`) inner-joined User on the nullable `modifiedById`, hiding
+    2,728 of 54,818 BTS units, 15,550 of 122,612 sectors and 14,002 of
+    113,325 carriers from the site page. Counts now match the tables.
+  * An unknown site returned `200 {}`; now `404 "Site not found."` (the UI
+    already shows the server's message as an error).
+  * `getBscsPerf` reported total 1 instead of 328 without an MSC, and
+    `Bscs.getPerf` threw inside the driver callback for a no-match filter, an
+    unknown vendor or an unknown MSC, which would crash the server (public,
+    no login). Header rewritten with scalar subqueries; unknown MSC is a 404.
+  * Map tiles (`/geo/tile/*`, `/geo/json/*`) passed snake_case bounds to a
+    model that read camelCase, so they always answered empty. Fixing only
+    that would have exposed two more: the sector tile assigned to an
+    undeclared variable (ReferenceError inside a callback = server crash) and
+    read snake_case row keys. Rewritten to the GeoSite/GeoSector shape the
+    frontend declares (camelCase, sectors grouped per site); the GeoJSON
+    property is `cascadeCode`. No component uses tiles today.
+  * Frontend: `Site`/`Bts`/`Sector`/`Carrier` types and `SiteDetails` read
+    `createdByName`/`modifiedByName`, the API sends `createdBy`/`modifiedBy`,
+    so "Created by" showed no name. Types now match; timezone and modifier
+    are typed nullable.
+- Procedures applied to the live DB (old definitions backed up in
+  /tmp/proc-backup, lost on reboot; git history has them): getSite,
+  getSiteBts, getSiteSectors, getSiteCarriers, getSiteInfo, getBscsPerf.
+- Tests: `geoTiles.spec.ts` (11), `site.spec.ts` (real DB: never-modified
+  site, counts taken from the tables), bscs perf invariants in
+  `lookups.spec.ts`, bscs perf model cases, `SiteDetails.test.tsx` (5).
+  Totals: server 491 unit / 657 with `npm run test:db`; react 41.
+- Mutation-checked: edited values, swapped rows, number-as-text, missing and
+  stale recordings, changed HTTP status, the old buggy procedures put back
+  into the live DB (9 snapshot cases fail with messages such as
+  `$.totalRowCount: expected 328, got 1`), a changed ORDER BY (`/regions`
+  fails with `$[0].regionName: expected "Affiliate", got "West"`), and the
+  SiteDetails field names and null guards.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -371,9 +418,9 @@ container) plus read-only probes of the live stack. Defects, worst first:
 4. [ ] Remove `moment` (deprecated) in favor of `date-fns` or `dayjs`.
 5. [ ] Modernize/update remaining deps (react build deps, etc.).
 6. [ ] Revisit `kubernetes/` - delete or refresh.
-7. [ ] Plan Postgres migration (see steering: future goals). FIRST add API
-   contract/snapshot tests that run against the live stack (current
-   responses of every GET endpoint), so the SQL rewrite can be diffed.
+7. [ ] Plan Postgres migration (see steering: future goals). The snapshot
+   safety net for GET endpoints is DONE (Done #18); still to add before
+   rewriting SQL: real-DB tests for the write paths (see Known gaps).
    The parameter bugs are fixed (Done #13); the browse-table header/filter
    issues are fixed (Done #14), so snapshots will not bake them in; see
    Known gaps for the remaining response-shape issues. Decide
@@ -402,3 +449,18 @@ container) plus read-only probes of the live stack. Defects, worst first:
   visibly breaks; it will when real KPI data is loaded.
 - `server/src/app.ts` uses `app.get('*')` for its 404, which throws on
   Express 5 (same bug fixed in pictures). Fix when upgrading Express.
+- Snapshot suite blind spots: login bookkeeping (`UserLogin` select and
+  updates) and `PUT /site` (`Site.update`, itself unimplemented/broken) have
+  no real-DB tests, and the pictures service is not covered. Add auth model
+  tests (failure then success restores the counters) before the Postgres move.
+- The repo's init scripts are not proven to rebuild the database that the
+  snapshots were recorded against: edits were applied to the live DB by
+  hand. Build a scratch MySQL from `mysql/ddl`, `dml` and `procedures` and
+  run `npm run test:db` against it (`FALCON_DB_PORT`) to prove the repo is
+  the source of truth; the same harness will test a Postgres build.
+- Unused code, decide keep or delete: `/geo/tile/*` and `/geo/json/*`
+  endpoints and the `tile` store actions (the map uses `/geo/bounds/*`),
+  the `getSiteInfo` procedure, the plain `/mscs` and `/bscs` endpoints.
+- Frontend model types are only partly checked against the API: Site was
+  wrong (fixed); `Bts`, `Sector`, `Carrier`, `Nearest` and others were not
+  compared with the snapshots field by field.

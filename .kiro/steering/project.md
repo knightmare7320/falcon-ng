@@ -119,6 +119,12 @@ Docker Compose stack, all services in this repo:
   controllers mapping req -> params -> model -> res.
 - Frontend: Redux slices + listener-middleware effects handle all async;
   services in `util/*.service.ts`; CSS modules.
+- Stored procedures: LEFT JOIN every nullable column. `modifiedById` (all
+  tables) and `Site.timezoneId` are nullable; an inner (or comma-style)
+  join on them silently drops the row, which hid 5-13% of equipment and
+  about 3,700 whole sites until Dec 2025. A "header" statement must always
+  return exactly one row (use scalar subqueries for counts). Prefer explicit
+  JOIN syntax over `FROM a, b WHERE ...`.
 - Server errors (Dec 2025): handlers call `sendError(res, err)` from
   `server/src/errors.ts`; models pass errors to the callback and do NOT log
   them (sendError logs once). An unknown id is `new NotFoundError(...)`
@@ -167,6 +173,19 @@ Run on the host, one project at a time (not inside the containers):
   which exercise the real models against the real stored procedures in the
   running MySQL container (needs the stack up; reads `secrets/mysql.env`).
   Plain `npm test` skips them. Run it after any SQL/procedure change.
+- API snapshot tests (`server/src/test/db/snapshots.spec.ts`): 121 requests
+  (every GET endpoint with its sort/filter/paging variants, full lists, sites
+  with many/no children, map tiles, and every error shape) are sent to the
+  app against the real MySQL and compared with the answers recorded in
+  `server/src/test/snapshots/*.json`. `npm run test:db` compares;
+  `npm run snapshots:update` re-records (it refuses an answer that is not
+  repeatable). Requests live in `test/db/snapshotCases.ts`. Rule: change an
+  answer on purpose -> re-record and review the git diff in the same commit;
+  a surprise diff is a bug. This is the acceptance test for the Postgres
+  move: the same file must pass against the new database (numbers compared
+  with a 1e-9 relative tolerance, row order and types exactly; the test
+  connection pins the timezone to UTC so dates do not depend on the machine).
+  NOT covered: writes (login bookkeeping, `PUT /site`), the pictures service.
 - After changing code, also verify against the real DB/stack: a past login
   bug passed type-checks and module-load checks but never worked live.
 

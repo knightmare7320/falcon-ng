@@ -1,0 +1,551 @@
+{
+  "/site/CH03XC254": {
+    "request": "/site/CH03XC254",
+    "status": 200,
+    "body": {
+      "siteId": 8375,
+      "cascadeCode": "CH03XC254",
+      "siteName": "Unknown",
+      "siteTypeId": 1,
+      "siteTypeName": "Macro Site",
+      "address": "6131 N Northwest Hwy",
+      "city": "Chicago",
+      "state": "IL",
+      "zipCode": "60631",
+      "latitude": 41.99325,
+      "longitude": -87.800073,
+      "elevation": 59,
+      "structureTypeId": 5,
+      "structureTypeName": "Rooftop",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 1,
+      "timezoneName": "US/Central",
+      "regionId": 3,
+      "regionName": "Northeast",
+      "l4MarketId": 17,
+      "l4MarketName": "WILL",
+      "l5MarketId": 35,
+      "l5MarketName": "Illinois North",
+      "orgClusterId": 177,
+      "orgClusterName": "Northside",
+      "createdById": 3,
+      "createdBy": "Brian Knight",
+      "createDate": "2001-12-04T03:06:25.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2014-09-06T04:28:26.000Z"
+    }
+  },
+  "/site/CH03XC254/bts": {
+    "request": "/site/CH03XC254/bts",
+    "status": 200,
+    "body": [
+      {"btsId":13041,"mscId":53,"mscName":"CHCGILFF-MSCE-1","clliCode":"CHCGILFFCM1","bscId":77,"bscName":"ARLHILJQ-IBSC-1","btsNumber":1063,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":4,"equipmentModelName":"MULTI-MODAL","onAirDate":"2013-04-17T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2012-06-13T16:54:57.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T05:28:31.000Z"}
+    ]
+  },
+  "/site/CH03XC254/sectors": {
+    "request": "/site/CH03XC254/sectors",
+    "status": 200,
+    "body": [
+      {"sectorId":37218,"sectorNumber":1,"azimuth":20,"heightAgl":243,"mechanicalTilt":0,"antennaModelId":67,"equipmentVendorId":11,"equipmentVendorName":"Scala","antennaName":"ET_X_TS_70_15_62_18_iR","horizontalBw":65,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2012-06-13T16:54:57.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T05:28:32.000Z"},
+      {"sectorId":37219,"sectorNumber":2,"azimuth":110,"heightAgl":243,"mechanicalTilt":0,"antennaModelId":67,"equipmentVendorId":11,"equipmentVendorName":"Scala","antennaName":"ET_X_TS_70_15_62_18_iR","horizontalBw":65,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2012-06-13T16:54:57.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T05:28:35.000Z"},
+      {"sectorId":37220,"sectorNumber":3,"azimuth":260,"heightAgl":243,"mechanicalTilt":0,"antennaModelId":144,"equipmentVendorId":7,"equipmentVendorName":"Powerwave","antennaName":"P90-15-XLPP-RR","horizontalBw":82,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2012-06-13T16:54:57.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T05:28:38.000Z"}
+    ]
+  },
+  "/site/CH03XC254/carriers": {
+    "request": "/site/CH03XC254/carriers",
+    "status": 200,
+    "body": [
+      {"carrierId":173344,"btsId":13041,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2013-04-17T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2012-06-13T17:38:19.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-10-13T15:19:04.000Z"},
+      {"carrierId":173345,"btsId":13041,"channelId":31,"channelNumber":375,"carrierDesignationId":3,"carrierDesignationName":"F2","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":2,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2013-04-17T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2012-06-13T17:38:19.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T09:21:12.000Z"},
+      {"carrierId":173347,"btsId":13041,"channelId":12,"channelNumber":476,"carrierDesignationId":19,"carrierDesignationName":"F81","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":81,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2013-04-17T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2012-06-13T17:38:19.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-13T09:23:53.000Z"}
+    ]
+  },
+  "/site/CH03XC254/nearest": {
+    "request": "/site/CH03XC254/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"CH01XC280","siteName":"Marketing Arm","address":"6565 N Avondale Ave","city":"Chicago","state":"IL","distanceMi":0.8,"bearing":"NW"},
+      {"cascadeCode":"CH03XC229","siteName":"Performance Auto Repair","address":"5674 N NORTHWEST HWY","city":"CHICAGO","state":"IL","distanceMi":1,"bearing":"SE"},
+      {"cascadeCode":"CH13XC014","siteName":"Park Ridge Park District","address":"833 W Talcott Ave","city":"Park Ridge","state":"IL","distanceMi":1,"bearing":"W"},
+      {"cascadeCode":"CH03XC232","siteName":"VFW","address":"10 W Higgins Rd","city":"Des Plaines","state":"IL","distanceMi":1.1,"bearing":"SW"},
+      {"cascadeCode":"CH98XF138","siteName":"Marriott Springhill EMBIL02390","address":"8101 W Higgins Rd","city":"Chicago","state":"IL","distanceMi":1.2,"bearing":"W"},
+      {"cascadeCode":"CH13XC016","siteName":"Prus Realty","address":"6803 W HIGGINS RD","city":"CHICAGO","state":"IL","distanceMi":1.4,"bearing":"S"},
+      {"cascadeCode":"CH03XC231","siteName":"Edens East","address":"6200 N HIAWATHA AVE","city":"CHICAGO","state":"IL","distanceMi":1.4,"bearing":"E"},
+      {"cascadeCode":"CH01XC219","siteName":"Marriot","address":"8535 W Higgins Rd","city":"Chicago","state":"IL","distanceMi":1.4,"bearing":"W"},
+      {"cascadeCode":"CH98XR853","siteName":"EMBIL01910 True Value 8600","address":"8600 W. BRYN MAWR","city":"CHICAGO","state":"IL","distanceMi":1.7,"bearing":"W"},
+      {"cascadeCode":"CH98XR151","siteName":"TRUSERV (TRUE VALUE)","address":"8600 W. BRYN MAWR AVENUE","city":"CHICAGO","state":"IL","distanceMi":1.7,"bearing":"W"}
+    ]
+  },
+  "/site/IN03XC045": {
+    "request": "/site/IN03XC045",
+    "status": 200,
+    "body": {
+      "siteId": 26506,
+      "cascadeCode": "IN03XC045",
+      "siteName": "Downtown East",
+      "siteTypeId": 1,
+      "siteTypeName": "Macro Site",
+      "address": "106 S RURAL ST",
+      "city": "INDIANAPOLIS",
+      "state": "IN",
+      "zipCode": "46201",
+      "latitude": 39.766083,
+      "longitude": -86.11785,
+      "elevation": 231,
+      "structureTypeId": 1,
+      "structureTypeName": "Self Support",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 4,
+      "timezoneName": "US/Eastern",
+      "regionId": 3,
+      "regionName": "Northeast",
+      "l4MarketId": 7,
+      "l4MarketName": "OH-IN-MI",
+      "l5MarketId": 29,
+      "l5MarketName": "Indiana",
+      "orgClusterId": 276,
+      "orgClusterName": "Beech Grove",
+      "createdById": 6,
+      "createdBy": "Kevin Oleniczak",
+      "createDate": "2002-05-01T15:35:33.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2014-08-03T05:35:46.000Z"
+    }
+  },
+  "/site/IN03XC045/bts": {
+    "request": "/site/IN03XC045/bts",
+    "status": 200,
+    "body": [
+      {"btsId":27499,"mscId":50,"mscName":"AKRNOHIJ-MSCE-1","clliCode":"AKRNOHIJ-MSCE-1","bscId":118,"bscName":"IPLTINWB-IBSC-1","btsNumber":1649,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":4,"equipmentModelName":"MULTI-MODAL","onAirDate":"2013-05-13T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2013-02-04T16:04:24.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-13T20:58:14.000Z"}
+    ]
+  },
+  "/site/IN03XC045/sectors": {
+    "request": "/site/IN03XC045/sectors",
+    "status": 200,
+    "body": [
+      {"sectorId":78756,"sectorNumber":1,"azimuth":0,"heightAgl":328,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-02-04T16:04:24.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-13T20:58:16.000Z"},
+      {"sectorId":78757,"sectorNumber":2,"azimuth":120,"heightAgl":328,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-02-04T16:04:24.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-13T20:58:22.000Z"},
+      {"sectorId":78758,"sectorNumber":3,"azimuth":240,"heightAgl":328,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-02-04T16:04:25.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-13T20:58:29.000Z"}
+    ]
+  },
+  "/site/IN03XC045/carriers": {
+    "request": "/site/IN03XC045/carriers",
+    "status": 200,
+    "body": [
+      {"carrierId":384586,"btsId":27499,"channelId":16,"channelNumber":25,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2013-05-13T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-10-31T12:24:20.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-05-03T06:59:09.000Z"},
+      {"carrierId":384589,"btsId":27499,"channelId":4,"channelNumber":175,"carrierDesignationId":8,"carrierDesignationName":"F5","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":5,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2013-05-13T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-12-12T10:40:24.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-05-03T06:23:31.000Z"}
+    ]
+  },
+  "/site/IN03XC045/nearest": {
+    "request": "/site/IN03XC045/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"IN98XR081","siteName":"Indianapolis-Marion County Emergency Mgmt","address":"47 S. RURAL","city":"INDIANAPOLIS","state":"IN","distanceMi":0.4,"bearing":"W"},
+      {"cascadeCode":"IN73XR545","siteName":"Lasalle Park","address":"130 S EWING ST","city":"INDIANAPOLIS","state":"IN","distanceMi":0.4,"bearing":"E"},
+      {"cascadeCode":"IN73XC549","siteName":"State","address":"1530 DELOSS ST","city":"INDIANAPOLIS","state":"IN","distanceMi":0.7,"bearing":"SW"},
+      {"cascadeCode":"IN98XR212","siteName":"Alsco Inc 711","address":"711 EAST VERMONT STREET","city":"INDIANAPOLIS","state":"IN","distanceMi":1.1,"bearing":"W"},
+      {"cascadeCode":"IN03XC098","siteName":"SUBWAY","address":"156 E MARKET ST","city":"INDIANAPOLIS","state":"IN","distanceMi":1.2,"bearing":"W"},
+      {"cascadeCode":"IN13XC157","siteName":"Tiffany","address":"940 E MICHIGAN ST","city":"INDIANAPOLIS","state":"IN","distanceMi":1.3,"bearing":"NW"},
+      {"cascadeCode":"IN60XC379","siteName":"Prospect And Sherman","address":"3310 PROSPECT ST","city":"INDIANAPOLIS","state":"IN","distanceMi":1.3,"bearing":"S"},
+      {"cascadeCode":"IN99XT023","siteName":"Hampton Inn temp site","address":"105 S MERIDIAN","city":"INDIANAPOLIS","state":"IN","distanceMi":1.3,"bearing":"W"},
+      {"cascadeCode":"IN60XC380","siteName":"Linwood Square","address":"3739 E 9TH ST","city":"INDIANAPOLIS","state":"IN","distanceMi":1.4,"bearing":"NE"},
+      {"cascadeCode":"IN99XT022","siteName":"Wonders Garage temp site","address":"49 W MARYLAND","city":"INDIANAPOLIS","state":"IN","distanceMi":1.4,"bearing":"W"}
+    ]
+  },
+  "/site/JA72XC025": {
+    "request": "/site/JA72XC025",
+    "status": 200,
+    "body": {
+      "siteId": 45127,
+      "cascadeCode": "JA72XC025",
+      "siteName": "Ginnie Springs",
+      "siteTypeId": 1,
+      "siteTypeName": "Macro Site",
+      "address": "7279 NE 33RD WAY",
+      "city": "HIGH SPRINGS",
+      "state": "FL",
+      "zipCode": "32643",
+      "latitude": 29.845009,
+      "longitude": -82.746334,
+      "elevation": 15,
+      "structureTypeId": 1,
+      "structureTypeName": "Self Support",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 4,
+      "timezoneName": "US/Eastern",
+      "regionId": 1,
+      "regionName": "South",
+      "l4MarketId": 1,
+      "l4MarketName": "Southeast",
+      "l5MarketId": 12,
+      "l5MarketName": "Jacksonville",
+      "orgClusterId": 363,
+      "orgClusterName": "Jax BSC2",
+      "createdById": 138,
+      "createdBy": "Kara Meintassis",
+      "createDate": "2006-05-25T12:29:10.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2014-08-15T04:36:04.000Z"
+    }
+  },
+  "/site/JA72XC025/bts": {
+    "request": "/site/JA72XC025/bts",
+    "status": 200,
+    "body": [
+      {"btsId":50412,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":245,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:31.000Z","modifiedBy":null,"modifiedDate":null},
+      {"btsId":50415,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":913,"equipmentStatusId":3,"equipmentStatusName":"Planning","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2019-12-31T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-21T05:18:59.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:29.000Z"},
+      {"btsId":50410,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":1245,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:17.000Z","modifiedBy":null,"modifiedDate":null},
+      {"btsId":50411,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":1445,"equipmentStatusId":3,"equipmentStatusName":"Planning","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2019-12-31T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-21T05:16:35.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:36.000Z"},
+      {"btsId":50413,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":4245,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-04-24T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-30T07:45:22.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-25T05:10:58.000Z"},
+      {"btsId":50414,"mscId":124,"mscName":"ORLDFLWR-MSCE-2","clliCode":"ORLDFLWRCM1","bscId":217,"bscName":"JCVMFLLI-IBSC-2","btsNumber":5245,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-04-24T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-10-12T05:21:56.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-25T05:11:14.000Z"}
+    ]
+  },
+  "/site/JA72XC025/sectors": {
+    "request": "/site/JA72XC025/sectors",
+    "status": 200,
+    "body": [
+      {"sectorId":144545,"sectorNumber":1,"azimuth":10,"heightAgl":249,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-21T05:38:21.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:29.000Z"},
+      {"sectorId":144546,"sectorNumber":2,"azimuth":130,"heightAgl":249,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-21T05:38:21.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:31.000Z"},
+      {"sectorId":144547,"sectorNumber":3,"azimuth":220,"heightAgl":249,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-21T05:38:22.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:33.000Z"}
+    ]
+  },
+  "/site/JA72XC025/carriers": {
+    "request": "/site/JA72XC025/carriers",
+    "status": 200,
+    "body": [
+      {"carrierId":668727,"btsId":50410,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:28.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":668728,"btsId":50410,"channelId":12,"channelNumber":476,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:30.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-14T04:43:51.000Z"},
+      {"carrierId":668739,"btsId":50411,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":3,"equipmentStatusName":"Planning","onAirDate":"2019-12-31T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-21T06:24:55.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:41.000Z"},
+      {"carrierId":668751,"btsId":50412,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:41.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":668752,"btsId":50412,"channelId":12,"channelNumber":476,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-14T04:26:42.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-14T04:42:03.000Z"},
+      {"carrierId":668763,"btsId":50413,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-24T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-30T07:45:35.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:46:06.000Z"},
+      {"carrierId":668775,"btsId":50414,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":3,"carrierTypeName":"Beacon","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-24T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-10-18T05:21:38.000Z","modifiedBy":"Falcon Automation","modifiedDate":"2014-09-14T10:38:21.000Z"},
+      {"carrierId":668787,"btsId":50415,"channelId":29,"channelNumber":350,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":3,"equipmentStatusName":"Planning","onAirDate":"2019-12-31T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-21T06:24:53.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-12-11T13:11:34.000Z"}
+    ]
+  },
+  "/site/JA72XC025/nearest": {
+    "request": "/site/JA72XC025/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"JA33XC055","siteName":"Seven Mile Lake","address":"2191 NW 87TH PL","city":"BELL","state":"FL","distanceMi":1.2,"bearing":"W"},
+      {"cascadeCode":"JA72XC028","siteName":"High Springs","address":"125 SW RAILROAD AVE","city":"HIGH SPRINGS","state":"FL","distanceMi":1.7,"bearing":"E"},
+      {"cascadeCode":"JA33XC065","siteName":"Traxler","address":"24909 NW OLD BELLAMY RD","city":"HIGH SPRINGS","state":"FL","distanceMi":3.7,"bearing":"E"},
+      {"cascadeCode":"JA72XC029","siteName":"Alachua","address":"16303 NW 140TH ST","city":"ALACHUA","state":"FL","distanceMi":4,"bearing":"E"},
+      {"cascadeCode":"JA98XR260","siteName":"GILCHRIST COUNTY EOC","address":"3200 N US HIGHWAY 129","city":"BELL","state":"FL","distanceMi":6,"bearing":"SW"},
+      {"cascadeCode":"JA98XR085","siteName":"MASCO CONTRACTOR SERVICES / GALE INSULATION","address":"13450 NW 104TH TERR.","city":"GAINSVILLE","state":"FL","distanceMi":6.5,"bearing":"E"},
+      {"cascadeCode":"JA98XF032","siteName":"Sysco Foods EMBFL04021","address":"12421 NW 173rd Street","city":"Alachula","state":"FL","distanceMi":7.4,"bearing":"E"},
+      {"cascadeCode":"JA98XR237","siteName":"SYSCO FOODS ALACHUA","address":"12421 NW 173RD ST","city":"ALACHUA","state":"FL","distanceMi":7.5,"bearing":"E"},
+      {"cascadeCode":"JA99XT502","siteName":"Gainesville Raceway","address":"11211 N COUNTY ROAD 225","city":"GAINESVILLE","state":"FL","distanceMi":8.6,"bearing":"E"},
+      {"cascadeCode":"JA33XC024","siteName":"Sanchez Prairie","address":"11302 NW 140TH ST","city":"ALACHUA","state":"FL","distanceMi":8.6,"bearing":"E"}
+    ]
+  },
+  "/site/SA13XC159": {
+    "request": "/site/SA13XC159",
+    "status": 200,
+    "body": {
+      "siteId": 49479,
+      "cascadeCode": "SA13XC159",
+      "siteName": "Ingram Park Mall",
+      "siteTypeId": 1,
+      "siteTypeName": "Macro Site",
+      "address": "6511 INGRAM RD",
+      "city": "SAN ANTONIO",
+      "state": "TX",
+      "zipCode": "78238",
+      "latitude": 29.466803,
+      "longitude": -98.616183,
+      "elevation": 267,
+      "structureTypeId": 2,
+      "structureTypeName": "Monopole",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 1,
+      "timezoneName": "US/Central",
+      "regionId": 1,
+      "regionName": "South",
+      "l4MarketId": 4,
+      "l4MarketName": "Texas",
+      "l5MarketId": 20,
+      "l5MarketName": "South Texas/San Antonio",
+      "orgClusterId": 717,
+      "orgClusterName": "1",
+      "createdById": 6,
+      "createdBy": "Kevin Oleniczak",
+      "createDate": "2003-03-07T08:06:29.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2014-09-13T04:33:47.000Z"
+    }
+  },
+  "/site/SA13XC159/bts": {
+    "request": "/site/SA13XC159/bts",
+    "status": 200,
+    "body": [
+      {"btsId":57390,"mscId":17,"mscName":"HSTNTXHN-MSCE-2","clliCode":"HSTNTXHNCM1","bscId":29,"bscName":"SNANTXFX-IBSC-1","btsNumber":2492,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:39:40.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-07-15T06:31:45.000Z"},
+      {"btsId":57391,"mscId":17,"mscName":"HSTNTXHN-MSCE-2","clliCode":"HSTNTXHNCM1","bscId":29,"bscName":"SNANTXFX-IBSC-1","btsNumber":3492,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:18.000Z","modifiedBy":null,"modifiedDate":null},
+      {"btsId":57392,"mscId":17,"mscName":"HSTNTXHN-MSCE-2","clliCode":"HSTNTXHNCM1","bscId":29,"bscName":"SNANTXFX-IBSC-1","btsNumber":6492,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-19T12:17:51.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-03-04T07:50:33.000Z"},
+      {"btsId":57393,"mscId":17,"mscName":"HSTNTXHN-MSCE-2","clliCode":"HSTNTXHNCM1","bscId":29,"bscName":"SNANTXFX-IBSC-1","btsNumber":7492,"equipmentStatusId":1,"equipmentStatusName":"On Air","equipmentVendorId":1,"equipmentVendorName":"Nortel","equipmentModelId":1,"equipmentModelName":"METROCELL","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:25:35.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-03-04T07:50:33.000Z"}
+    ]
+  },
+  "/site/SA13XC159/sectors": {
+    "request": "/site/SA13XC159/sectors",
+    "status": 200,
+    "body": [
+      {"sectorId":164486,"sectorNumber":1,"azimuth":90,"heightAgl":98,"mechanicalTilt":0,"antennaModelId":3,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXVSPP18-C-A20","horizontalBw":65,"verticalBw":5.9,"gainDbi":18.4,"frontToBackRatio":28,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:43:18.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-03T04:58:42.000Z"},
+      {"sectorId":164487,"sectorNumber":2,"azimuth":220,"heightAgl":98,"mechanicalTilt":0,"antennaModelId":3,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXVSPP18-C-A20","horizontalBw":65,"verticalBw":5.9,"gainDbi":18.4,"frontToBackRatio":28,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:44:21.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-03T04:58:45.000Z"},
+      {"sectorId":164488,"sectorNumber":3,"azimuth":300,"heightAgl":98,"mechanicalTilt":0,"antennaModelId":3,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXVSPP18-C-A20","horizontalBw":65,"verticalBw":5.9,"gainDbi":18.4,"frontToBackRatio":28,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:44:50.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-09-03T04:58:47.000Z"}
+    ]
+  },
+  "/site/SA13XC159/carriers": {
+    "request": "/site/SA13XC159/carriers",
+    "status": 200,
+    "body": [
+      {"carrierId":776272,"btsId":57390,"channelId":1,"channelNumber":200,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:40:00.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776273,"btsId":57390,"channelId":16,"channelNumber":25,"carrierDesignationId":3,"carrierDesignationName":"F2","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":2,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:40:01.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776274,"btsId":57390,"channelId":11,"channelNumber":75,"carrierDesignationId":4,"carrierDesignationName":"F3","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":3,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:39:59.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-26T20:22:21.000Z"},
+      {"carrierId":776276,"btsId":57390,"channelId":3,"channelNumber":125,"carrierDesignationId":8,"carrierDesignationName":"F5","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":5,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:40:07.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776277,"btsId":57390,"channelId":12,"channelNumber":476,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-07-14T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:40:05.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-07-25T05:05:38.000Z"},
+      {"carrierId":776305,"btsId":57391,"channelId":1,"channelNumber":200,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:38.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776306,"btsId":57391,"channelId":16,"channelNumber":25,"carrierDesignationId":3,"carrierDesignationName":"F2","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":2,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:45.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776307,"btsId":57391,"channelId":11,"channelNumber":75,"carrierDesignationId":4,"carrierDesignationName":"F3","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":3,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:44.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-27T21:23:05.000Z"},
+      {"carrierId":776309,"btsId":57391,"channelId":3,"channelNumber":125,"carrierDesignationId":8,"carrierDesignationName":"F5","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":5,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:37.000Z","modifiedBy":null,"modifiedDate":null},
+      {"carrierId":776310,"btsId":57391,"channelId":12,"channelNumber":476,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-06-26T07:41:38.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-07-25T06:19:45.000Z"},
+      {"carrierId":776338,"btsId":57392,"channelId":1,"channelNumber":200,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-19T16:59:07.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:46:42.000Z"},
+      {"carrierId":776339,"btsId":57392,"channelId":16,"channelNumber":25,"carrierDesignationId":3,"carrierDesignationName":"F2","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":2,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:08:25.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:51:16.000Z"},
+      {"carrierId":776340,"btsId":57392,"channelId":11,"channelNumber":75,"carrierDesignationId":4,"carrierDesignationName":"F3","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":3,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:08:33.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:22:30.000Z"},
+      {"carrierId":776342,"btsId":57392,"channelId":3,"channelNumber":125,"carrierDesignationId":8,"carrierDesignationName":"F5","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":5,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:08:28.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:26:36.000Z"},
+      {"carrierId":776343,"btsId":57392,"channelId":9,"channelNumber":250,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:08:32.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-04-27T05:48:55.000Z"},
+      {"carrierId":776348,"btsId":57392,"channelId":12,"channelNumber":476,"carrierDesignationId":14,"carrierDesignationName":"F11","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":11,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-02-10T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:08:26.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-10T14:19:33.000Z"},
+      {"carrierId":776371,"btsId":57393,"channelId":1,"channelNumber":200,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:47:29.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-09-19T17:01:18.000Z"},
+      {"carrierId":776372,"btsId":57393,"channelId":16,"channelNumber":25,"carrierDesignationId":3,"carrierDesignationName":"F2","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":2,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T13:58:38.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-09-19T17:42:19.000Z"},
+      {"carrierId":776373,"btsId":57393,"channelId":10,"channelNumber":275,"carrierDesignationId":4,"carrierDesignationName":"F3","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":3,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T14:01:05.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-09-19T17:47:46.000Z"},
+      {"carrierId":776375,"btsId":57393,"channelId":3,"channelNumber":125,"carrierDesignationId":8,"carrierDesignationName":"F5","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":5,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T14:05:07.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-09-19T18:07:29.000Z"},
+      {"carrierId":776376,"btsId":57393,"channelId":9,"channelNumber":250,"carrierDesignationId":5,"carrierDesignationName":"F6","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":6,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2013-09-10T14:06:06.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2013-09-19T18:14:48.000Z"},
+      {"carrierId":776396,"btsId":57393,"channelId":12,"channelNumber":476,"carrierDesignationId":14,"carrierDesignationName":"F11","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":11,"equipmentStatusId":1,"equipmentStatusName":"On Air","onAirDate":"2014-04-23T00:00:00.000Z","createdBy":"NRM Interface Auto","createDate":"2014-01-31T17:10:05.000Z","modifiedBy":"NRM Interface Auto","modifiedDate":"2014-06-10T14:22:53.000Z"}
+    ]
+  },
+  "/site/SA13XC159/nearest": {
+    "request": "/site/SA13XC159/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"SA25XC024","siteName":"Grissom & Heath","address":"7750 GRISSOM RD","city":"SAN ANTONIO","state":"TX","distanceMi":1.1,"bearing":"NW"},
+      {"cascadeCode":"SA98XR734","siteName":"INTERTEK","address":"5000 Callaghan","city":"San Antonio","state":"tx","distanceMi":1.2,"bearing":"NE"},
+      {"cascadeCode":"SA03XC047","siteName":"Bandera & Broadview","address":"111 W BROADVIEW DR","city":"SAN ANTONIO","state":"TX","distanceMi":1.2,"bearing":"E"},
+      {"cascadeCode":"SA98XR733","siteName":"INTERTEK","address":"5404 Bandera Road","city":"San Antonio","state":"Tx","distanceMi":1.3,"bearing":"NE"},
+      {"cascadeCode":"SA98XR730","siteName":"INTERTEK","address":"5404 Bandera Road","city":"San Antonio","state":"Tx","distanceMi":1.4,"bearing":"NE"},
+      {"cascadeCode":"SA62XR047","siteName":"Cps Bandera/Broadview Cps","address":"5227 CALLAGHAN ROAD","city":"SAN ANTONIO","state":"TX","distanceMi":1.4,"bearing":"NE"},
+      {"cascadeCode":"SA98XR869","siteName":"Aspen Beverage Group 6814","address":"6814 Alamo Downs Parkway","city":"San Antonio","state":"TX","distanceMi":1.4,"bearing":"S"},
+      {"cascadeCode":"SA13XC093","siteName":"Hyatt Hill Country Resort","address":"9651 WESTOVER HILLS BLVD @ 78228","city":"SAN ANTONIO","state":"TX","distanceMi":1.7,"bearing":"W"},
+      {"cascadeCode":"SA13XC121","siteName":"Norwest Bank@Bandera","address":"6100 BANDERA RD","city":"LEON VALLEY","state":"TX","distanceMi":1.7,"bearing":"NE"},
+      {"cascadeCode":"SA13XC119","siteName":"Potranco","address":"8085 POTRANCO RD","city":"SAN ANTONIO","state":"TX","distanceMi":1.8,"bearing":"SW"}
+    ]
+  },
+  "/site/AL33XC345": {
+    "request": "/site/AL33XC345",
+    "status": 200,
+    "body": {
+      "siteId": 31065,
+      "cascadeCode": "AL33XC345",
+      "siteName": "Bethlehem South",
+      "siteTypeId": 1,
+      "siteTypeName": "Macro Site",
+      "address": "504 ELM AVE",
+      "city": "BETHLEHEM",
+      "state": "NY",
+      "zipCode": "12054",
+      "latitude": 42.587056,
+      "longitude": -73.831628,
+      "elevation": 78,
+      "structureTypeId": 7,
+      "structureTypeName": "Water Tower",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 4,
+      "timezoneName": "US/Eastern",
+      "regionId": 3,
+      "regionName": "Northeast",
+      "l4MarketId": 9,
+      "l4MarketName": "New England - Upstate NY",
+      "l5MarketId": 27,
+      "l5MarketName": "Upstate NY",
+      "orgClusterId": 822,
+      "orgClusterName": "Albany",
+      "createdById": 1,
+      "createdBy": "Falcon Automation",
+      "createDate": "2004-06-29T08:39:52.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2014-09-13T04:26:55.000Z"
+    }
+  },
+  "/site/AL33XC345/bts": {
+    "request": "/site/AL33XC345/bts",
+    "status": 200,
+    "body": [
+      {"btsId":31502,"mscId":32,"mscName":"ALBYNYKJ-MSCE-1","clliCode":"ALBYNYKJ00W","bscId":48,"bscName":"ALBYNYKJ-IBSC-1","btsNumber":31,"equipmentStatusId":3,"equipmentStatusName":"Planning","equipmentVendorId":13,"equipmentVendorName":"Lucent","equipmentModelId":14,"equipmentModelName":"MODCELL","onAirDate":"2013-04-01T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2013-04-02T08:58:21.000Z","modifiedBy":"Brian Knight","modifiedDate":"2013-04-11T03:16:27.000Z"}
+    ]
+  },
+  "/site/AL33XC345/sectors": {
+    "request": "/site/AL33XC345/sectors",
+    "status": 200,
+    "body": [
+      {"sectorId":90329,"sectorNumber":1,"azimuth":0,"heightAgl":150,"mechanicalTilt":0,"antennaModelId":1,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXV9ERR18-C-A20","horizontalBw":80,"verticalBw":5.5,"gainDbi":17,"frontToBackRatio":27,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-04-02T08:58:21.000Z","modifiedBy":null,"modifiedDate":null},
+      {"sectorId":90330,"sectorNumber":2,"azimuth":120,"heightAgl":150,"mechanicalTilt":0,"antennaModelId":3,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXVSPP18-C-A20","horizontalBw":65,"verticalBw":5.9,"gainDbi":18.4,"frontToBackRatio":28,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-04-02T08:58:21.000Z","modifiedBy":null,"modifiedDate":null},
+      {"sectorId":90331,"sectorNumber":3,"azimuth":240,"heightAgl":150,"mechanicalTilt":-1,"antennaModelId":3,"equipmentVendorId":2,"equipmentVendorName":"RFS/Cablewave","antennaName":"APXVSPP18-C-A20","horizontalBw":65,"verticalBw":5.9,"gainDbi":18.4,"frontToBackRatio":28,"electricalTilt":10,"sectorCoverageTypeId":1,"sectorCoverageTypeName":"Core","createdBy":"Brian Knight","createDate":"2013-04-02T08:58:21.000Z","modifiedBy":null,"modifiedDate":null},
+      {"sectorId":90332,"sectorNumber":4,"azimuth":0,"heightAgl":0,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":3,"sectorCoverageTypeName":"Undefined","createdBy":"Onaz Ochai","createDate":"2005-01-16T12:41:02.000Z","modifiedBy":null,"modifiedDate":null},
+      {"sectorId":90333,"sectorNumber":5,"azimuth":0,"heightAgl":0,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":3,"sectorCoverageTypeName":"Undefined","createdBy":"Onaz Ochai","createDate":"2005-01-16T12:42:14.000Z","modifiedBy":null,"modifiedDate":null},
+      {"sectorId":90334,"sectorNumber":6,"azimuth":0,"heightAgl":0,"mechanicalTilt":0,"antennaModelId":2,"equipmentVendorId":3,"equipmentVendorName":"Unknown","antennaName":"UNKNOWN","horizontalBw":90,"verticalBw":null,"gainDbi":null,"frontToBackRatio":null,"electricalTilt":null,"sectorCoverageTypeId":3,"sectorCoverageTypeName":"Undefined","createdBy":"Onaz Ochai","createDate":"2005-01-16T12:44:06.000Z","modifiedBy":null,"modifiedDate":null}
+    ]
+  },
+  "/site/AL33XC345/carriers": {
+    "request": "/site/AL33XC345/carriers",
+    "status": 200,
+    "body": [
+      {"carrierId":436413,"btsId":31502,"channelId":20,"channelNumber":650,"carrierDesignationId":1,"carrierDesignationName":"F1","carrierTypeId":1,"carrierTypeName":"Traffic Carrier","sortKey":1,"equipmentStatusId":3,"equipmentStatusName":"Planning","onAirDate":"2013-04-01T00:00:00.000Z","createdBy":"Brian Knight","createDate":"2013-04-02T08:59:24.000Z","modifiedBy":null,"modifiedDate":null}
+    ]
+  },
+  "/site/AL33XC345/nearest": {
+    "request": "/site/AL33XC345/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"BU98XR098","siteName":"Hawkeye LLC 454","address":"454 RIVER ROAD","city":"GLENMONT","state":"NY","distanceMi":0.9,"bearing":"E"},
+      {"cascadeCode":"AL03XC007","siteName":"Witbeck","address":"594 COLUMBIA TPKE","city":"EAST GREENBUSH","state":"NY","distanceMi":1.8,"bearing":"E"},
+      {"cascadeCode":"AL15XC410","siteName":"Glenmont","address":"81 JOLLEY RD","city":"BETHLEHEM","state":"NY","distanceMi":1.9,"bearing":"NE"},
+      {"cascadeCode":"AL03XC008","siteName":"E. Greenbush/Lahti","address":"339 MICHAEL RD","city":"EAST GREENBUSH","state":"NY","distanceMi":2.8,"bearing":"E"},
+      {"cascadeCode":"AL53XC824","siteName":"East Greenbush Town Hall","address":"24 GRANDVIEW TER","city":"EAST GREENBUSH","state":"NY","distanceMi":3.2,"bearing":"E"},
+      {"cascadeCode":"AL33XC367","siteName":"Schodack","address":"142 TOWN HALL WAY","city":"SCHODACK","state":"NY","distanceMi":3.3,"bearing":"E"},
+      {"cascadeCode":"AL53XC830","siteName":"Delmar H2o","address":"308 KENWOOD AVE","city":"DELMAR","state":"NY","distanceMi":3.3,"bearing":"N"},
+      {"cascadeCode":"AL15XC402","siteName":"Feura Bush","address":"501 OLD QUARRY RD","city":"BETHLEHEM","state":"NY","distanceMi":3.4,"bearing":"SW"},
+      {"cascadeCode":"NY98XRB20","siteName":"Lennox  201DA Bennett  333","address":"333 DELEWARE AVE","city":"DELMAR","state":"NY","distanceMi":3.6,"bearing":"N"},
+      {"cascadeCode":"AL03XC037","siteName":"Janmar","address":"44 HANNAY LN","city":"BETHLEHEM","state":"NY","distanceMi":3.6,"bearing":"NE"}
+    ]
+  },
+  "/site/111111111": {
+    "request": "/site/111111111",
+    "status": 200,
+    "body": {
+      "siteId": 18231,
+      "cascadeCode": "111111111",
+      "siteName": "Dpsg",
+      "siteTypeId": 5,
+      "siteTypeName": "DBS - RFU",
+      "address": "2TH STREET",
+      "city": "LOS",
+      "state": "CA",
+      "zipCode": "90023",
+      "latitude": 30.011358,
+      "longitude": -116.21652,
+      "elevation": 61,
+      "structureTypeId": 8,
+      "structureTypeName": "Indoor",
+      "repairPriorityId": 1,
+      "repairPriorityName": "within 1 week",
+      "timezoneId": 2,
+      "timezoneName": "US/Pacific",
+      "regionId": 2,
+      "regionName": "West",
+      "l4MarketId": 15,
+      "l4MarketName": "LA Las Vegas",
+      "l5MarketId": 57,
+      "l5MarketName": "Los Angeles - East",
+      "orgClusterId": 383,
+      "orgClusterName": "Huntington Park/Florence",
+      "createdById": 36,
+      "createdBy": "Anubha Marwah",
+      "createDate": "2013-03-17T18:50:13.000Z",
+      "modifiedBy": "NRM Interface Auto",
+      "modifiedDate": "2013-10-16T14:37:03.000Z"
+    }
+  },
+  "/site/111111111/bts": {
+    "request": "/site/111111111/bts",
+    "status": 200,
+    "body": []
+  },
+  "/site/111111111/sectors": {
+    "request": "/site/111111111/sectors",
+    "status": 200,
+    "body": []
+  },
+  "/site/111111111/carriers": {
+    "request": "/site/111111111/carriers",
+    "status": 200,
+    "body": []
+  },
+  "/site/111111111/nearest": {
+    "request": "/site/111111111/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"3","siteName":"Dpsg","address":"2TH STREET","city":"LOS","state":"CA","distanceMi":0,"bearing":"N"}
+    ]
+  },
+  "/site/AL98XF001": {
+    "request": "/site/AL98XF001",
+    "status": 200,
+    "body": {
+      "siteId": 31163,
+      "cascadeCode": "AL98XF001",
+      "siteName": "Staples EMBNY02333",
+      "siteTypeId": 6,
+      "siteTypeName": "EnterPrise Femtocell 3G",
+      "address": "21 A Railroad Ave",
+      "city": "Albany",
+      "state": "NY",
+      "zipCode": "12205",
+      "latitude": 42.6926,
+      "longitude": -73.8121,
+      "elevation": 72,
+      "structureTypeId": 11,
+      "structureTypeName": "Indoor Femto",
+      "repairPriorityId": 2,
+      "repairPriorityName": "within 1 day",
+      "timezoneId": null,
+      "timezoneName": null,
+      "regionId": 3,
+      "regionName": "Northeast",
+      "l4MarketId": 9,
+      "l4MarketName": "New England - Upstate NY",
+      "l5MarketId": 27,
+      "l5MarketName": "Upstate NY",
+      "orgClusterId": 822,
+      "orgClusterName": "Albany",
+      "createdById": 36,
+      "createdBy": "Anubha Marwah",
+      "createDate": "2013-04-22T00:02:25.000Z",
+      "modifiedBy": null,
+      "modifiedDate": null
+    }
+  },
+  "/site/AL98XF001/bts": {
+    "request": "/site/AL98XF001/bts",
+    "status": 200,
+    "body": []
+  },
+  "/site/AL98XF001/sectors": {
+    "request": "/site/AL98XF001/sectors",
+    "status": 200,
+    "body": []
+  },
+  "/site/AL98XF001/carriers": {
+    "request": "/site/AL98XF001/carriers",
+    "status": 200,
+    "body": []
+  },
+  "/site/AL98XF001/nearest": {
+    "request": "/site/AL98XF001/nearest",
+    "status": 200,
+    "body": [
+      {"cascadeCode":"AL53XC815","siteName":"Crown Fuller Road","address":"136 FULLER RD","city":"ALBANY","state":"NY","distanceMi":0.3,"bearing":"W"},
+      {"cascadeCode":"AL03XC010","siteName":"Executive Park","address":"4 TOWER PL","city":"ALBANY","state":"NY","distanceMi":0.9,"bearing":"W"},
+      {"cascadeCode":"AL33XR307","siteName":"Semo Rptr","address":"1220 WASHINGTON AVE., BLDG. 22","city":"ALBANY","state":"NY","distanceMi":0.9,"bearing":"SW"},
+      {"cascadeCode":"AL03XC027","siteName":"Semo","address":"1220 WASHINGTON AVE @ BLDG 22","city":"ALBANY","state":"NY","distanceMi":0.9,"bearing":"SW"},
+      {"cascadeCode":"AL23XC304","siteName":"Westmere","address":"37 WILLEY ST","city":"WESTMERE","state":"NY","distanceMi":1,"bearing":"W"},
+      {"cascadeCode":"AL13XC003","siteName":"Ross Court","address":"25 ROSS CT","city":"COLONIE","state":"NY","distanceMi":1,"bearing":"E"},
+      {"cascadeCode":"AL03XC029","siteName":"Quality Inn","address":"3 WATERVLIET AVE","city":"ALBANY","state":"NY","distanceMi":1.3,"bearing":"SE"},
+      {"cascadeCode":"AL03XC071","siteName":"Corporate Woods","address":"20 CORPORATE WOODS BLVD","city":"COLONIE","state":"NY","distanceMi":1.5,"bearing":"E"},
+      {"cascadeCode":"AL25XC003","siteName":"Ny5135 Shaker Rd","address":"18 BIRCCH HILL RD","city":"ALBANY","state":"NY","distanceMi":1.5,"bearing":"E"},
+      {"cascadeCode":"AL53XC851","siteName":"Best Western (Suny Albany)","address":"1228 WESTERN AVE","city":"GUILDERLAND","state":"NY","distanceMi":1.5,"bearing":"SW"}
+    ]
+  }
+}

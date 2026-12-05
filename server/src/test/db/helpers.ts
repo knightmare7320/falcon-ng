@@ -14,5 +14,8 @@ export function connect(): Pool {
     database: "FalconCode",
     allowPublicKeyRetrieval: true,
     ssl: undefined,
+    // DATETIME columns have no zone. Reading them as UTC (what the containers do)
+    // keeps dates identical whichever machine the tests run on.
+    timezone: "Z",
   });
 }

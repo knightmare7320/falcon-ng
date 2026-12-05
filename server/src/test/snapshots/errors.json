@@ -1,0 +1,93 @@
+{
+  "/l4Markets/perf/999999": {
+    "request": "/l4Markets/perf/999999",
+    "status": 404,
+    "body": {
+      "message": "Region not found."
+    }
+  },
+  "/l5Markets/perf/999999": {
+    "request": "/l5Markets/perf/999999",
+    "status": 404,
+    "body": {
+      "message": "L4 market not found."
+    }
+  },
+  "/orgClusters/perf/999999": {
+    "request": "/orgClusters/perf/999999",
+    "status": 404,
+    "body": {
+      "message": "L5 market not found."
+    }
+  },
+  "/sites/perf?type=orgClusterId&id=999999": {
+    "request": "/sites/perf?type=orgClusterId&id=999999",
+    "status": 404,
+    "body": {
+      "message": "Org cluster not found."
+    }
+  },
+  "/site/NOSUCHSITE": {
+    "request": "/site/NOSUCHSITE",
+    "status": 404,
+    "body": {
+      "message": "Site not found."
+    }
+  },
+  "/l4Markets/perf/abc": {
+    "request": "/l4Markets/perf/abc",
+    "status": 400,
+    "body": {
+      "message": "Invalid regionId."
+    }
+  },
+  "/regions/perf?pageNumber=abc": {
+    "request": "/regions/perf?pageNumber=abc",
+    "status": 400,
+    "body": {
+      "message": "Invalid pageNumber."
+    }
+  },
+  "/regions/perf?pageSize=101": {
+    "request": "/regions/perf?pageSize=101",
+    "status": 400,
+    "body": {
+      "message": "Invalid pageSize."
+    }
+  },
+  "/regions/perf?orderDir=sideways": {
+    "request": "/regions/perf?orderDir=sideways",
+    "status": 400,
+    "body": {
+      "message": "Invalid orderDir."
+    }
+  },
+  "/search?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+    "request": "/search?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": 400,
+    "body": {
+      "message": "q must be at most 50 characters."
+    }
+  },
+  "/geo/bounds/sites?minLat=abc&maxLat=2&minLng=1&maxLng=2": {
+    "request": "/geo/bounds/sites?minLat=abc&maxLat=2&minLng=1&maxLng=2",
+    "status": 400,
+    "body": {
+      "message": "Invalid geo bounds."
+    }
+  },
+  "/geo/tile/sites/x/1/1": {
+    "request": "/geo/tile/sites/x/1/1",
+    "status": 400,
+    "body": {
+      "message": "Invalid tile selection."
+    }
+  },
+  "/not/a/route": {
+    "request": "/not/a/route",
+    "status": 404,
+    "body": {
+      "message": "Server Error - 404"
+    }
+  }
+}
