@@ -3,11 +3,11 @@
 // Every GET endpoint the API exposes, with example values that pass validation.
 export const PUBLIC_READS = [
   "/regions", "/regions/perf",
-  "/l4Markets", "/l4Markets/perf/1",
-  "/l5Markets", "/l5Markets/perf/1",
-  "/orgClusters", "/orgClusters/perf/1",
+  "/l4Markets", "/l4Markets/1", "/l4Markets/perf/1",
+  "/l5Markets", "/l5Markets/1", "/l5Markets/perf/1",
+  "/orgClusters", "/orgClusters/1", "/orgClusters/perf/1",
   "/mscs", "/mscs/perf",
-  "/bscs", "/bscs/perf",
+  "/bscs", "/bscs/9", "/bscs/perf", "/bscs/perf/9",
   "/sites/perf?type=orgClusterId&id=1",
   "/search?q=CH03",
   "/geo/bounds/sites?minLat=1&maxLat=2&minLng=1&maxLng=2",

@@ -135,9 +135,23 @@ describe("POST /auth/login", () => {
     ["a missing password", { username: "test@test.com" }],
     ["a missing username", { password: PASSWORD }],
     ["an empty password", { username: "test@test.com", password: "" }],
+    ["a numeric username", { username: 42, password: PASSWORD }],
+    ["an object password", { username: "test@test.com", password: { $gt: "" } }],
   ] as [string, object][]) {
     it(`returns 400 for ${name}, without touching the database`, async () => {
       const res = await login(body);
+      assert.equal(res.status, 400);
+      assert.equal(db.calls.length, 0);
+    });
+  }
+
+  // Express 5 leaves req.body undefined when the JSON parser did not run.
+  for (const [name, init] of [
+    ["no body at all", {}],
+    ["a form-encoded body", { headers: { "Content-Type": "text/plain" }, body: "username=a&password=b" }],
+  ] as [string, RequestInit][]) {
+    it(`returns 400 (not a crash) for ${name}`, async () => {
+      const res = await fetch(`${server.url}/auth/login`, { method: "POST", ...init });
       assert.equal(res.status, 400);
       assert.equal(db.calls.length, 0);
     });

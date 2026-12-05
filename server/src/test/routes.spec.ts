@@ -56,22 +56,27 @@ describe("route access rules", () => {
     assert.equal(res.status, 200);
   });
 
-  it("answers unknown paths with a JSON 404", async () => {
-    const res = await fetch(`${server.url}/nope`);
-    assert.equal(res.status, 404);
-    assert.match(res.headers.get("content-type") ?? "", /json/);
-  });
+  for (const method of ["GET", "POST", "PUT", "DELETE"]) {
+    it(`answers unknown paths with a JSON 404 (${method})`, async () => {
+      const res = await fetch(`${server.url}/nope`, { method });
+      assert.equal(res.status, 404);
+      assert.match(res.headers.get("content-type") ?? "", /json/);
+      assert.equal((await res.json()).message, "Not found.");
+    });
+  }
 
   // Enforces the project rule: every write route must use requireAuth.
   it("every POST/PUT/PATCH/DELETE route is protected, except login and logout", () => {
     const root = (app as any)._router ?? (app as any).router; // Express 4 / 5
     assert.ok(root?.stack, "could not inspect the router (Express internals changed?)");
     const offenders: string[] = [];
+    const writeRoutes: string[] = [];
     const walk = (stack: any[], prefix: string) => {
       for (const layer of stack) {
         if (layer.route) {
           const methods = Object.keys(layer.route.methods).filter((m) => m !== "get" && m !== "head" && m !== "options");
           if (methods.length === 0) continue;
+          writeRoutes.push(`${methods.join(",").toUpperCase()} ${layer.route.path}`);
           const guarded = layer.route.stack.some((l: any) => l.handle === requireAuth);
           const publicAuthRoute = layer.route.stack.some((l: any) => ["login", "logout"].includes(l.handle.name));
           if (!guarded && !publicAuthRoute) offenders.push(`${methods.join(",").toUpperCase()} ${prefix}${layer.route.path}`);
@@ -81,6 +86,8 @@ describe("route access rules", () => {
       }
     };
     walk(root.stack, "");
+    // If Express internals change so the walk finds nothing, fail instead of passing vacuously.
+    assert.ok(writeRoutes.includes("PUT /:siteId"), `walk did not find PUT /site/:siteId (found: ${writeRoutes.join(", ")})`);
     assert.deepEqual(offenders, [], `write routes without requireAuth: ${offenders.join(", ")}`);
   });
 });

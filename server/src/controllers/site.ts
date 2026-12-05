@@ -19,23 +19,24 @@ export function get(req: Express.Request, res: Express.Response, next: Express.N
 }
 
 export function updateSite(req: Express.Request, res: Express.Response, next: Express.NextFunction) {
+  const body = req.body ?? {}; // Express 5: undefined when no JSON body was sent
   const params = {
     siteId          : req.params.siteId,
-    cascadeCode     : req.body.cascadeCode,
-    siteName        : req.body.siteName,
-    siteTypeId      : req.body.siteTypeId,
-    address         : req.body.address,
-    city            : req.body.city,
-    state           : req.body.state,
-    zipCode         : req.body.zipCode,
-    county          : req.body.county,
-    latitude        : req.body.latitude,
-    longitude       : req.body.longitude,
-    elevationFeet   : req.body.elevationFeet,
-    structureTypeId : req.body.structureTypeId,
-    repairPriorityId: req.body.repairPriorityId,
-    timezoneId      : req.body.timezoneId,
-    orgClusterId    : req.body.orgClusterId,
+    cascadeCode     : body.cascadeCode,
+    siteName        : body.siteName,
+    siteTypeId      : body.siteTypeId,
+    address         : body.address,
+    city            : body.city,
+    state           : body.state,
+    zipCode         : body.zipCode,
+    county          : body.county,
+    latitude        : body.latitude,
+    longitude       : body.longitude,
+    elevationFeet   : body.elevationFeet,
+    structureTypeId : body.structureTypeId,
+    repairPriorityId: body.repairPriorityId,
+    timezoneId      : body.timezoneId,
+    orgClusterId    : body.orgClusterId,
     userId          : res.locals.user.userId, // from the verified token, never the request body
   };
   Site.get(

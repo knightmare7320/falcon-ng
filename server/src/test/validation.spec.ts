@@ -45,10 +45,10 @@ describe("parameter validation", () => {
     ];
     const BAD = [
       "pageNumber=abc", "pageNumber=0", "pageNumber=-1", "pageNumber=1.5", "pageNumber=1e3",
-      "pageNumber=1000001", "pageNumber=", "pageNumber=1&pageNumber=2", "pageNumber[x]=1",
+      "pageNumber=1000001", "pageNumber=", "pageNumber=1&pageNumber=2",
       "pageSize=abc", "pageSize=0", "pageSize=101", "pageSize=", "pageSize=-7",
       "orderDir=sideways", "orderDir=asc&orderDir=desc",
-      `filterString=${"a".repeat(51)}`, "filterString=a&filterString=b", "filterString[x]=1",
+      `filterString=${"a".repeat(51)}`, "filterString=a&filterString=b",
       `orderBy=${"a".repeat(51)}`,
     ];
     for (const base of LISTS) {
@@ -71,6 +71,14 @@ describe("parameter validation", () => {
     it("keeps an empty filterString as empty text, and treats everything else as not sent", async () => {
       await get("/regions/perf?filterString=");
       assert.deepEqual(db.calls[0].params, ["", null, null, null, null]);
+    });
+
+    // Express 5's "simple" query parser never builds objects: ?filterString[x]=1
+    // is a parameter literally named "filterString[x]", which nothing reads.
+    it("never turns bracket syntax into an object", async () => {
+      const res = await get("/regions/perf?filterString[x]=1&pageNumber[x]=1");
+      assert.equal(res.status, 200);
+      assert.deepEqual(db.calls[0].params, [null, null, null, null, null]);
     });
 
     it("sends nulls when nothing is given", async () => {

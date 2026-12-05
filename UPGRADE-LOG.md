@@ -451,6 +451,39 @@ container) plus read-only probes of the live stack. Defects, worst first:
     WSL/Git Bash, or `set FALCON_DB_TEST=1` first (and clear it after:
     plain `npm test` then runs the DB suite without credentials and fails).
 
+### 21. Dependency refresh, part 2: server on Express 5 (Dec 2025)
+- `express` ^5.3.0 (was 4.22). `body-parser` removed from package.json:
+  nothing imported it (the app uses `express.json()`, which Express 5
+  bundles with body-parser 2).
+- Changes Express 5 required:
+  * Optional path segments use the new syntax: `/:mscId?` became
+    `{/:mscId}` in `routes/bscs.ts`, `l4Markets.ts`, `l5Markets.ts`,
+    `orgClusters.ts`.
+  * The 404 catch-all `app.get('*')` (throws on Express 5) is now
+    `app.use(...)`, so every method gets JSON. Before, only GET did;
+    POST/PUT/DELETE to an unknown path got Express's HTML page. The
+    message changed from "Server Error - 404" to "Not found." (the
+    frontend never read it); `snapshots/errors.json` re-recorded, a
+    one-line diff.
+  * `req.body` is undefined when no JSON body was sent (Express 4 gave
+    `{}`). `login` and `updateSite` default it, so a body-less login is a
+    400, not a 500. `login` also returns 400 for a username or password
+    that is not text (a number used to crash `.trim()`).
+  * The default query parser is now "simple": `?a[b]=1` no longer becomes
+    an object, so it is an unknown parameter and ignored (was a 400). Kept
+    the default deliberately (no object injection at all).
+- Tests: two login cases for non-text fields, two for no/non-JSON body;
+  404 checked for GET, POST, PUT and DELETE; the write-route guard in
+  `routes.spec.ts` now also asserts it found `PUT /site/:siteId`, so it
+  cannot pass vacuously if the router internals change again;
+  `PUBLIC_READS` gained the id forms (`/l4Markets/1`, `/bscs/9`, ...); the
+  bracket cases moved to one test asserting nothing reaches the DB.
+  Totals: server 495 unit / 661 with `test:db`.
+- Verified live after recreating the server node_modules volume: all list
+  and optional-id routes, bad id 400, unknown path JSON 404 (GET and
+  POST), pictures, login (400 no body, 401 wrong, 200 right), PUT without
+  a token 401.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -465,9 +498,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
 4. [x] Remove `moment` (deprecated): replaced by `dayjs` (Done #19).
 5. [ ] Modernize/update remaining deps. Part 1 done (Done #20). Plan,
    one commit each with a rebuild and live check:
-   - Part 2: server Express 4 -> 5 (body-parser 2 or `express.json()`;
-     fix `app.get('*')`; update `routes.spec.ts`, which reads Express 4
-     router internals).
+   - Part 2 done (Done #21): server on Express 5.
    - Part 3: react toolchain: vite 8, jsdom 31, eslint 10 (+ migrate to
      flat config), eslint-plugin-react-refresh 0.5.
    - Part 4: pictures sharp 0.35 (check images by hand) and pin base
@@ -503,8 +534,6 @@ container) plus read-only probes of the live stack. Defects, worst first:
   `primaryBlocks`; the UI reads `successfulCalls` and `equipmentBlocks`
   (the sites proc has them right). All values are NULL today so nothing
   visibly breaks; it will when real KPI data is loaded.
-- `server/src/app.ts` uses `app.get('*')` for its 404, which throws on
-  Express 5 (same bug fixed in pictures). Fix when upgrading Express.
 - Snapshot suite blind spots: login bookkeeping (`UserLogin` select and
   updates) and `PUT /site` (`Site.update`, itself unimplemented/broken) have
   no real-DB tests, and the pictures service is not covered. Add auth model

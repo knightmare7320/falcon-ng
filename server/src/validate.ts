@@ -5,7 +5,8 @@ import { BadRequestError } from "./errors.ts";
 // and a handler can call them directly: Express turns a synchronous throw into
 // the error response. Nothing invalid ever reaches the database.
 
-/** What Express gives for req.query: ?a=1&a=2 is an array and ?a[b]=1 is an object. */
+/** What Express gives for req.query: a string, or an array for ?a=1&a=2. (Express 5's
+ *  default "simple" parser never builds objects from ?a[b]=1; `single` would reject one.) */
 type Query = Record<string, unknown>;
 
 export const MAX_ID = 999_999_999;        // fits a MySQL INT with room to spare

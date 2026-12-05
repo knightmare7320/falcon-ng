@@ -87,7 +87,7 @@
     "request": "/not/a/route",
     "status": 404,
     "body": {
-      "message": "Server Error - 404"
+      "message": "Not found."
     }
   }
 }

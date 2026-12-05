@@ -71,11 +71,11 @@ app.use("/bscs", bscsRoutes);
 app.use("/geo", geoRoutes);
 app.use("/search", searchRoutes);
 
-// app.use((req, res,next) => {
-//    res.sendFile(path.join(__dirname, "public", "index.html"));
-// });
-app.get('*', function(req, res){
-  res.status(404).json({message: 'Server Error - 404'});
+// Anything no route matched, for every method (Express 5 no longer accepts
+// a bare '*' path; a GET-only catch-all also left other methods to Express's
+// HTML 404 page).
+app.use(function(req, res) {
+  res.status(404).json({ message: "Not found." });
 });
 
 // Last resort for anything thrown or passed to next(err), such as malformed JSON

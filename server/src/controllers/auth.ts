@@ -8,8 +8,13 @@ const { sign, verify } = pkg;
 const MAX_FAILED_ATTEMPTS = 10;
 
 export function login(req: Express.Request, res: Express.Response) {
-  const username: string = (req.body.username ?? "").trim().toLowerCase();
-  const password: string = req.body.password ?? "";
+  // Express 5 leaves req.body undefined when no JSON body was sent.
+  const body = req.body ?? {};
+  if (typeof (body.username ?? "") !== "string" || typeof (body.password ?? "") !== "string") {
+    return res.status(400).json({ message: "Username and password must be text." });
+  }
+  const username: string = (body.username ?? "").trim().toLowerCase();
+  const password: string = body.password ?? "";
 
   if (!username || !password) {
     return res.status(400).json({ message: "Username and password are required." });
