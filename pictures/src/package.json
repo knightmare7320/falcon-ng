@@ -10,7 +10,7 @@
   "dependencies": {
     "express": "^5.2.1",
     "morgan": "^1.10.1",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

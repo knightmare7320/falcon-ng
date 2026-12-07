@@ -229,9 +229,10 @@ replaceable:
   the model layer - that reduces future migration surface.
 - The two-schema split (FalconCode/FalconData) maps to two Postgres
   schemas or just public with naming prefixes; decide at migration time.
-- If MySQL keeps causing problems before the Postgres migration happens,
-  pin `mysql:latest` to `mysql:8.0` in `mysql/Dockerfile` for a stable
-  target. MySQL 9.x (Innovation track) removed mysql_native_password
-  entirely; the current workaround is `allowPublicKeyRetrieval: true`
-  in the pool config in `server/src/app.ts` (safe on the internal
-  container network, not for internet-exposed connections).
+- Base images are pinned (Dec 2025): `node:26-bookworm` (LTS) for server,
+  pictures and react, `nginx:1.28-bookworm`, `mysql:8.4` (LTS). MySQL 9.x /
+  26.x (Innovation track) removed mysql_native_password, so the pool in
+  `server/src/app.ts` uses `allowPublicKeyRetrieval: true` (safe on the
+  internal container network, not for internet-exposed connections). A
+  MySQL data volume cannot be downgraded: switching an existing volume from
+  the Innovation image to 8.4 needs a fresh volume (seed scripts rebuild it).

@@ -1,4 +1,4 @@
-FROM node:bookworm AS build
+FROM node:26-bookworm AS build
 RUN mkdir /app && chown node:node /app
 USER node
 WORKDIR /app

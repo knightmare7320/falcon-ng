@@ -4,8 +4,8 @@
   "scripts": {
     "start": "nodemon server.ts",
     "test": "node --import tsx --test \"test/**/*.spec.ts\"",
-    "test:db": "FALCON_DB_TEST=1 node --env-file=../../secrets/mysql.env --import tsx --test \"test/**/*.spec.ts\"",
-    "snapshots:update": "UPDATE_SNAPSHOTS=1 FALCON_DB_TEST=1 node --env-file=../../secrets/mysql.env --import tsx --test test/db/snapshots.spec.ts"
+    "test:db": "node scripts/db-tests.mjs",
+    "snapshots:update": "node scripts/db-tests.mjs --snapshots"
   },
   "type": "module",
   "private": true,

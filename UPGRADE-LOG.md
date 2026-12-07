@@ -554,6 +554,33 @@ container) plus read-only probes of the live stack. Defects, worst first:
   condition can be true (checked against the slices), so no dispatch loops.
 - Not yet done: a manual browser click-through (browse, site page, map).
 
+### 25. Part 4: sharp 0.35, pinned base images, cross-platform DB tests (Dec 2025)
+- `sharp` 0.34.5 -> 0.35.6 (libvips 8.17 -> 8.18, now ESM-capable; breaking
+  changes are AVIF tuning, `jp2k` rename, removed install script, none used
+  here). Checked by rendering all 36 pictures x webp/jpeg/png x 7 resize
+  variants (756 outputs) with old and new: 700 byte-identical, the other 56
+  (all PNG) decode to identical pixels. Pictures tests 28/28; live webp, jpeg
+  and png answered through nginx.
+- Base images pinned: server `node:23` (EOL) and pictures/react `node:bookworm`
+  -> `node:26-bookworm` (26 is LTS now; all three containers run 26.14);
+  nginx `1.28-bookworm` (stable line, was mainline 1.29); mysql `8.4` (LTS,
+  was `latest` = 26.10 Innovation).
+- MySQL 8.4 was proved on a scratch container with an empty volume built only
+  from `mysql/ddl`, `dml` and `procedures`: `test:db` 661/661 (121 snapshots).
+  This also proves the repo scripts rebuild the database the snapshots were recorded against. NOT applied to the
+  live DB: its volume was created by 26.x and cannot be opened by 8.4.
+  `mysql/Dockerfile` already says 8.4, so do not rebuild/recreate
+  `falcon_mysql` on the old volume. To switch: `podman stop/rm falcon_mysql`,
+  `podman volume rm falcon-ng_falcon-mysqldb-data`, `podman-compose up -d
+  --build mysqldb` (re-seeds in about a minute; the only data lost is login
+  bookkeeping and any `PUT /site` edits made since the seed).
+- `npm run test:db` and `snapshots:update` now use `server/src/scripts/db-tests.mjs`
+  instead of `VAR=1 node ...`, so they run on Windows. `FALCON_DB_PORT` /
+  `FALCON_DB_HOST` still point them at another MySQL.
+- `npm audit` in pictures/src reports 3 dev-only findings (nodemon/minimatch,
+  picomatch); not touched.
+- Host Node 25 is still outside vitest 5 / jsdom 31 engines; use 24 or 26.
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -579,8 +606,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
      node_modules volumes, steering "dependencies in containers". Until then
      the Express 5 routes 404 and the frontend cannot compile. Check
      `secrets/auth.env` has `JWT_SECRET`.)
-   - Part 4: pictures sharp 0.35 (check images by hand) and pin base
-     images (server is on EOL `node:23`; others unpinned; mysql:latest).
+   - Part 4 done (Done #25) except moving the live MySQL volume to 8.4.
    - Pending decision: TypeScript 7 (native compiler), not scheduled.
 6. [ ] Revisit `kubernetes/` - delete or refresh.
 7. [ ] Plan Postgres migration (see steering: future goals). The snapshot
@@ -616,11 +642,6 @@ container) plus read-only probes of the live stack. Defects, worst first:
   updates) and `PUT /site` (`Site.update`, itself unimplemented/broken) have
   no real-DB tests, and the pictures service is not covered. Add auth model
   tests (failure then success restores the counters) before the Postgres move.
-- The repo's init scripts are not proven to rebuild the database that the
-  snapshots were recorded against: edits were applied to the live DB by
-  hand. Build a scratch MySQL from `mysql/ddl`, `dml` and `procedures` and
-  run `npm run test:db` against it (`FALCON_DB_PORT`) to prove the repo is
-  the source of truth; the same harness will test a Postgres build.
 - Unused code, decide keep or delete: `/geo/tile/*` and `/geo/json/*`
   endpoints and the `tile` store actions (the map uses `/geo/bounds/*`),
   the `getSiteInfo` procedure, the plain `/mscs` and `/bscs` endpoints.

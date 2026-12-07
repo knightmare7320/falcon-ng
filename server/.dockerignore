@@ -4,3 +4,5 @@
 .DS_Store
 # Tests run on the host (npm test), never inside the image.
 src/test
+# Launcher scripts run on the host only.
+src/scripts

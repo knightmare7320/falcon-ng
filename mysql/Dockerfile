@@ -1,4 +1,4 @@
-FROM mysql:latest
+FROM mysql:8.4
 
 RUN mkdir /app && chown mysql:mysql /app
 USER mysql

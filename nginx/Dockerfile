@@ -5,7 +5,7 @@
 # COPY ../react .
 # CMD npm run build
 
-FROM nginx:bookworm
+FROM nginx:1.28-bookworm
 EXPOSE 8000
 
 RUN apt-get update && apt-get upgrade -y

@@ -1,4 +1,4 @@
-FROM node:23-bookworm
+FROM node:26-bookworm
 RUN apt-get update && apt-get upgrade -y
 
 # ENV NODE_ENV production
