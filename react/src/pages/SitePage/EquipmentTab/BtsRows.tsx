@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 
 export default function BtsRows({btss, sectors, carriers}:EquipmentTabProps) {
   const sectorCount = sectors.length;
-  let carrierCounts:Map<number, number> = new Map();
+  const carrierCounts:Map<number, number> = new Map();
   btss.map(bts => {
     const carrierCount = carriers.filter(carrier => carrier.btsId === bts.btsId).length;
     carrierCounts.set(bts.btsId, carrierCount);

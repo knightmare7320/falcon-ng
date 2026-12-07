@@ -24,8 +24,8 @@ const authSlice = createSlice({
     cancelLogin(state) {
       state.showLogin = false;
     },
-    // @ts-ignore
-    tryLogin(state, action:PayloadAction<{username:string, password:string}>) {
+    // The payload (username, password) is read by the auth effect, not by this reducer.
+    tryLogin(state, _action:PayloadAction<{username:string, password:string}>) {
       state.status = 'submitting';
       state.message = '';
     },

@@ -26,7 +26,7 @@ export async function fetchBrowsePerfData({
   } else if (type === "orgCluster") {
     url += '/sites/perf/?type=orgClusterId&id=' + id + '&';
   }
-  let params = {
+  const params = {
     pageNumber: pageNumber.toString(),
     pageSize: pageSize.toString(),
     orderBy,

@@ -3,7 +3,7 @@ import { PerformanceTabProps } from ".";
 
 export default function BtsPerfRows({btss = [], sectors, carriers}:PerformanceTabProps) {
   const sectorCount = sectors?.length || 1;
-  let carrierCounts:Map<number, number> = new Map();
+  const carrierCounts:Map<number, number> = new Map();
   btss.map(bts => {
     const carrierCount = carriers.filter(carrier => carrier.btsId === bts.btsId).length;
     carrierCounts.set(bts.btsId, carrierCount);

@@ -9,9 +9,9 @@ export async function fetchSearchData({
   pageSize     = 10, 
 }):Promise<SearchResultsType> {
 
-  let url = API_URL + '/search?';
+  const url = API_URL + '/search?';
 
-  let params = {
+  const params = {
     q: searchString,
     pageNumber: pageNumber.toString(),
     pageSize: pageSize.toString(),

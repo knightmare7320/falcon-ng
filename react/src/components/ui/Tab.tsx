@@ -5,7 +5,7 @@ import "./Tab.css";
 
 export default function Tab(
   {title, tabName, selectedTab, faIcon, onChange:handleTabChange}: 
-  {title:string, tabName:string, selectedTab:string, faIcon?:IconDefinition, onChange:Function}) {
+  {title:string, tabName:string, selectedTab:string, faIcon?:IconDefinition, onChange:(tabName: string) => void}) {
   return <>
     <input 
       type="radio" 

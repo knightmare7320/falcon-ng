@@ -7,7 +7,7 @@ export default function PageSize(
   }: {
     pageSize:number, 
     pageSizes:Array<number>, 
-    onPageSizeChange:Function,
+    onPageSizeChange:(pageSize: number) => void,
   }
 ) {
 

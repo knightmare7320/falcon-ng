@@ -16,7 +16,7 @@ export default function Breadcrumbs({regionId, l4MarketId, l5MarketId, orgCluste
   }) {
   const uiState = useSelector((state: RootState) => state.ui);
 
-  let content = [];
+  const content = [];
 
   if (cascadeCode) {
     content.unshift(<li key={"breadcrumb-x"}><FontAwesomeIcon icon={faCaretRight} /> {cascadeCode}</li>);

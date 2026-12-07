@@ -4,7 +4,7 @@ import { PerformanceTabProps } from ".";
 export default function SectorPerfRows({btss, sectors, carriers}:PerformanceTabProps) {
   if (!sectors) return <></>;
 
-  let carrierCounts:Map<number, number> = new Map();
+  const carrierCounts:Map<number, number> = new Map();
   btss.map(bts => {
     const carrierCount = carriers.filter(carrier => carrier.btsId === bts.btsId).length;
     carrierCounts.set(bts.btsId, carrierCount);

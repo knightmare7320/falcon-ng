@@ -7,7 +7,7 @@ const API_URL = import.meta.env.VITE_REACT_APP_API_URL + '/auth';
 
 
 export async function fetchLogin(username:string, password:string):Promise<AuthResponse> {
-  let url = API_URL + '/login';
+  const url = API_URL + '/login';
 
   const response = await fetch(
     url,
