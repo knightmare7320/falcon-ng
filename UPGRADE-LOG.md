@@ -567,13 +567,17 @@ container) plus read-only probes of the live stack. Defects, worst first:
   was `latest` = 26.10 Innovation).
 - MySQL 8.4 was proved on a scratch container with an empty volume built only
   from `mysql/ddl`, `dml` and `procedures`: `test:db` 661/661 (121 snapshots).
-  This also proves the repo scripts rebuild the database the snapshots were recorded against. NOT applied to the
-  live DB: its volume was created by 26.x and cannot be opened by 8.4.
-  `mysql/Dockerfile` already says 8.4, so do not rebuild/recreate
-  `falcon_mysql` on the old volume. To switch: `podman stop/rm falcon_mysql`,
-  `podman volume rm falcon-ng_falcon-mysqldb-data`, `podman-compose up -d
-  --build mysqldb` (re-seeds in about a minute; the only data lost is login
-  bookkeeping and any `PUT /site` edits made since the seed).
+  This also proves the repo scripts rebuild the database the snapshots were
+  recorded against.
+- Live DB moved to 8.4.13 on this Mac (Dec 2025): dumped both schemas to
+  `~/falcon-backup/falcon-before-8.4.sql` (outside the repo), removed the
+  mysql/server/react/nginx containers and the `falcon-ng_falcon-mysqldb-data`
+  volume, rebuilt and re-seeded from the repo. Login, site API and `test:db`
+  (661/661) pass against it. A data volume made by the 26.x image cannot be
+  opened by 8.4, so any other machine (e.g. Windows) must do the same:
+  stop/rm nginx, react, server, mysql; `podman volume rm
+  falcon-ng_falcon-mysqldb-data`; `podman-compose up -d --build mysqldb
+  server react nginx`. Only login bookkeeping and `PUT /site` edits are lost.
 - `npm run test:db` and `snapshots:update` now use `server/src/scripts/db-tests.mjs`
   instead of `VAR=1 node ...`, so they run on Windows. `FALCON_DB_PORT` /
   `FALCON_DB_HOST` still point them at another MySQL.
@@ -606,7 +610,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
      node_modules volumes, steering "dependencies in containers". Until then
      the Express 5 routes 404 and the frontend cannot compile. Check
      `secrets/auth.env` has `JWT_SECRET`.)
-   - Part 4 done (Done #25) except moving the live MySQL volume to 8.4.
+   - Part 4 done (Done #25), including the live MySQL move to 8.4.
    - Pending decision: TypeScript 7 (native compiler), not scheduled.
 6. [ ] Revisit `kubernetes/` - delete or refresh.
 7. [ ] Plan Postgres migration (see steering: future goals). The snapshot
