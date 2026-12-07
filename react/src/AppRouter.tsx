@@ -1,13 +1,11 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { createBrowserRouter } from "react-router-dom";
 
 import RootLayout from "./components/layout/RootLayout.tsx";
 import ErrorPage from "./pages/ErrorPage";
 import LoginPage from "./pages/LoginPage";
 import { checkAuthLoader } from './util/auth.service';
-const BrowsePage = lazy(() => import('./pages/BrowsePage'));
-const MapPage = lazy(() => import('./pages/MapPage'));
-const SitePage = lazy(() => import('./pages/SitePage'));
+import { BrowsePage, MapPage, SitePage } from './pages/lazyPages';
 import ReportsPage from './pages/ReportsPage/index.tsx';
 import SearchPage from './pages/SearchPage/index.tsx';
 import SettingsPage from './pages/SettingsPage/index.tsx';
