@@ -41,7 +41,7 @@ export default function SearchPage() {
       // there is exactly one search result and it is for the cascade requested
       navigate(`/site/${searchState.searchString.toLocaleUpperCase()}`);
     }
-  }, [searchState.searchString, searchState.status])
+  }, [searchState.searchString, searchState.status, searchState.rows, searchState.totalRowCount, navigate])
 
 
   function handleSearchBoxChange(event: React.FormEvent<HTMLInputElement>) {

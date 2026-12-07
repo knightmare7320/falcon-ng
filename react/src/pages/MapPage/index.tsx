@@ -24,7 +24,7 @@ function MyMap({latitude, longitude}:MapProps) {
     const ne = map.getBounds().getNorthEast();
     const sw = map.getBounds().getSouthWest();
     dispatch(mapsActions.setMapBounds({minLng: sw.lng, maxLng: ne.lng, minLat: sw.lat, maxLat: ne.lat}));
-  }, [latitude, longitude])
+  }, [latitude, longitude, map, dispatch])
 
   useMapEvent('moveend', () => {
     const ne = map.getBounds().getNorthEast();
@@ -48,7 +48,7 @@ export default function MapPage() {
         (position: GeolocationPosition) => setSearchParams({latitude: position.coords.latitude.toString(), longitude: position.coords.longitude.toString()})
       )
     }
-  }, [searchParams]);
+  }, [searchParams, setSearchParams]);
 
   return <>
     <title>Falcon - Map</title>

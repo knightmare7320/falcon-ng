@@ -539,6 +539,21 @@ container) plus read-only probes of the live stack. Defects, worst first:
 - `npm audit`: server and pictures still report moderate findings
   (nodemon's `minimatch`; pictures' `sharp`), unchanged from before.
 
+### 24. React lint fixes, `npm run lint` green (Dec 2025)
+- All 27 errors and 9 warnings from Done #22 fixed in small commits, tests
+  first where behavior could change (react tests 41 -> 82).
+- Mechanical: `prefer-const`, `Function` prop types, `auth.slice` `@ts-ignore`.
+- `PageNumber`: button components were defined inside render, so React
+  remounted them each render and the page-number input lost focus. Moved out.
+- `Breadcrumbs` no longer reassigns props. `EditSite` and `SearchPage` no
+  longer set state in an effect (copy-prop-to-state is done during render,
+  which also removed an extra render).
+- `AppRouter`: lazy pages moved to `pages/lazyPages.ts`.
+- `exhaustive-deps`: added the missing deps in App, BrowsePage, MapPage,
+  InsetMap, SearchPage and SitePage. Effects re-run only when their guard
+  condition can be true (checked against the slices), so no dispatch loops.
+- Not yet done: a manual browser click-through (browse, site page, map).
+
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
    Frontend now sends the token (Done #6). Remaining: tighten CORS before
@@ -556,11 +571,9 @@ container) plus read-only probes of the live stack. Defects, worst first:
    - Part 2 done (Done #21): server on Express 5.
    - Part 3 (Done #22, #23): toolchain installed and committed; this Mac is
      caught up (step 0), the Vite plugin is swapped (a), the dev server is
-     live-checked (b). RESUME HERE: step c only.
-     c. Fix the lint findings in a separate commit (list in Known gaps,
-        "Lint findings"), then `npm run lint` must pass. Then click through
-        the app in a browser once (browse, a site page, the map), which
-        nothing automated does.
+     live-checked (b), lint fixed (c, Done #24). RESUME HERE: click through
+     the app in a browser once (browse, a site page, the map), which nothing
+     automated does; then part 4.
      (On any other machine whose stack predates Done #20-#23: run `npm ci` in
      `server/src` and `react`, rebuild the images, and recreate both
      node_modules volumes, steering "dependencies in containers". Until then
@@ -584,25 +597,6 @@ container) plus read-only probes of the live stack. Defects, worst first:
 9. [x] Numeric query parameter validation done (Done #17).
 
 ## Known gaps / decisions pending
-- Lint findings (from Done #22; `cd react && npx eslint .`), fix in one
-  commit and keep `npm run lint` green afterwards:
-  * Mechanical: 9 `prefer-const` (`npx eslint . --fix` handles them);
-    3 `Function` prop types in `PageNumber.tsx`, `PageSize.tsx`, `Tab.tsx`
-    (type them, e.g. `(page: number) => void`); `auth.slice.ts:27`
-    `@ts-ignore` plus unused `action`.
-  * Behavior (test by hand after): `PageNumber.tsx` defines its button
-    components inside render (`react-hooks/static-components`, 5), so
-    React remounts them every render; move them out or render as
-    elements. `Breadcrumbs.tsx` reassigns its props (`immutability`, 3);
-    use local variables. `SearchPage/index.tsx:24` and
-    `SitePage/EditSite.tsx:29` call setState synchronously in an effect
-    (`set-state-in-effect`). `AppRouter.tsx` declares the lazy pages in
-    the router file (`only-export-components`, 3); move them to their own
-    module or accept the rule for that file.
-  * 9 `exhaustive-deps` warnings (App, BrowsePage, MapPage x2, SearchPage
-    x2, EditSite, InsetMap, SitePage). Adding `dispatch` is safe; the
-    others (state fields, `map`, `navigate`) change when effects re-run,
-    so review each.
 - `react/src/pages/HomePage.tsx` unused (index route is BrowsePage)?
 - Root `package.json` is just a helper for ncu (`npm-check-updates`) -
   consider removing. (The stray `node-check-updates` in react is gone.)

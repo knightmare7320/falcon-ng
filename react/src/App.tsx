@@ -16,7 +16,7 @@ export default function App() {
     dispatch(uiActions.fetchL4Markets());
     dispatch(uiActions.fetchL5Markets());
     dispatch(uiActions.fetchOrgClusters());
-  }, []);
+  }, [dispatch]);
 
   // The API rejected our token: end the session (also clears localStorage).
   useEffect(() => {

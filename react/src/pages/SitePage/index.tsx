@@ -32,7 +32,7 @@ export default function SitePage() {
     if (siteState.status === 'init' || siteState.cascade_code !== cascadeCode) {
       dispatch(siteActions.setCascade(cascadeCode));
     }
-  }, [cascadeCode]);
+  }, [cascadeCode, siteState.status, siteState.cascade_code, dispatch]);
 
   const selectedTab = params.tabName || 'location';
   let tabContent = <></>;

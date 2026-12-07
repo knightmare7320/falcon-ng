@@ -21,7 +21,7 @@ function MyMap({latitude, longitude}:MapProps) {
     const ne = map.getBounds().getNorthEast();
     const sw = map.getBounds().getSouthWest();
     dispatch(mapsActions.setMapBounds({minLng: sw.lng, maxLng: ne.lng, minLat: sw.lat, maxLat: ne.lat}));
-  }, [latitude, longitude])
+  }, [latitude, longitude, map, dispatch])
   return null;
 }
 
