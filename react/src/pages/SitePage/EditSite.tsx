@@ -18,16 +18,21 @@ export default function EditSiteDialog({openFg}: {openFg:boolean}) {
 
   const [ formValues, setFormValues ] = useState(site);
 
+  // The form edits a copy of the stored site. When a different site is loaded, start
+  // over from it. This is done while rendering rather than in an effect, so React never
+  // draws the new site next to the old form values (and renders once, not twice).
+  const [ formSite, setFormSite ] = useState(site);
+  if (site !== formSite) {
+    setFormSite(site);
+    setFormValues(site);
+  }
+
   useEffect(() => {
     dispatch(uiActions.fetchSiteTypes());
     dispatch(uiActions.fetchStructureTypes());
     dispatch(uiActions.fetchRepairPriorities());
     dispatch(uiActions.fetchTimezones());
-  }, []);
-
-  useEffect(() => {
-    setFormValues(site);
-  }, [site])
+  }, [dispatch]);
   
   function handleClose() {
     setFormValues(site);

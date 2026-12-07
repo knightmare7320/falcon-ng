@@ -13,20 +13,28 @@ import PageSize from "../../components/ui/PageSize";
 
 export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [searchBoxValue, setSearchBoxValue] = useState('');
   const searchString = searchParams.get('q') || '';
+  const [searchBoxValue, setSearchBoxValue] = useState(searchString);
+  // The box follows the ?q= in the URL (back button, a shared link). When the term in the
+  // URL changes, the box starts over from it. Done while rendering rather than in an
+  // effect, so there is no frame with the new URL and the old text.
+  const [boxTerm, setBoxTerm] = useState(searchString);
+  if (searchString !== boxTerm) {
+    setBoxTerm(searchString);
+    setSearchBoxValue(searchString);
+  }
 
   const dispatch = useDispatch();
   const searchState = useSelector((state:RootState) => state.search);
   const navigate = useNavigate();
   
+  // Start (or clear) the search for the term in the URL.
   useEffect(() => {
-    setSearchBoxValue(searchString);
     if (searchString) 
       dispatch(searchActions.setSearchString(searchString));
     else
       dispatch(searchActions.clearSearch());
-  }, [searchString]);
+  }, [searchString, dispatch]);
 
   useEffect(() => {
     if (searchState.status === 'ok' && searchState.totalRowCount === 1 && searchState.searchString.toLocaleUpperCase() === searchState.rows[0].cascadeCode.toLocaleUpperCase()) {
