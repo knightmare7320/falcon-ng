@@ -18,6 +18,13 @@ export default function Breadcrumbs({regionId, l4MarketId, l5MarketId, orgCluste
 
   const content = [];
 
+  // Only a child id may be given (a site page passes just its cluster). Each level that
+  // is found fills in its parent for the next one. These are local copies: props are
+  // read-only, and reassigning them is a bug waiting to happen.
+  let resolvedL5Id = l5MarketId;
+  let resolvedL4Id = l4MarketId;
+  let resolvedRegionId = regionId;
+
   if (cascadeCode) {
     content.unshift(<li key={"breadcrumb-x"}><FontAwesomeIcon icon={faCaretRight} /> {cascadeCode}</li>);
   }
@@ -30,46 +37,46 @@ export default function Breadcrumbs({regionId, l4MarketId, l5MarketId, orgCluste
       } else {
         content.unshift(<li key={"breadcrumb-0"}> <FontAwesomeIcon icon={faCaretRight} /> {item.name} </li>);
       }
-      l5MarketId = l5MarketId || item.parentId;
+      resolvedL5Id = resolvedL5Id || item.parentId;
     }
   }
 
-  if (l5MarketId) {
-    const item = uiState.l5Markets.find(l5Market => l5MarketId === l5Market.id);
+  if (resolvedL5Id) {
+    const item = uiState.l5Markets.find(l5Market => resolvedL5Id === l5Market.id);
     if (item) {
       if (orgClusterId) {
-        content.unshift(<li key={"breadcrumb-1"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/l5Market/${l5MarketId}`}>{item.name}</Link></li>);
+        content.unshift(<li key={"breadcrumb-1"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/l5Market/${resolvedL5Id}`}>{item.name}</Link></li>);
       } else {
         content.unshift(<li key={"breadcrumb-1"}> <FontAwesomeIcon icon={faCaretRight} /> {item.name} </li>);
       }
-      l4MarketId = l4MarketId || item.parentId;
+      resolvedL4Id = resolvedL4Id || item.parentId;
     }
   }
 
-  if (l4MarketId) {
-    const item = uiState.l4Markets.find(l4Market => l4MarketId === l4Market.id);
+  if (resolvedL4Id) {
+    const item = uiState.l4Markets.find(l4Market => resolvedL4Id === l4Market.id);
     if (item) {
-      if (l5MarketId) {
-        content.unshift(<li key={"breadcrumb-2"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/l4Market/${l4MarketId}`}>{item.name}</Link></li>);
+      if (resolvedL5Id) {
+        content.unshift(<li key={"breadcrumb-2"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/l4Market/${resolvedL4Id}`}>{item.name}</Link></li>);
       } else {
         content.unshift(<li key={"breadcrumb-2"}> <FontAwesomeIcon icon={faCaretRight} /> {item.name} </li>);
       }
-      regionId = regionId || item.parentId;
+      resolvedRegionId = resolvedRegionId || item.parentId;
     }
   }
 
-  if (regionId) {
-    const item = uiState.regions.find(region => regionId === region.id);
+  if (resolvedRegionId) {
+    const item = uiState.regions.find(region => resolvedRegionId === region.id);
     if (item) {
-      if (l4MarketId) {
-        content.unshift(<li key={"breadcrumb-3"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/region/${regionId}`}>{item.name}</Link></li>);
+      if (resolvedL4Id) {
+        content.unshift(<li key={"breadcrumb-3"}> <FontAwesomeIcon icon={faCaretRight} /> <Link to={`/browse/region/${resolvedRegionId}`}>{item.name}</Link></li>);
       } else {
         content.unshift(<li key={"breadcrumb-3"}> <FontAwesomeIcon icon={faCaretRight} /> {item.name} </li>);
       }
     }
   }
 
-  if (regionId) {
+  if (resolvedRegionId) {
     content.unshift(<li key={"breadcrumb-4"}><Link to="/browse"><FontAwesomeIcon icon={faHome} /></Link></li>);
   } else {
     content.unshift(<li key={"breadcrumb-4"}><FontAwesomeIcon key={"breadcrumb-4"} icon={faHome} /></li>);
