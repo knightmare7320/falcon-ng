@@ -484,7 +484,7 @@ container) plus read-only probes of the live stack. Defects, worst first:
   POST), pictures, login (400 no body, 401 wrong, 200 right), PUT without
   a token 401.
 
-### 22. Dependency refresh, part 3: react toolchain (Dec 2025, IN PROGRESS)
+### 22. Dependency refresh, part 3: react toolchain (Dec 2025, lint fixes pending)
 - `vite` ^8.4.1 (was 7.3), `jsdom` ^31.0.1, `eslint` ^10.16.0,
   `eslint-plugin-react-refresh` ^0.5.8. `@typescript-eslint/eslint-plugin`
   and `@typescript-eslint/parser` replaced by the unified
@@ -506,8 +506,38 @@ container) plus read-only probes of the live stack. Defects, worst first:
   was rebuilt and started on Windows, but the shell hung before the check.
 - Note for TypeScript 7: `typescript-eslint` 8.74 requires TypeScript
   `<6.1.0`, so TS 7 also waits on typescript-eslint support.
-- Note: vitest 5 and jsdom 31 need Node >= 22.12 / 22.22; the react image
-  uses unpinned `node:bookworm` (currently newer). Pin it in part 4.
+- Note: vitest 5 and jsdom 31 need Node 22.12+/22.22+ (24.x, 26+; not 25, see
+  Done #23); the react image uses unpinned `node:bookworm` (currently 26).
+  Pin it in part 4.
+
+### 23. Part 3 on the Mac: catch-up, plugin swap, live check (Dec 2025)
+- Caught up with the five Windows commits (moment to dayjs, in-range
+  updates, Express 5, steering, React toolchain). This Mac's host
+  `node_modules` (server 51 packages, react 75) and its server and react
+  containers were stale: the running dev server returned 500 for every
+  module importing `dayjs`, and a server restart would have loaded the new
+  `{/:id}` routes on Express 4 (the list endpoints 404). The running server
+  only looked fine because the old code was still in its memory.
+- Fixed (the "step 0" below): `npm ci` in `server/src` and `react`; server and
+  react images rebuilt one at a time; both node_modules volumes recreated
+  with nginx. Verified: containers match their lockfiles package for package
+  (server 136, react 273), Express 5.3.0, Vite 8.4.1, no moment.
+- Step a done: `@vitejs/plugin-react-swc` replaced by `@vitejs/plugin-react`
+  6.3.1 (Vite 8's recommended plugin); the only code change is the import in
+  `vite.config.ts`. `@swc/core` and its install-script warning are gone from
+  the image build (only macOS-only `fsevents` has an install script left).
+- Step b done (the live check part 3 never had): react image rebuilt and
+  volume recreated; dev server ready in 228 ms; Fast Refresh runtime is wired
+  into the served modules; every module and the API answer through nginx. NOT
+  checked in a real browser (map rendering, clicking through a site page).
+- Results on the host: server 495 unit / 661 with `test:db`, pictures 28,
+  react 41, build ~0.2 s, `npm audit` clean for react.
+- Node: this Mac runs Node 25.2.1. vitest 5, jsdom 31 and w3c-xmlserializer
+  declare `^22.12 || ^24 || >=26`, so `npm ci` warns (EBADENGINE) on 25
+  (the odd-numbered, non-LTS line). Everything passes anyway, but use Node
+  24 LTS (or 26) on the host. The react image runs Node 26.13.
+- `npm audit`: server and pictures still report moderate findings
+  (nodemon's `minimatch`; pictures' `sharp`), unchanged from before.
 
 ## Next up
 1. [x] JWT verification middleware (done, writes only; see Done #5).
@@ -524,29 +554,18 @@ container) plus read-only probes of the live stack. Defects, worst first:
 5. [ ] Modernize/update remaining deps. Part 1 done (Done #20). Plan,
    one commit each with a rebuild and live check:
    - Part 2 done (Done #21): server on Express 5.
-   - Part 3 IN PROGRESS (Done #22): toolchain installed and committed,
-     build + tests pass on the host. RESUME HERE (owner approved both):
-     0. FIRST, on a machine whose stack predates Done #20-#22 (the Mac):
-        the server and react node_modules volumes are stale. The server
-        code now uses Express 5 route syntax (`{/:id}`), which Express 4
-        does not match, so the app looks broken until the volume is
-        recreated. Recreate both (steering, "dependencies in
-        containers"), and run `npm ci` in `server/src` and `react` on the
-        host before running tests there. Check `secrets/auth.env` has
-        `JWT_SECRET`.
-     a. Swap `@vitejs/plugin-react-swc` for `@vitejs/plugin-react`
-        (Vite 8 recommends it; no SWC plugins are used). In `react/`:
-        `npm uninstall @vitejs/plugin-react-swc && npm install -D
-        @vitejs/plugin-react`, change the import in `vite.config.ts`
-        (`import react from '@vitejs/plugin-react'`), commit package.json
-        + lockfile. This also drops `@swc/core`, whose postinstall the
-        container's npm 11 skipped ("not yet covered by allowScripts").
-     b. Live check (never done for part 3): recreate the react
-        node_modules volume (see steering), open the site, browse, a site
-        page, the map; confirm the vite dev server starts in the
-        container.
+   - Part 3 (Done #22, #23): toolchain installed and committed; this Mac is
+     caught up (step 0), the Vite plugin is swapped (a), the dev server is
+     live-checked (b). RESUME HERE: step c only.
      c. Fix the lint findings in a separate commit (list in Known gaps,
-        "Lint findings"), then `npm run lint` must pass.
+        "Lint findings"), then `npm run lint` must pass. Then click through
+        the app in a browser once (browse, a site page, the map), which
+        nothing automated does.
+     (On any other machine whose stack predates Done #20-#23: run `npm ci` in
+     `server/src` and `react`, rebuild the images, and recreate both
+     node_modules volumes, steering "dependencies in containers". Until then
+     the Express 5 routes 404 and the frontend cannot compile. Check
+     `secrets/auth.env` has `JWT_SECRET`.)
    - Part 4: pictures sharp 0.35 (check images by hand) and pin base
      images (server is on EOL `node:23`; others unpinned; mysql:latest).
    - Pending decision: TypeScript 7 (native compiler), not scheduled.
